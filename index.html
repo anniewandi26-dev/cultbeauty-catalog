@@ -561,40 +561,51 @@
       box-shadow: 0 6px 16px rgba(16,38,28,.1);
     }
     .hero-track {
-      display: flex;
-      flex-wrap: nowrap;
-      width: max-content;
-      transition: transform 0.4s cubic-bezier(.22,.61,.36,1);
-      will-change: transform;
-      backface-visibility: hidden;
-    }
-    .hero-track.no-anim { transition: none !important; }
-    .hero-slide {
-      flex: 0 0 auto;
       position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
       background: #fff;
-      display: grid;
-      grid-template-rows: 168px auto;
-      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease;
+      z-index: 0;
+    }
+    .hero-slide.on {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 1;
     }
     .hero-slide .shot {
-      position: relative;
-      height: 168px;
-      padding: 0;
-      overflow: hidden;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 220px;
+      padding: 8px 12px 4px;
       background: #fff;
+      text-align: center;
     }
     .hero-slide .shot img {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      max-width: calc(100% - 56px);
-      max-height: 156px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
       display: block;
+      margin: 0 auto;
+      width: 78%;
+      max-width: 300px;
+      height: 210px;
+      object-fit: contain;
+      object-position: center center;
+      transform: none;
+      position: static;
       background: transparent;
     }
     .hero-slide .meta-card {
@@ -680,7 +691,7 @@
 
     .hero-btn {
       position: absolute;
-      top: 84px;
+      top: 118px;
       transform: translateY(-50%);
       width: 28px;
       height: 28px;
@@ -1627,10 +1638,9 @@
       document.getElementById("infoOk").onclick = () => { closePanel(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
     }
 
-    /* Hero — featured catalog products, 3s rotation */
+    /* Hero — big centered products, fade every 3s */
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
-    const heroEl = track.parentElement;
     function pickHeroProducts() {
       const all = (catalog?.products || []).filter((p) => p.image && p.price != null);
       const festive = all.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
@@ -1641,11 +1651,11 @@
       return picked.length ? picked : all.slice(0, 12);
     }
     const heroProducts = pickHeroProducts();
-    let index = 0, playing = true, timer = null, moving = false, slideW = 0;
-    track.innerHTML = heroProducts.map((p) => {
+    let index = 0, playing = true, timer = null;
+    track.innerHTML = heroProducts.map((p, i) => {
       const brand = (p.brand || "").replace(/^shop\s+/i, "");
       const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
-      return '<article class="hero-slide" data-sku="' + escapeHtml(String(p.sku)) + '">' +
+      return '<article class="hero-slide' + (i === 0 ? " on" : "") + '" data-sku="' + escapeHtml(String(p.sku)) + '">' +
         '<div class="shot"><img referrerpolicy="no-referrer" decoding="async" src="' + p.image + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
         '<div class="meta-card">' +
         '<span class="tag">Velvet Christmas</span>' +
@@ -1659,64 +1669,20 @@
       '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
     ).join("");
     const slides = [...track.querySelectorAll(".hero-slide")];
-    function measure() {
-      slideW = Math.round(heroEl.getBoundingClientRect().width);
-      if (!slideW) return;
-      slides.forEach((slide) => {
-        slide.style.width = slideW + "px";
-        slide.style.flex = "0 0 " + slideW + "px";
-      });
-    }
-    function paint(animate) {
-      if (!heroProducts.length || !slideW) return;
-      track.classList.toggle("no-anim", !animate);
-      track.style.transform = "translate3d(" + (-index * slideW) + "px,0,0)";
-      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
-      if (!animate) {
-        // force reflow then restore animation for next swipe
-        void track.offsetWidth;
-        track.classList.remove("no-anim");
-      }
-    }
-    function show(i, animate) {
+    function show(i) {
       if (!heroProducts.length) return;
-      if (!slideW) measure();
-      if (!slideW) return;
       index = ((i % heroProducts.length) + heroProducts.length) % heroProducts.length;
-      paint(animate !== false);
+      slides.forEach((slide, n) => slide.classList.toggle("on", n === index));
+      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
     }
-    function next() {
-      if (moving) return;
-      moving = true;
-      show(index + 1, true);
-      window.setTimeout(() => { moving = false; }, 420);
-    }
-    function prev() {
-      if (moving) return;
-      moving = true;
-      show(index - 1, true);
-      window.setTimeout(() => { moving = false; }, 420);
-    }
+    function next() { show(index + 1); }
+    function prev() { show(index - 1); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
       if (!playing || heroProducts.length < 2) return;
-      timer = setInterval(() => { if (!moving) next(); }, 3000);
+      timer = setInterval(next, 3000);
     }
-    function relayout() {
-      measure();
-      show(index, false);
-    }
-    if (window.ResizeObserver) {
-      new ResizeObserver(() => relayout()).observe(heroEl);
-    } else {
-      window.addEventListener("resize", relayout);
-    }
-    track.querySelectorAll("img").forEach((img) => {
-      if (img.complete) return;
-      img.addEventListener("load", () => relayout(), { once: true });
-      img.addEventListener("error", () => relayout(), { once: true });
-    });
     document.getElementById("heroNext").onclick = () => { next(); start(); };
     document.getElementById("heroPrev").onclick = () => { prev(); start(); };
     document.getElementById("heroPause").onclick = () => {
@@ -1726,11 +1692,7 @@
         : '<path d="M8 5v14l11-7z"></path>';
       start();
     };
-    [...dots.children].forEach((d, i) => d.onclick = () => {
-      if (moving) return;
-      show(i, true);
-      start();
-    });
+    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
     track.querySelectorAll("[data-add]").forEach((btn) => {
       btn.onclick = (e) => {
         e.preventDefault();
@@ -1738,8 +1700,7 @@
         addToBag(btn.getAttribute("data-add"), btn);
       };
     });
-    measure();
-    show(0, false);
+    show(0);
     start();
 
     document.getElementById("cats").innerHTML = categories.map((c) =>
