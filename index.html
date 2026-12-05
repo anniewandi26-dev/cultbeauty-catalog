@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商品与价格</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; --ink: #111; --muted: #5c5c5c; --line: #e6e6e6; --bg: #fafafa; --sale: #b74604; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+    header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+    .bar { max-width: 1280px; margin: 0 auto; padding: 16px 20px 12px; }
+    h1 { font-size: 22px; letter-spacing: -0.03em; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    input, select { font: inherit; border: 1px solid #ccc; padding: 10px 12px; background: #fff; }
+    input { flex: 1; min-width: 220px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chips button { border: 1px solid #ccc; background: #fff; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+    .chips button.on { background: #111; color: #fff; border-color: #111; }
+    main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 16px; }
+    article { display: flex; flex-direction: column; min-width: 0; }
+    article a.shot { aspect-ratio: 1; background: var(--bg); display: block; }
+    article img { width: 100%; height: 100%; object-fit: cover; }
+    .name { margin: 10px 0 6px; font-size: 14px; line-height: 1.35; font-weight: 500; }
+    .name a { color: inherit; text-decoration: none; }
+    .name a:hover { text-decoration: underline; }
+    .badge { display: inline-block; font-size: 11px; letter-spacing: 0.04em; border: 1px solid #111; padding: 2px 6px; margin-bottom: 6px; }
+    .price { font-size: 14px; }
+    .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+    .now { font-weight: 600; }
+    .stars { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 28px; }
+    .pager button { font: inherit; padding: 8px 14px; border: 1px solid #111; background: #fff; cursor: pointer; }
+    .pager button:disabled { opacity: 0.35; cursor: default; }
+    .empty { padding: 48px 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>商品与价格</h1>
+      <p class="meta" id="meta">正在读取目录…</p>
+      <div class="tools">
+        <input id="q" type="search" placeholder="搜索商品名称或编号" />
+        <select id="sort">
+          <option value="name">按名称</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+          <option value="rating">评分从高到低</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </header>
+  <main>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>没有匹配的商品。</p>
+    <div class="pager">
+      <button id="prev" type="button">上一页</button>
+      <span id="pageLabel"></span>
+      <button id="next" type="button">下一页</button>
+    </div>
+  </main>
+  <script src="data/products.js"></script>
+  <script>
+    const PAGE = 48;
+    const catalog = window.CATALOG;
+    const meta = document.getElementById("meta");
+    const grid = document.getElementById("grid");
+    const empty = document.getElementById("empty");
+    const chips = document.getElementById("chips");
+    const q = document.getElementById("q");
+    const sort = document.getElementById("sort");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const pageLabel = document.getElementById("pageLabel");
+
+    if (!catalog || !Array.isArray(catalog.products)) {
+      meta.textContent = "还没有商品数据。抓取完成后刷新此页。";
+      document.querySelector(".pager").hidden = true;
+    } else {
+      const names = Object.fromEntries((catalog.categories || []).map((c) => [c.id, c.name]));
+      let category = "all";
+      let page = 1;
+
+      const money = (n) => (n == null ? "" : Number(n).toFixed(2) + "€");
+
+      function filtered() {
+        const query = q.value.trim().toLowerCase();
+        let rows = catalog.products.filter((p) => {
+          if (category !== "all" && !(p.categories || []).includes(category)) return false;
+          if (!query) return true;
+          return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query);
+        });
+        const key = sort.value;
+        rows = rows.slice().sort((a, b) => {
+          if (key === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
+          if (key === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
+          if (key === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
+          return (a.name || "").localeCompare(b.name || "");
+        });
+        return rows;
+      }
+
+      function render() {
+        const rows = filtered();
+        const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+        if (page > pages) page = pages;
+        const slice = rows.slice((page - 1) * PAGE, page * PAGE);
+        const when = catalog.fetchedAt ? catalog.fetchedAt.replace("T", " ").slice(0, 16) : "";
+        meta.textContent = rows.length + " 件商品 · 价格为欧元现价" + (when ? " · 抓取于 " + when : "");
+        grid.innerHTML = slice.map((p) => {
+          const img = p.image ? '<img alt="" referrerpolicy="no-referrer" src="' + p.image + '" loading="lazy" />' : "";
+          const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
+          const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
+          const stars = p.rating ? '<div class="stars">' + p.rating + " / 5" + (p.reviews ? " · " + p.reviews + " 条评价" : "") + "</div>" : "";
+          const brandName = (p.brand || "").replace(/^shop\s+/i, "");
+          const brand = brandName ? '<div class="stars">' + escapeHtml(brandName) + "</div>" : "";
+          const cats = (p.categories || []).map((id) => names[id] || id).join(" · ");
+          return '<article><a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + img + "</a>" +
+            badge + '<h2 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h2>" +
+            '<div class="price">' + rrp + '<span class="now">' + (p.price == null ? "暂无标价" : money(p.price)) + "</span></div>" +
+            brand + stars + (cats ? '<div class="stars">' + escapeHtml(cats) + "</div>" : "") + "</article>";
+        }).join("");
+        empty.hidden = rows.length !== 0;
+        prev.disabled = page <= 1;
+        next.disabled = page >= pages;
+        pageLabel.textContent = rows.length ? page + " / " + pages : "";
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      const allBtn = document.createElement("button");
+      allBtn.textContent = "全部";
+      allBtn.className = "on";
+      allBtn.onclick = () => { category = "all"; page = 1; [...chips.children].forEach((b) => b.classList.remove("on")); allBtn.classList.add("on"); render(); };
+      chips.appendChild(allBtn);
+      (catalog.categories || []).forEach((c) => {
+        const b = document.createElement("button");
+        b.textContent = c.name;
+        b.onclick = () => { category = c.id; page = 1; [...chips.children].forEach((x) => x.classList.remove("on")); b.classList.add("on"); render(); };
+        chips.appendChild(b);
+      });
+      q.oninput = () => { page = 1; render(); };
+      sort.onchange = () => { page = 1; render(); };
+      prev.onclick = () => { page--; render(); };
+      next.onclick = () => { page++; render(); };
+      render();
+    }
+  </script>
+</body>
+</html>
