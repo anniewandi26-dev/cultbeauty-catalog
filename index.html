@@ -684,13 +684,141 @@
       content: "✦ ";
       color: var(--gold);
     }
-    .cats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
-    .cats a { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
-    .cats img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; background: var(--surface); }
+    .section-head h2 { margin: 0; }
+    .section-head .linkish {
+      border: 0;
+      background: none;
+      color: var(--promo);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .cats {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 2px 8px;
+      margin: 0 -12px;
+      padding-left: 12px;
+      padding-right: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cats a {
+      flex: 0 0 72%;
+      max-width: 280px;
+      scroll-snap-align: start;
+      position: relative;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #163528;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(16,38,28,.12);
+    }
+    .cats img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+    .cats .cat-copy {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px 14px 14px;
+      background: linear-gradient(180deg, transparent, rgba(16,38,28,.88));
+    }
+    .cats .cat-copy strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 4px;
+    }
+    .cats .cat-copy span {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #163528;
+      background: #e8c56a;
+      padding: 7px 10px;
+    }
+    .pick-rail {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 2px 2px 6px;
+      margin: 0 -12px;
+      padding-left: 12px;
+      padding-right: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .pick-rail::-webkit-scrollbar { display: none; }
+    .pick-card {
+      flex: 0 0 46%;
+      max-width: 180px;
+      scroll-snap-align: start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .pick-card .shot {
+      aspect-ratio: 1;
+      background: var(--surface);
+      display: block;
+      overflow: hidden;
+    }
+    .pick-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pick-card .body {
+      padding: 8px 8px 10px;
+    }
+    .pick-card .name {
+      margin: 0 0 4px;
+      font-size: 12px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pick-card .price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .pick-card .atb {
+      margin-top: 0;
+      padding: 8px 6px;
+      font-size: 10px;
+    }
 
     .catalog-head {
       display: grid;
@@ -1207,8 +1335,21 @@
   </div>
 
   <section class="section">
-    <h2>Shop festive categories</h2>
+    <div class="section-head">
+      <h2>Shop by mood</h2>
+      <button class="linkish" type="button" data-cat="all" data-jump-shop>See all</button>
+    </div>
+    <p class="meta" style="margin:-4px 0 10px">Swipe for gifting, glow and fragrance edits.</p>
     <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Luxury picks</h2>
+      <button class="linkish" type="button" id="luxHigh" data-jump-shop>€150+</button>
+    </div>
+    <p class="meta" style="margin:-4px 0 10px">Clear, larger gifts worth opening first.</p>
+    <div class="pick-rail" id="pickRail"></div>
   </section>
 
   <section class="section" id="shop">
@@ -1289,12 +1430,10 @@
   <script>
     const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
     const categories = [
-      { label: "CHRISTMAS", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
-      { label: "NOW. NEW. NEXT.", img: img("22/original-HPBtn_NNN-120722.png"), cat: "new" },
-      { label: "GIFTING", img: img("34/original-CultResidency_UpdatedButton_Loccitane-103334.png"), cat: "christmas" },
-      { label: "MAKEUP", img: img("20/original-MAKEUP-150920.png"), cat: "makeup" },
-      { label: "SKIN", img: img("32/original-SKIN-150932.png"), cat: "skincare" },
-      { label: "FRAGRANCE", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
+      { label: "Christmas gifting", sub: "Sets & wow moments", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
+      { label: "Party makeup", sub: "Glow for nights out", img: img("20/original-MAKEUP-150920.png"), cat: "makeup" },
+      { label: "Skin rituals", sub: "Serum & cream edits", img: img("32/original-SKIN-150932.png"), cat: "skincare" },
+      { label: "Fragrance", sub: "Signature scents", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
     ];
     const locales = [
       { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" },
@@ -1990,6 +2129,7 @@
           localStorage.setItem("velvetaura-locale", locale.id);
           updateBagCount();
           render();
+          renderPickRail();
           if (activePanel === "bag") openPanel("bag");
           else openPanel("locale");
           toast("Currency set to " + locale.currency);
@@ -2131,8 +2271,50 @@
     start();
 
     document.getElementById("cats").innerHTML = categories.map((c) =>
-      '<a href="#shop" data-cat="' + c.cat + '"><img referrerpolicy="no-referrer" src="' + c.img + '" alt="" /><span>' + c.label + "</span></a>"
+      '<a href="#shop" data-cat="' + c.cat + '">' +
+      '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + c.img + '" alt="" />' +
+      '<div class="cat-copy"><strong>' + escapeHtml(c.label) + "</strong>" +
+      '<div class="sub" style="color:rgba(255,255,255,.82);margin:0">' + escapeHtml(c.sub) + "</div>" +
+      "<span>Shop now</span></div></a>"
     ).join("");
+
+    const pickRail = document.getElementById("pickRail");
+    const luxuryPicks = allProducts
+      .filter((p) => p.image && Number(p.price) >= 150)
+      .sort((a, b) => Number(b.price) - Number(a.price))
+      .slice(0, 10);
+    function renderPickRail() {
+      pickRail.innerHTML = luxuryPicks.map((p) =>
+        '<article class="pick-card">' +
+        '<a class="shot" href="#shop" data-focus-sku="' + escapeHtml(String(p.sku)) + '">' +
+        '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + p.image + '" alt="" /></a>' +
+        '<div class="body"><div class="name">' + escapeHtml(p.name || p.sku) + "</div>" +
+        '<div class="price">' + money(p.price) + "</div>" +
+        '<button class="atb" type="button" data-add="' + escapeHtml(String(p.sku)) + '">ADD TO BAG</button></div></article>'
+      ).join("") || '<p class="meta">Luxury picks loading…</p>';
+    }
+    renderPickRail();
+    pickRail.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn && pickRail.contains(addBtn)) {
+        addToBag(addBtn.getAttribute("data-add"), addBtn);
+        return;
+      }
+      const focus = e.target.closest("[data-focus-sku]");
+      if (focus) {
+        e.preventDefault();
+        document.getElementById("q").value = productMap[focus.getAttribute("data-focus-sku")]?.name || "";
+        page = 1;
+        setCategory("all");
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("luxHigh").onclick = () => {
+      sort.value = "price-desc";
+      page = 1;
+      setCategory("all");
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    };
 
     let filterCacheKey = "";
     let filterCacheRows = null;
