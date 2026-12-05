@@ -36,6 +36,18 @@
       min-height: 100vh;
       box-shadow: 0 0 40px rgba(0,0,0,.12);
       position: relative;
+      overflow-x: hidden;
+    }
+    .app.locked {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(430px, 100%);
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      z-index: 50;
     }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
@@ -403,12 +415,8 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .overlay {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: min(430px, 100%);
-      transform: translateX(-50%);
+      position: absolute;
+      inset: 0;
       background: rgba(0,0,0,.45);
       z-index: 60;
       opacity: 0;
@@ -417,35 +425,45 @@
     }
     .overlay.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed;
+      position: absolute;
       top: 0;
-      right: 50%;
-      width: min(430px, 100%);
+      right: 0;
+      width: 100%;
       height: 100%;
       background: #fff;
       z-index: 70;
-      transform: translateX(50%) translateX(100%);
+      transform: translateX(100%);
       transition: transform .28s ease;
       display: flex;
       flex-direction: column;
       box-shadow: -8px 0 30px rgba(0,0,0,.12);
+      pointer-events: none;
     }
-    .drawer.open { transform: translateX(50%) translateX(0); }
+    .drawer.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
     .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 18px 18px 14px;
       border-bottom: 1px solid var(--line);
+      flex: none;
     }
     .drawer-head h2 { margin: 0; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
     .drawer-close {
       border: 0;
-      background: none;
-      font-size: 24px;
+      background: #f3f3f3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 22px;
       line-height: 1;
       cursor: pointer;
-      padding: 0 4px;
+      padding: 0;
+      display: grid;
+      place-items: center;
     }
     .drawer-body { flex: 1; overflow: auto; padding: 16px 18px; }
     .drawer-foot {
@@ -585,7 +603,8 @@
 
     @media (min-width: 900px) {
       body { padding: 24px 0; }
-      .app { min-height: calc(100vh - 48px); border-radius: 18px; overflow: hidden; }
+      .app { min-height: calc(100vh - 48px); border-radius: 18px; overflow-x: hidden; }
+      .app.locked { border-radius: 0; top: 0; height: 100%; }
     }
   </style>
 </head>
@@ -729,18 +748,18 @@
     </div>
     <div class="copy">© 2026 Wandi Beauty</div>
   </footer>
-  </div>
 
   <div class="overlay" id="overlay" hidden></div>
 
   <aside class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head">
-      <h2 id="drawerTitle">Bag</h2>
+      <h2 id="drawerTitle">购物车</h2>
       <button class="drawer-close" type="button" id="drawerClose" aria-label="Close">×</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot" id="drawerFoot" hidden></div>
   </aside>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -869,6 +888,8 @@
       return false;
     }
 
+    const appShell = document.querySelector(".app");
+    let lockScrollY = 0;
     function closePanel() {
       activePanel = null;
       drawer.classList.remove("open");
@@ -876,13 +897,18 @@
       overlay.classList.remove("open");
       overlay.hidden = true;
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+      appShell.classList.remove("locked");
+      window.scrollTo(0, lockScrollY);
     }
     function openPanel(name) {
       activePanel = name;
+      lockScrollY = window.scrollY || window.pageYOffset;
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("open"));
       drawer.classList.add("open");
       drawer.setAttribute("aria-hidden", "false");
+      appShell.classList.add("locked");
       document.body.style.overflow = "hidden";
       drawerFoot.hidden = true;
       drawerFoot.innerHTML = "";
@@ -1174,6 +1200,8 @@
     document.getElementById("drawerClose").onclick = closePanel;
     overlay.onclick = closePanel;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+    // Ensure page is never stuck locked on load
+    closePanel();
 
     const mobileNav = document.getElementById("mobileNav");
     const mobileSearch = document.getElementById("mobileSearch");
