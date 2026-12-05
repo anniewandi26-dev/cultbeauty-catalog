@@ -35,6 +35,7 @@
         radial-gradient(800px 520px at 100% 0%, rgba(155,45,60,.22), transparent 52%),
         linear-gradient(165deg, #1f3a2e 0%, #2a4a3a 40%, #1a2e24 100%);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     .app {
       max-width: 390px;
@@ -666,6 +667,10 @@
     .section {
       margin: 0 auto;
       padding: 16px 12px 6px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
     .section h2 {
       margin: 0 0 10px;
@@ -713,43 +718,72 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 10px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .grid > article {
-      content-visibility: auto;
-      contain-intrinsic-size: 320px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
     article .shot {
       aspect-ratio: 1;
       background: var(--surface);
       display: block;
+      width: 100%;
+      overflow: hidden;
     }
-    article img { width: 100%; height: 100%; object-fit: cover; }
+    article img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge {
       display: inline-block;
-      margin-top: 10px;
-      font-size: 11px;
+      margin-top: 8px;
+      font-size: 10px;
       border: 1px solid var(--gold);
       color: var(--usp);
       padding: 2px 6px;
       letter-spacing: 0.04em;
+      max-width: 100%;
     }
-    .name { margin: 8px 0 6px; font-size: 14px; line-height: 1.35; font-weight: 500; }
-    .price { font-size: 14px; }
+    .name {
+      margin: 8px 0 6px;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 500;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .name a {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price { font-size: 13px; }
     .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
     .now { font-weight: 600; }
-    .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .atb {
       margin-top: 10px;
       width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       border: 0;
       background: var(--ink);
       color: #fff;
-      padding: 10px;
-      font-size: 12px;
+      padding: 10px 6px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       cursor: pointer;
     }
     .atb:hover { background: #3a2b36; }
