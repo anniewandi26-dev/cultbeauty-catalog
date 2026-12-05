@@ -127,14 +127,134 @@
       flex: none;
     }
 
-    /* Promo strip */
+    /* Festive offer zone */
+    .festive-offer {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(420px 180px at 50% -20%, rgba(198,161,91,.28), transparent 70%),
+        linear-gradient(180deg, #143024 0%, #1f4d38 42%, #f3f7f4 42%, #fffdf9 100%);
+    }
+    .festive-offer .fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .festive-offer .flake {
+      position: absolute;
+      top: -12%;
+      width: 8px;
+      height: 8px;
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat,
+        linear-gradient(45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%),
+        linear-gradient(-45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%);
+      color: rgba(255,255,255,.9);
+      animation: flake-fall linear infinite;
+      filter: drop-shadow(0 0 4px rgba(255,255,255,.35));
+    }
+    .festive-offer .flake:nth-child(1) { left: 8%; animation-duration: 7s; animation-delay: 0s; width: 11px; height: 11px; }
+    .festive-offer .flake:nth-child(2) { left: 22%; animation-duration: 9s; animation-delay: -2s; width: 7px; height: 7px; }
+    .festive-offer .flake:nth-child(3) { left: 38%; animation-duration: 6.5s; animation-delay: -1s; width: 10px; height: 10px; }
+    .festive-offer .flake:nth-child(4) { left: 55%; animation-duration: 8s; animation-delay: -3.5s; width: 8px; height: 8px; }
+    .festive-offer .flake:nth-child(5) { left: 68%; animation-duration: 7.5s; animation-delay: -1.8s; width: 12px; height: 12px; }
+    .festive-offer .flake:nth-child(6) { left: 82%; animation-duration: 10s; animation-delay: -4s; width: 7px; height: 7px; }
+    .festive-offer .flake:nth-child(7) { left: 92%; animation-duration: 6.8s; animation-delay: -0.6s; width: 9px; height: 9px; }
+    @keyframes flake-fall {
+      0% { transform: translate3d(0,-10%,0) rotate(0deg); opacity: 0; }
+      12% { opacity: .9; }
+      100% { transform: translate3d(18px, 118%, 0) rotate(220deg); opacity: 0; }
+    }
+    .festive-offer .ornament {
+      position: absolute;
+      width: 18px;
+      height: 22px;
+      border-radius: 50% 50% 48% 48%;
+      top: 58%;
+      box-shadow: inset -3px -4px 0 rgba(0,0,0,.12);
+      animation: ornament-sway 3.2s ease-in-out infinite;
+    }
+    .festive-offer .ornament::before {
+      content: "";
+      position: absolute;
+      top: -6px; left: 50%;
+      width: 2px; height: 6px;
+      transform: translateX(-50%);
+      background: var(--gold);
+    }
+    .festive-offer .ornament::after {
+      content: "";
+      position: absolute;
+      top: -9px; left: 50%;
+      width: 8px; height: 4px;
+      margin-left: -4px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    .festive-offer .ornament.red { left: 10%; background: radial-gradient(circle at 35% 30%, #ff7a86, #9b2d3c); }
+    .festive-offer .ornament.gold { right: 10%; left: auto; background: radial-gradient(circle at 35% 30%, #f0d58a, #c6a15b); animation-delay: -.8s; }
+    .festive-offer .ornament.green { left: 78%; top: 64%; background: radial-gradient(circle at 35% 30%, #7dcea0, #1f4d38); animation-delay: -1.4s; width: 14px; height: 17px; }
+    @keyframes ornament-sway {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(3px); }
+    }
+    .festive-offer .gift {
+      position: absolute;
+      width: 28px;
+      height: 22px;
+      bottom: 14px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #c0394a, #9b2d3c);
+      box-shadow: 0 4px 10px rgba(20,48,36,.18);
+      animation: gift-bounce 2.8s ease-in-out infinite;
+    }
+    .festive-offer .gift::before {
+      content: "";
+      position: absolute;
+      inset: 0 42% 0 42%;
+      background: var(--gold);
+    }
+    .festive-offer .gift::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 38%;
+      height: 5px;
+      background: var(--gold);
+    }
+    .festive-offer .gift.left { left: 14px; }
+    .festive-offer .gift.right { right: 14px; animation-delay: -1.2s; background: linear-gradient(180deg, #2f6b4f, #1f4d38); }
+    @keyframes gift-bounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    .festive-offer .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+      animation: sparkle-pop 2.4s ease-in-out infinite;
+    }
+    .festive-offer .sparkle.s1 { top: 52%; left: 22%; }
+    .festive-offer .sparkle.s2 { top: 70%; right: 24%; animation-delay: -.7s; }
+    .festive-offer .sparkle.s3 { top: 48%; right: 36%; animation-delay: -1.3s; width: 8px; height: 8px; }
+    @keyframes sparkle-pop {
+      0%, 100% { opacity: .25; transform: scale(.6) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+
     .promo {
-      background: linear-gradient(90deg, #7f1f2d 0%, #9b2d3c 45%, #c6a15b 100%);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(90deg, #7f1f2d 0%, #9b2d3c 40%, #c6a15b 100%);
       background-size: 200% 100%;
       animation: promo-shimmer 6s ease-in-out infinite;
       color: #fff;
       text-align: center;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -143,8 +263,6 @@
       width: 100%;
       border: 0;
       cursor: pointer;
-      position: relative;
-      z-index: 2;
       text-shadow: 0 1px 0 rgba(0,0,0,.2);
     }
     @keyframes promo-shimmer {
@@ -154,36 +272,49 @@
 
     .festive-banner {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       display: grid;
-      gap: 4px;
-      padding: 14px 16px 12px;
+      gap: 6px;
+      padding: 22px 48px 26px;
       text-align: center;
-      background:
-        linear-gradient(180deg, rgba(31,77,56,.08), transparent 70%),
-        var(--surface);
-      border-bottom: 1px solid var(--line);
     }
     .festive-banner .eyebrow {
       margin: 0;
       font-size: 11px;
       letter-spacing: .16em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #8a6d35;
       font-weight: 600;
     }
     .festive-banner h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--pine);
     }
     .festive-banner p {
       margin: 0;
       font-size: 13px;
       color: var(--muted);
+    }
+    .festive-banner .deal {
+      margin: 4px auto 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(198,161,91,.55);
+      background: rgba(255,253,249,.85);
+      color: var(--promo);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .festive-banner .deal span {
+      color: var(--pine);
+      font-weight: 600;
     }
 
     .lights {
@@ -710,7 +841,8 @@
       z-index: 2;
     }
     @media (prefers-reduced-motion: reduce) {
-      .app::before, .promo, .lights span, .usp-track { animation: none !important; }
+      .app::before, .promo, .lights span, .usp-track,
+      .festive-offer .flake, .festive-offer .ornament, .festive-offer .gift, .festive-offer .sparkle { animation: none !important; }
     }
     .foot {
       margin: 0 auto;
@@ -754,7 +886,7 @@
       <span class="usp-dot" aria-hidden="true"></span>
       <button type="button" data-cat="christmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>Shop the Christmas edit</button>
       <span class="usp-dot" aria-hidden="true"></span>
-      <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Festive 15% off with FIRST15</button>
+      <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Festive 20% off over €200</button>
       <span class="usp-dot" aria-hidden="true"></span>
       <button type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for holiday exclusives</button>
       <span class="usp-dot" aria-hidden="true"></span>
@@ -762,11 +894,26 @@
       <span class="usp-dot" aria-hidden="true"></span>
     </div>
   </div>
-  <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 15% OFF your first haul with code FIRST15</button>
-  <div class="festive-banner">
-    <p class="eyebrow">Season of glow</p>
-    <h1>A Velvet Christmas</h1>
-    <p>Gifts, glow and fragrance for the festive season.</p>
+  <div class="festive-offer">
+    <div class="fx" aria-hidden="true">
+      <i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i>
+      <i class="flake"></i><i class="flake"></i><i class="flake"></i>
+      <span class="ornament red"></span>
+      <span class="ornament gold"></span>
+      <span class="ornament green"></span>
+      <span class="gift left"></span>
+      <span class="gift right"></span>
+      <span class="sparkle s1"></span>
+      <span class="sparkle s2"></span>
+      <span class="sparkle s3"></span>
+    </div>
+    <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €200+</button>
+    <div class="festive-banner">
+      <p class="eyebrow">Season of glow</p>
+      <h1>A Velvet Christmas</h1>
+      <p>Gifts, glow and fragrance for the festive season.</p>
+      <div class="deal">20% OFF <span>on orders €200+</span></div>
+    </div>
   </div>
 
   <header class="header">
@@ -811,8 +958,8 @@
     </nav>
   </header>
 
-  <button class="welcome" type="button" data-action="apply-promo" aria-label="Apply FIRST15 welcome offer">
-    <img referrerpolicy="no-referrer" alt="A Welcome TREAT. 15% OFF your first beauty haul with code FIRST15." src="https://static.thcdn.com/widgets/257-eu/27/original-DESKTOP_StripBanner-153127.png" />
+  <button class="welcome" type="button" data-action="apply-promo" aria-label="Apply festive 20% off over 200 offer">
+    <img referrerpolicy="no-referrer" alt="Festive offer: 20% OFF when you spend 200 or more." src="https://static.thcdn.com/widgets/257-eu/27/original-DESKTOP_StripBanner-153127.png" />
   </button>
 
   <section class="hero" aria-label="Featured promotions">
@@ -987,6 +1134,10 @@
     }
     let cart = readCart();
     let promo = localStorage.getItem("velvetaura-promo") || "";
+    if (promo === "FIRST15") {
+      promo = "FESTIVE20";
+      localStorage.setItem("velvetaura-promo", promo);
+    }
 
     function money(n) {
       if (n == null || Number.isNaN(Number(n))) return "—";
@@ -1011,8 +1162,12 @@
         return sum + (p?.price || 0) * i.qty;
       }, 0);
     }
+    const FESTIVE_MIN = 200;
+    const FESTIVE_RATE = 0.2;
     function discountAmount(subtotal) {
-      return promo === "FIRST15" ? subtotal * 0.15 : 0;
+      if (promo !== "FESTIVE20") return 0;
+      if (Number(subtotal) < FESTIVE_MIN) return 0;
+      return subtotal * FESTIVE_RATE;
     }
     function updateBagCount() {
       const n = cartCount();
@@ -1048,15 +1203,14 @@
     }
     function applyPromo(code) {
       code = String(code || "").trim().toUpperCase();
-      if (code === "FIRST15") {
-        promo = "FIRST15";
+      if (code === "FESTIVE20" || code === "FIRST15" || code === "") {
+        promo = "FESTIVE20";
         localStorage.setItem("velvetaura-promo", promo);
-        toast("Code FIRST15 applied — 15% off");
+        toast("Festive 20% off unlocked — spend €200+");
         if (activePanel === "bag") openPanel("bag");
-        else openPanel("bag");
         return true;
       }
-      toast("Invalid code. Try FIRST15");
+      toast("Invalid code. Try FESTIVE20");
       return false;
     }
 
@@ -1118,7 +1272,8 @@
       drawerFoot.innerHTML =
         '<div class="promo-row"><input id="promoInput" placeholder="Promo code" value="' + escapeHtml(promo) + '" /><button type="button" id="promoApply">APPLY</button></div>' +
         '<div class="summary-row"><span>Subtotal</span><span>' + money(subtotal) + "</span></div>" +
-        (discount ? '<div class="summary-row"><span>FIRST15 (15%)</span><span>-' + money(discount) + "</span></div>" : "") +
+        (discount ? '<div class="summary-row"><span>FESTIVE20 (20%)</span><span>-' + money(discount) + "</span></div>" :
+          (promo === "FESTIVE20" ? '<div class="summary-row"><span>FESTIVE20</span><span>Spend ' + money(FESTIVE_MIN) + "+ to unlock 20%</span></div>" : "")) +
         '<div class="summary-row total"><span>Total</span><span>' + money(total) + "</span></div>" +
         '<button class="primary-btn" type="button" id="checkoutBtn">CHECKOUT</button>' +
         '<button class="secondary-btn" type="button" id="clearBag">CLEAR BAG</button>';
@@ -1198,10 +1353,10 @@
         else if (/make ?up|lip|mascara|blush/.test(qLower)) { reply = "Makeup picks are in the Makeup category. Want glow or party glam?"; cat = "makeup"; }
         else if (/perfume|fragrance|scent/.test(qLower)) { reply = "Explore Fragrance for discovery sets and signature scents."; cat = "fragrance"; }
         else if (/gift|christmas|advent/.test(qLower)) { reply = "Gift sets and holiday edits live under Christmas / Gifting."; cat = "christmas"; }
-        else if (/discount|sale|first15|promo/.test(qLower)) { reply = "Use code FIRST15 for 15% off your first haul. I can apply it to your bag."; }
+        else if (/discount|sale|first15|festive20|promo|christmas/.test(qLower)) { reply = "Use code FESTIVE20 for 20% off when your bag totals €200 or more."; }
         log.innerHTML += '<div class="bubble bot">' + escapeHtml(reply) + "</div>";
         log.scrollTop = log.scrollHeight;
-        if (/first15|promo|discount/.test(qLower)) applyPromo("FIRST15");
+        if (/first15|festive20|promo|discount/.test(qLower)) applyPromo("FESTIVE20");
         if (cat) {
           setTimeout(() => { closePanel(); setCategory(cat); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); }, 400);
         }
@@ -1233,14 +1388,14 @@
     const infoCopy = {
       shipping: ["Shipping", "Orders over the free-delivery threshold ship for free with standard delivery. International timings vary by destination."],
       returns: ["Returns", "Most unused items can be returned within 30 days. Opened cosmetics may be excluded for hygiene reasons."],
-      help: ["Help Centre", "Search products above, use Ask VelvetAura for recommendations, or open your bag to apply promo code FIRST15."],
+      help: ["Help Centre", "Search products above, use Ask VelvetAura for recommendations, or open your bag to apply promo code FESTIVE20 for 20% off over €200."],
       contact: ["Contact Us", "Email support@urbanchicbeauty.com and we will get back within 1–2 working days."],
       about: ["About Us", "VelvetAura Beauty curates the now, new and next in skincare, makeup, fragrance and more."],
       status: ["Status Points", "Earn points on every order when signed in. 120 welcome points are added to new accounts."],
       terms: ["Terms & Conditions", "Demo storefront for browsing and bagging products. No real payment is processed."],
       privacy: ["Privacy Policy", "Account email and bag contents are stored only in your browser (localStorage)."],
       cookies: ["Cookie Policy", "This demo uses localStorage for bag, account and locale preferences."],
-      student: ["Student Discounts", "Students can browse the Offers category. Promo FIRST15 also gives 15% off first orders."],
+      student: ["Student Discounts", "Students can browse the Offers category. Promo FESTIVE20 gives 20% off when you spend €200 or more."],
       refer: ["Refer A Friend", "Share VelvetAura Beauty with a friend. Demo referral credit can be simulated after signup."],
       affiliates: ["Affiliates", "Affiliate programme coming soon. For now, explore the full catalog below."]
     };
@@ -1384,7 +1539,7 @@
       el.addEventListener("click", () => openPanel(el.getAttribute("data-open")));
     });
     document.querySelectorAll("[data-action=apply-promo]").forEach((el) => {
-      el.addEventListener("click", () => applyPromo("FIRST15"));
+      el.addEventListener("click", () => applyPromo("FESTIVE20"));
     });
     document.getElementById("drawerClose").onclick = closePanel;
     overlay.onclick = closePanel;
