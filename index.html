@@ -870,6 +870,46 @@
       line-height: 1.4;
     }
     .spin-hint strong { color: var(--pine); }
+    .spin-alert {
+      position: absolute;
+      inset: 0;
+      z-index: 75;
+      display: grid;
+      place-items: center;
+      padding: 24px 18px;
+      background: rgba(16, 38, 28, .55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .spin-alert.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .spin-alert-card {
+      width: min(320px, 100%);
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      padding: 22px 18px 16px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(10,24,18,.28);
+    }
+    .spin-alert-card h3 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      color: var(--pine);
+      font-weight: 600;
+    }
+    .spin-alert-card p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .spin-alert-card .primary-btn { margin-top: 0; }
+    .spin-hub:disabled { opacity: .7; cursor: not-allowed; }
+    .spin-hub:not(:disabled) { cursor: pointer; }
     .voucher-list { display: grid; gap: 10px; margin: 12px 0; }
     .voucher-card {
       border: 1px dashed var(--gold);
@@ -1499,6 +1539,15 @@
     <div class="copy">© 2026 VelvetAura Beauty</div>
   </footer>
 
+  <div class="spin-alert" id="spinAlert" hidden>
+    <div class="spin-alert-card" role="dialog" aria-modal="true" aria-labelledby="spinAlertTitle">
+      <h3 id="spinAlertTitle">Register to spin</h3>
+      <p id="spinAlertCopy">Please register an account first. Each account gets one lucky spin chance.</p>
+      <button class="primary-btn" type="button" id="spinAlertPrimary">REGISTER</button>
+      <button class="secondary-btn" type="button" id="spinAlertClose">NOT NOW</button>
+    </div>
+  </div>
+
   <div class="overlay" id="overlay" hidden></div>
 
   <aside class="drawer" id="drawer" aria-hidden="true">
@@ -1778,9 +1827,7 @@
         hub.textContent = "SPIN";
         if (hint) {
           hint.hidden = false;
-          hint.innerHTML = spinPromptShown
-            ? 'Create a free account first — then you can spin.'
-            : 'Tap <strong>SPIN</strong> to play — members only.';
+          hint.innerHTML = 'Tap <strong>SPIN</strong> — register an account to get one lucky chance.';
         }
         if (result && !spinning && !spinPromptShown) result.textContent = "";
         return;
@@ -1789,7 +1836,8 @@
       registerBtn.hidden = true;
       const gate = canSpinAccount();
       if (!spinning) {
-        hub.disabled = !gate.ok;
+        // Keep SPIN clickable so guests/members always get feedback
+        hub.disabled = false;
         hub.textContent = "SPIN";
       }
       if (hint) {
@@ -2514,7 +2562,35 @@
       return '<div class="spin-label' + (seg.dark ? " dark" : "") + '" style="transform: translate(-50%, -50%) rotate(' + rot + "deg) translateY(-112px)\">" +
         escapeHtml(seg.label) + "</div>";
     }).join("");
+    const spinAlert = document.getElementById("spinAlert");
+    const spinAlertTitle = document.getElementById("spinAlertTitle");
+    const spinAlertCopy = document.getElementById("spinAlertCopy");
+    const spinAlertPrimary = document.getElementById("spinAlertPrimary");
+    let spinAlertMode = "register";
+    function openSpinAlert(opts) {
+      const conf = typeof opts === "string" ? { message: opts } : (opts || {});
+      spinAlertMode = conf.mode || "register";
+      spinAlertTitle.textContent = conf.title || "Register to spin";
+      spinAlertCopy.textContent = conf.message || "Please register an account first. Each account gets one lucky spin chance.";
+      spinAlertPrimary.textContent = conf.primary || "REGISTER";
+      document.getElementById("spinAlertClose").textContent = conf.secondary || "NOT NOW";
+      spinAlert.hidden = false;
+      requestAnimationFrame(() => spinAlert.classList.add("open"));
+    }
+    function closeSpinAlert() {
+      spinAlert.classList.remove("open");
+      window.setTimeout(() => { spinAlert.hidden = true; }, 200);
+    }
     spinRegister.onclick = () => openAccountForSpin();
+    spinAlertPrimary.onclick = () => {
+      closeSpinAlert();
+      if (spinAlertMode === "vouchers") openPanel("vouchers");
+      else openAccountForSpin();
+    };
+    document.getElementById("spinAlertClose").onclick = closeSpinAlert;
+    spinAlert.addEventListener("click", (e) => {
+      if (e.target === spinAlert) closeSpinAlert();
+    });
     updateSpinGateUI();
 
     function finishSpin(accountId, index) {
@@ -2557,15 +2633,27 @@
       if (spinning) return;
       if (!account?.email) {
         spinPromptShown = true;
-        spinResult.textContent = "Register an account first to unlock your spin.";
-        toast("Register to spin");
+        spinResult.textContent = "Register an account first to get one lucky spin.";
         updateSpinGateUI();
+        openSpinAlert({
+          title: "Register to spin",
+          message: "Please register an account first. Each account gets one lucky spin chance.",
+          primary: "REGISTER",
+          secondary: "NOT NOW",
+          mode: "register"
+        });
         return;
       }
       const gate = canSpinAccount();
       if (!gate.ok) {
         spinResult.textContent = gate.reason;
-        toast(gate.reason);
+        openSpinAlert({
+          title: "Spin already used",
+          message: "This account already used its one lucky spin. Check My Vouchers for any prizes.",
+          primary: "MY VOUCHERS",
+          secondary: "CLOSE",
+          mode: "vouchers"
+        });
         updateSpinGateUI();
         return;
       }
