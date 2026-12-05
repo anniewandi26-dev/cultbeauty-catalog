@@ -44,9 +44,9 @@
       background: var(--bg);
       min-height: 100vh;
       min-height: 100dvh;
-      box-shadow: 0 18px 50px rgba(10,24,18,.35);
       position: relative;
       overflow-x: hidden;
+      border-radius: 0;
     }
     .app.locked {
       position: fixed;
@@ -329,17 +329,20 @@
       z-index: 3;
       display: flex;
       justify-content: space-between;
-      gap: 4px;
-      padding: 4px 10px 1px;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
       background: #10261c;
       overflow: hidden;
+      border-radius: 0;
     }
     .lights span {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      flex: none;
-      opacity: .85;
+      flex: 1;
+      max-width: 8px;
+      opacity: .9;
     }
     .lights span:nth-child(4n+1) { background: #e8c56a; }
     .lights span:nth-child(4n+2) { background: #ff6b6b; }
@@ -1277,16 +1280,17 @@
 
     @media (max-width: 430px) {
       body { background: var(--bg); }
-      .app { max-width: 100%; box-shadow: none; }
+      .app { max-width: 100%; }
     }
     @media (min-width: 900px) {
-      body { padding: 20px 0; }
+      body { padding: 0; }
       .app {
         max-width: 390px;
-        min-height: calc(100vh - 40px);
-        border-radius: 24px;
+        min-height: 100vh;
+        border-radius: 0;
         overflow-x: hidden;
-        border: 3px solid rgba(255,255,255,.12);
+        border: 0;
+        box-shadow: none;
       }
       .app.locked { border-radius: 0; top: 0; height: 100%; border: 0; }
     }
