@@ -681,7 +681,7 @@
       <a href="#shop" data-cat="sale">Offers</a>
       <a href="#shop" data-cat="conscious">VelvetAura Conscious</a>
       <a href="#shop">Culture</a>
-      <button type="button" data-open="locale" id="localeBtn"><span class="flag" id="flagLabel">EN</span> <span id="currencyLabel">English</span></button>
+      <button type="button" data-open="locale" id="localeBtn" aria-label="Currency"><span class="flag" id="flagLabel">€</span> <span id="currencyLabel">EUR</span></button>
     </nav>
   </header>
 
@@ -803,7 +803,9 @@
       { label: "FRAGRANCE", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
     ];
     const locales = [
-      { id: "en", flag: "EN", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" }
+      { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" },
+      { id: "gbp", flag: "£", currency: "GBP", symbol: "£", rate: 0.86, language: "English", ship: "FREE Standard Delivery over £170" },
+      { id: "usd", flag: "$", currency: "USD", symbol: "$", rate: 1.08, language: "English", ship: "FREE Standard Delivery over $215" }
     ];
 
     const catalog = window.CATALOG;
@@ -830,7 +832,8 @@
     let activePanel = null;
     let toastTimer = null;
     let account = JSON.parse(localStorage.getItem("velvetaura-account") || "null");
-    let locale = locales[0];
+    let locale = locales.find((l) => l.id === localStorage.getItem("velvetaura-locale")) || locales[0];
+    if (!locales.some((l) => l.id === locale.id)) locale = locales[0];
     localStorage.setItem("velvetaura-locale", locale.id);
     // Drop shared legacy cart so visitors never inherit someone else's bag
     localStorage.removeItem("velvetaura-cart");
@@ -891,7 +894,7 @@
       bagCount.dataset.count = String(n);
       document.querySelectorAll(".uspShip").forEach((el) => { el.textContent = locale.ship; });
       document.getElementById("flagLabel").textContent = locale.flag;
-      document.getElementById("currencyLabel").textContent = locale.language;
+      document.getElementById("currencyLabel").textContent = locale.currency;
     }
     function addToBag(sku, btn) {
       const p = productMap[String(sku)];
@@ -1080,13 +1083,25 @@
     }
 
     function renderLocale() {
-      drawerTitle.textContent = "Language";
+      drawerTitle.textContent = "Currency";
       drawerBody.innerHTML =
-        '<div class="locale-list">' +
-        '<button type="button" class="on" disabled>' +
-        "<strong>EN · English</strong>" +
-        '<div class="sub">This site is available in English only. Prices shown in EUR.</div>' +
-        "</button></div>";
+        '<p class="sub" style="margin:0 0 12px">Language: English only. Choose your currency below.</p>' +
+        '<div class="locale-list">' + locales.map((l) =>
+          '<button type="button" data-locale="' + l.id + '"' + (l.id === locale.id ? ' class="on"' : "") + ">" +
+          "<strong>" + l.currency + " · " + l.symbol + "</strong>" +
+          '<div class="sub">' + escapeHtml(l.ship) + "</div></button>"
+        ).join("") + "</div>";
+      drawerBody.querySelectorAll("[data-locale]").forEach((btn) => {
+        btn.onclick = () => {
+          locale = locales.find((l) => l.id === btn.getAttribute("data-locale")) || locales[0];
+          localStorage.setItem("velvetaura-locale", locale.id);
+          updateBagCount();
+          render();
+          if (activePanel === "bag") openPanel("bag");
+          else openPanel("locale");
+          toast("Currency set to " + locale.currency);
+        };
+      });
     }
 
     const infoCopy = {
