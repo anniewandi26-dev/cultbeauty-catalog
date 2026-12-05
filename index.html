@@ -134,8 +134,8 @@
       overflow: hidden;
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(420px 180px at 50% -20%, rgba(198,161,91,.28), transparent 70%),
-        linear-gradient(180deg, #143024 0%, #1f4d38 42%, #f3f7f4 42%, #fffdf9 100%);
+        radial-gradient(420px 160px at 50% 0%, rgba(198,161,91,.16), transparent 70%),
+        linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
     }
     .festive-offer .fx {
       position: absolute;
@@ -331,26 +331,31 @@
       z-index: 1;
       display: grid;
       gap: 6px;
-      padding: 22px 78px 28px;
+      padding: 18px 78px 22px;
       text-align: center;
-      min-height: 150px;
       align-content: center;
+      background: transparent;
     }
     .festive-banner .eyebrow {
       margin: 0;
       font-size: 11px;
       letter-spacing: .16em;
       text-transform: uppercase;
-      color: #8a6d35;
+      color: var(--gold);
       font-weight: 600;
+      background: none;
+      border: 0;
+      padding: 0;
     }
     .festive-banner h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 30px;
       font-weight: 600;
-      line-height: 1.12;
+      line-height: 1.15;
       color: var(--pine);
+      position: relative;
+      z-index: 2;
     }
     .festive-banner p {
       margin: 0;
