@@ -37,10 +37,12 @@
       -webkit-font-smoothing: antialiased;
     }
     .app {
-      max-width: 430px;
+      max-width: 390px;
+      width: 100%;
       margin: 0 auto;
       background: var(--bg);
       min-height: 100vh;
+      min-height: 100dvh;
       box-shadow: 0 18px 50px rgba(10,24,18,.35);
       position: relative;
       overflow-x: hidden;
@@ -87,8 +89,8 @@
     .usp {
       background: linear-gradient(90deg, #10261c 0%, #1a3c2c 50%, #10261c 100%);
       color: #fff;
-      padding: 10px 0;
-      font-size: 12px;
+      padding: 7px 0;
+      font-size: 11px;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
@@ -195,6 +197,9 @@
       border-radius: 2px;
       background: var(--gold);
     }
+    .festive-offer .ornament { display: none; }
+    .festive-offer .gift { display: none; }
+    .festive-offer .sparkle { display: none; }
     .festive-offer .ornament.red { left: 10%; background: radial-gradient(circle at 35% 30%, #ff7a86, #9b2d3c); }
     .festive-offer .ornament.gold { right: 10%; left: auto; background: radial-gradient(circle at 35% 30%, #f0d58a, #c6a15b); animation-delay: -.8s; }
     .festive-offer .ornament.green { left: 78%; top: 64%; background: radial-gradient(circle at 35% 30%, #7dcea0, #1f4d38); animation-delay: -1.4s; width: 14px; height: 17px; }
@@ -254,10 +259,10 @@
       animation: promo-shimmer 6s ease-in-out infinite;
       color: #fff;
       text-align: center;
-      padding: 11px 14px;
-      font-size: 11px;
+      padding: 8px 10px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       display: block;
       width: 100%;
@@ -277,10 +282,10 @@
       overflow: visible;
     }
     .xmas-tree {
-      left: 2px;
-      bottom: 8px;
-      width: 72px;
-      height: 96px;
+      left: 4px;
+      bottom: 6px;
+      width: 44px;
+      height: 58px;
       animation: tree-sway 3.6s ease-in-out infinite;
       transform-origin: 50% 100%;
     }
@@ -307,10 +312,10 @@
       50% { opacity: 1; }
     }
     .santa {
-      right: 0;
-      bottom: 6px;
-      width: 78px;
-      height: 98px;
+      right: 2px;
+      bottom: 4px;
+      width: 48px;
+      height: 60px;
       animation: santa-bob 2.4s ease-in-out infinite;
     }
     .santa .sack {
@@ -330,16 +335,16 @@
       position: relative;
       z-index: 1;
       display: grid;
-      gap: 6px;
-      padding: 18px 78px 22px;
+      gap: 2px;
+      padding: 8px 54px 10px;
       text-align: center;
       align-content: center;
       background: transparent;
     }
     .festive-banner .eyebrow {
       margin: 0;
-      font-size: 11px;
-      letter-spacing: .16em;
+      font-size: 9px;
+      letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 600;
@@ -350,28 +355,29 @@
     .festive-banner h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 30px;
+      font-size: 22px;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.1;
       color: var(--pine);
       position: relative;
       z-index: 2;
     }
     .festive-banner p {
       margin: 0;
-      font-size: 13px;
+      font-size: 11px;
+      line-height: 1.3;
       color: var(--muted);
     }
     .festive-banner .deal {
-      margin: 4px auto 0;
+      margin: 2px auto 0;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
+      gap: 6px;
+      padding: 4px 9px;
       border: 1px solid rgba(198,161,91,.55);
       background: rgba(255,253,249,.85);
       color: var(--promo);
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: .04em;
     }
@@ -386,7 +392,7 @@
       display: flex;
       justify-content: space-between;
       gap: 4px;
-      padding: 6px 10px 2px;
+      padding: 4px 10px 1px;
       background: #10261c;
       overflow: hidden;
     }
@@ -535,16 +541,14 @@
       background: var(--surface);
     }
 
-    /* Product hero carousel */
+    /* Product hero carousel — compact mobile */
     .hero-stage {
       position: relative;
       z-index: 2;
-      padding: 12px 12px 8px;
+      padding: 8px 10px 6px;
       display: flex;
       justify-content: center;
-      background:
-        radial-gradient(520px 180px at 50% 0%, rgba(198,161,91,.16), transparent 70%),
-        linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
     }
     .hero {
       position: relative;
@@ -552,9 +556,9 @@
       margin: 0 auto;
       background: #fff;
       overflow: hidden;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid rgba(198,161,91,.5);
-      box-shadow: 0 14px 32px rgba(16,38,28,.14);
+      box-shadow: 0 8px 20px rgba(16,38,28,.12);
     }
     .hero-track {
       display: flex;
@@ -568,73 +572,82 @@
       min-width: 100%;
       max-width: 100%;
       position: relative;
-      background: linear-gradient(180deg, #fff 0%, #f7faf7 100%);
+      background: #fff;
       display: grid;
-      grid-template-rows: 1fr auto;
-      min-height: 420px;
+      grid-template-columns: 42% 1fr;
+      align-items: stretch;
+      min-height: 168px;
     }
     .hero-slide .shot {
       display: grid;
       place-items: center;
-      padding: 18px 18px 8px;
-      min-height: 280px;
+      padding: 10px 6px 28px 10px;
+      min-height: 0;
+      background: #f7faf7;
     }
     .hero-slide .shot img {
-      width: min(100%, 280px);
-      height: min(280px, 58vw);
+      width: 100%;
+      height: 120px;
       object-fit: contain;
       object-position: center;
       display: block;
       background: transparent;
     }
     .hero-slide .meta-card {
-      margin: 0 14px 48px;
-      padding: 12px 14px 14px;
-      border-radius: 12px;
-      background: rgba(16,38,28,.92);
+      margin: 8px 8px 28px 0;
+      padding: 8px 10px 10px;
+      border-radius: 10px;
+      background: rgba(16,38,28,.94);
       color: #fff;
-      text-align: center;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .hero-slide .meta-card .tag {
       display: inline-block;
-      margin: 0 0 6px;
-      padding: 3px 8px;
+      align-self: flex-start;
+      margin: 0 0 4px;
+      padding: 2px 6px;
       border: 1px solid rgba(232,197,106,.7);
       color: #f3e2b0;
-      font-size: 9px;
-      letter-spacing: .14em;
+      font-size: 8px;
+      letter-spacing: .12em;
       text-transform: uppercase;
       font-weight: 600;
     }
     .hero-slide .meta-card .brand {
-      margin: 0 0 4px;
-      font-size: 11px;
-      letter-spacing: .08em;
+      margin: 0 0 2px;
+      font-size: 10px;
+      letter-spacing: .06em;
       text-transform: uppercase;
       color: rgba(255,255,255,.72);
     }
     .hero-slide .meta-card .name {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 600;
       line-height: 1.2;
       color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .hero-slide .meta-card .price-row {
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .hero-slide .meta-card .now {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
       color: #e8c56a;
     }
     .hero-slide .meta-card .rrp {
-      font-size: 13px;
+      font-size: 11px;
       color: rgba(255,255,255,.55);
       text-decoration: line-through;
     }
@@ -643,10 +656,10 @@
       border: 0;
       background: #e8c56a;
       color: #163528;
-      padding: 11px 12px;
-      font-size: 12px;
+      padding: 8px 10px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .06em;
+      letter-spacing: .05em;
       cursor: pointer;
     }
     .hero-slide .meta-card .atb-hero:hover { background: #f0d58a; }
@@ -654,10 +667,10 @@
 
     .hero-btn {
       position: absolute;
-      top: 38%;
+      top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
+      width: 30px;
+      height: 30px;
       border: 0;
       border-radius: 50%;
       background: rgba(255,253,249,.96);
@@ -668,16 +681,16 @@
       place-items: center;
       box-shadow: 0 4px 14px rgba(16,38,28,.16);
     }
-    .hero-btn.prev { left: 8px; }
-    .hero-btn.next { right: 8px; }
-    .hero-btn svg { width: 16px; height: 16px; }
+    .hero-btn.prev { left: 4px; }
+    .hero-btn.next { right: 4px; }
+    .hero-btn svg { width: 14px; height: 14px; }
     .hero-pause {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 6px;
+      right: 6px;
       z-index: 5;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border: 0;
       border-radius: 50%;
       background: rgba(255,253,249,.94);
@@ -708,11 +721,11 @@
     /* Sections */
     .section {
       margin: 0 auto;
-      padding: 24px 14px 8px;
+      padding: 16px 12px 6px;
     }
     .section h2 {
-      margin: 0 0 14px;
-      font-size: 12px;
+      margin: 0 0 10px;
+      font-size: 11px;
       letter-spacing: 0.14em;
       font-weight: 600;
       text-transform: uppercase;
@@ -1036,10 +1049,20 @@
     .foot p { color: #bbb; line-height: 1.5; margin: 0; }
     .copy { margin: 24px auto 0; color: #888; font-size: 12px; }
 
+    @media (max-width: 430px) {
+      body { background: var(--bg); }
+      .app { max-width: 100%; box-shadow: none; }
+    }
     @media (min-width: 900px) {
-      body { padding: 24px 0; }
-      .app { min-height: calc(100vh - 48px); border-radius: 18px; overflow-x: hidden; }
-      .app.locked { border-radius: 0; top: 0; height: 100%; }
+      body { padding: 20px 0; }
+      .app {
+        max-width: 390px;
+        min-height: calc(100vh - 40px);
+        border-radius: 24px;
+        overflow-x: hidden;
+        border: 3px solid rgba(255,255,255,.12);
+      }
+      .app.locked { border-radius: 0; top: 0; height: 100%; border: 0; }
     }
   </style>
 </head>
