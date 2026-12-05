@@ -3,30 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#2a1f28" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>VelvetAura Beauty | The Home of Beauty Discovery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #000;
-      --muted: #4c4c4c;
-      --line: #e5e5e5;
-      --usp: #111;
-      --promo: #b74604;
-      --bg: #fff;
-      --cream: #f6f1ea;
+      --ink: #1e1520;
+      --muted: #6f646c;
+      --line: #e7e0e4;
+      --usp: #2a1f28;
+      --promo: #8f3d55;
+      --bg: #fffbfd;
+      --surface: #f5eef2;
+      --accent: #a56b7d;
+      --gold: #b89a78;
+      --success: #2f6b4f;
       --max: 1440px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, Helvetica, sans-serif;
+      font-family: Outfit, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: #dcdcdc;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(165,107,125,.28), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(184,154,120,.22), transparent 50%),
+        linear-gradient(165deg, #d8ced4 0%, #c9bdc6 45%, #b9adb6 100%);
       -webkit-font-smoothing: antialiased;
     }
     .app {
@@ -34,7 +40,7 @@
       margin: 0 auto;
       background: var(--bg);
       min-height: 100vh;
-      box-shadow: 0 0 40px rgba(0,0,0,.12);
+      box-shadow: 0 18px 50px rgba(30,21,32,.18);
       position: relative;
       overflow-x: hidden;
     }
@@ -115,7 +121,8 @@
     /* Header - mobile first */
     .header {
       border-bottom: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255,251,253,.92);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -134,12 +141,14 @@
     }
     .utils { justify-content: flex-end; }
     .logo {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       text-align: center;
       line-height: 1.1;
       white-space: nowrap;
+      color: var(--ink);
     }
     .icon-btn {
       width: 36px;
@@ -174,12 +183,13 @@
       height: 22px;
       border-radius: 50%;
       overflow: hidden;
-      background: #0052b4;
+      background: var(--usp);
       display: inline-grid;
       place-items: center;
-      color: #ffda44;
-      font-size: 10px;
+      color: #f6e8ee;
+      font-size: 9px;
       font-weight: 700;
+      letter-spacing: 0.02em;
     }
     .nav {
       display: none;
@@ -204,9 +214,10 @@
     .mobile-search.open { display: block; }
     .mobile-search input {
       width: 100%;
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
       padding: 11px 12px;
       font: inherit;
+      background: var(--surface);
     }
 
     /* Welcome strip */
@@ -224,7 +235,7 @@
     /* Hero carousel */
     .hero {
       position: relative;
-      background: #eee;
+      background: var(--surface);
       overflow: hidden;
     }
     .hero-track {
@@ -235,7 +246,7 @@
     .hero-slide {
       min-width: 100%;
       position: relative;
-      background: #111;
+      background: var(--usp);
       line-height: 0;
     }
     .hero-slide > img {
@@ -251,11 +262,13 @@
       width: 44px;
       height: 44px;
       border: 0;
-      background: #fff;
+      background: rgba(255,251,253,.94);
+      color: var(--ink);
       cursor: pointer;
       z-index: 3;
       display: grid;
       place-items: center;
+      box-shadow: 0 4px 16px rgba(30,21,32,.12);
     }
     .hero-btn.prev { left: 12px; }
     .hero-btn.next { right: 12px; }
@@ -268,7 +281,7 @@
       width: 36px;
       height: 36px;
       border: 0;
-      background: rgba(255,255,255,.92);
+      background: rgba(255,251,253,.92);
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -283,9 +296,9 @@
     }
     .hero-dots button {
       width: 8px; height: 8px; border-radius: 50%;
-      border: 0; background: rgba(0,0,0,.25); padding: 0; cursor: pointer;
+      border: 0; background: rgba(255,255,255,.45); padding: 0; cursor: pointer;
     }
-    .hero-dots button.on { background: #000; }
+    .hero-dots button.on { background: #fff; box-shadow: 0 0 0 1px rgba(30,21,32,.25); }
 
     /* Sections */
     .section {
@@ -295,9 +308,10 @@
     .section h2 {
       margin: 0 0 14px;
       font-size: 12px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       font-weight: 600;
       text-transform: uppercase;
+      color: var(--accent);
     }
     .cats {
       display: grid;
@@ -305,7 +319,7 @@
       gap: 12px;
     }
     .cats a { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
-    .cats img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; background: #f3f3f3; }
+    .cats img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; background: var(--surface); }
 
     .catalog-head {
       display: grid;
@@ -314,20 +328,21 @@
     }
     .tools { display: grid; gap: 8px; }
     .tools input, .tools select {
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
       padding: 10px 12px;
       background: #fff;
       width: 100%;
     }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
     .chips button {
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
       background: #fff;
       padding: 7px 11px;
       font-size: 12px;
       cursor: pointer;
+      color: var(--ink);
     }
-    .chips button.on { background: #000; color: #fff; border-color: #000; }
+    .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
     .meta { color: var(--muted); font-size: 13px; margin: 0; }
 
     .grid {
@@ -337,7 +352,7 @@
     }
     article .shot {
       aspect-ratio: 1;
-      background: #f7f7f7;
+      background: var(--surface);
       display: block;
     }
     article img { width: 100%; height: 100%; object-fit: cover; }
@@ -345,7 +360,8 @@
       display: inline-block;
       margin-top: 10px;
       font-size: 11px;
-      border: 1px solid #111;
+      border: 1px solid var(--gold);
+      color: var(--usp);
       padding: 2px 6px;
       letter-spacing: 0.04em;
     }
@@ -358,7 +374,7 @@
       margin-top: 10px;
       width: 100%;
       border: 0;
-      background: #000;
+      background: var(--ink);
       color: #fff;
       padding: 10px;
       font-size: 12px;
@@ -366,8 +382,8 @@
       letter-spacing: 0.06em;
       cursor: pointer;
     }
-    .atb:hover { background: #333; }
-    .atb.added { background: #1a661a; }
+    .atb:hover { background: #3a2b36; }
+    .atb.added { background: var(--success); }
     .bag-count {
       position: absolute;
       top: 2px;
@@ -375,7 +391,7 @@
       min-width: 16px;
       height: 16px;
       border-radius: 999px;
-      background: #b74604;
+      background: var(--promo);
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -387,7 +403,7 @@
     .bag-count:empty, .bag-count[data-count="0"] { display: none; }
     .nav button {
       flex: none;
-      border: 1px solid #ddd;
+      border: 1px solid var(--line);
       background: #fff;
       padding: 6px 10px;
       font: inherit;
@@ -403,7 +419,7 @@
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(20px);
-      background: #111;
+      background: var(--usp);
       color: #fff;
       padding: 12px 18px;
       font-size: 13px;
@@ -431,13 +447,13 @@
       right: 0;
       width: 100%;
       height: 100%;
-      background: #fff;
+      background: var(--bg);
       z-index: 70;
       transform: translateX(100%);
       transition: transform .28s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: -8px 0 30px rgba(0,0,0,.12);
+      box-shadow: -8px 0 30px rgba(30,21,32,.18);
       pointer-events: none;
     }
     .drawer.open {
@@ -455,7 +471,7 @@
     .drawer-head h2 { margin: 0; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
     .drawer-close {
       border: 0;
-      background: #f3f3f3;
+      background: var(--surface);
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -465,12 +481,13 @@
       padding: 0;
       display: grid;
       place-items: center;
+      color: var(--ink);
     }
     .drawer-body { flex: 1; overflow: auto; padding: 16px 18px; }
     .drawer-foot {
       border-top: 1px solid var(--line);
       padding: 16px 18px 20px;
-      background: #fff;
+      background: var(--bg);
     }
     .cart-empty { color: var(--muted); text-align: center; padding: 48px 12px; }
     .cart-item {
@@ -480,13 +497,13 @@
       padding: 12px 0;
       border-bottom: 1px solid var(--line);
     }
-    .cart-item img { width: 72px; height: 72px; object-fit: cover; background: #f5f5f5; }
+    .cart-item img { width: 72px; height: 72px; object-fit: cover; background: var(--surface); }
     .cart-item h3 { margin: 0 0 4px; font-size: 13px; line-height: 1.35; font-weight: 500; }
     .cart-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: 8px; }
     .qty {
       display: inline-flex;
       align-items: center;
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
     }
     .qty button {
       width: 28px;
@@ -516,7 +533,7 @@
     .promo-row { display: flex; gap: 8px; margin: 12px 0 14px; }
     .promo-row input {
       flex: 1;
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
       padding: 10px 12px;
     }
     .promo-row button, .primary-btn, .secondary-btn {
@@ -527,27 +544,28 @@
       font-weight: 700;
       letter-spacing: .06em;
     }
-    .primary-btn { width: 100%; background: #000; color: #fff; }
-    .primary-btn:hover { background: #333; }
-    .secondary-btn { width: 100%; background: #fff; color: #000; border: 1px solid #000; margin-top: 8px; }
+    .primary-btn { width: 100%; background: var(--ink); color: #fff; }
+    .primary-btn:hover { background: #3a2b36; }
+    .secondary-btn { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--ink); margin-top: 8px; }
     .field { margin: 0 0 12px; }
     .field label { display: block; font-size: 12px; margin-bottom: 6px; }
     .field input, .field textarea, .chat-input {
       width: 100%;
-      border: 1px solid #ccc;
+      border: 1px solid var(--line);
       padding: 10px 12px;
       font: inherit;
+      background: #fff;
     }
     .field textarea { min-height: 90px; resize: vertical; }
     .locale-list { display: grid; gap: 8px; }
     .locale-list button {
       text-align: left;
-      border: 1px solid #ddd;
+      border: 1px solid var(--line);
       background: #fff;
       padding: 12px;
       cursor: pointer;
     }
-    .locale-list button.on { border-color: #000; background: #f7f7f7; }
+    .locale-list button.on { border-color: var(--accent); background: var(--surface); }
     .chat-log { display: grid; gap: 10px; margin-bottom: 12px; }
     .bubble {
       padding: 10px 12px;
@@ -555,8 +573,8 @@
       line-height: 1.45;
       max-width: 90%;
     }
-    .bubble.bot { background: #f3f3f3; }
-    .bubble.user { background: #111; color: #fff; margin-left: auto; }
+    .bubble.bot { background: var(--surface); }
+    .bubble.user { background: var(--usp); color: #fff; margin-left: auto; }
     .chat-form { display: flex; gap: 8px; }
     .chat-form button { flex: none; }
     .pager {
@@ -567,7 +585,7 @@
       margin: 28px 0 8px;
     }
     .pager button {
-      border: 1px solid #111;
+      border: 1px solid var(--ink);
       background: #fff;
       padding: 8px 14px;
       cursor: pointer;
@@ -576,7 +594,7 @@
 
     footer {
       margin-top: 48px;
-      background: #111;
+      background: linear-gradient(180deg, #32242e 0%, #1e1520 100%);
       color: #fff;
       padding: 40px 24px 28px;
     }
@@ -663,7 +681,7 @@
       <a href="#shop" data-cat="sale">Offers</a>
       <a href="#shop" data-cat="conscious">VelvetAura Conscious</a>
       <a href="#shop">Culture</a>
-      <button type="button" data-open="locale" id="localeBtn"><span class="flag" id="flagLabel">EU</span> <span id="currencyLabel">EUR</span></button>
+      <button type="button" data-open="locale" id="localeBtn"><span class="flag" id="flagLabel">EN</span> <span id="currencyLabel">English</span></button>
     </nav>
   </header>
 
@@ -785,9 +803,7 @@
       { label: "FRAGRANCE", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
     ];
     const locales = [
-      { id: "eu", flag: "EU", currency: "EUR", symbol: "€", rate: 1, ship: "FREE Standard Delivery over €200" },
-      { id: "gb", flag: "UK", currency: "GBP", symbol: "£", rate: 0.86, ship: "FREE Standard Delivery over £30" },
-      { id: "us", flag: "US", currency: "USD", symbol: "$", rate: 1.08, ship: "FREE Standard Delivery over $200" }
+      { id: "en", flag: "EN", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" }
     ];
 
     const catalog = window.CATALOG;
@@ -814,8 +830,33 @@
     let activePanel = null;
     let toastTimer = null;
     let account = JSON.parse(localStorage.getItem("velvetaura-account") || "null");
-    let locale = locales.find((l) => l.id === localStorage.getItem("velvetaura-locale")) || locales[0];
-    let cart = JSON.parse(localStorage.getItem("velvetaura-cart") || "[]");
+    let locale = locales[0];
+    localStorage.setItem("velvetaura-locale", locale.id);
+    // Drop shared legacy cart so visitors never inherit someone else's bag
+    localStorage.removeItem("velvetaura-cart");
+    localStorage.removeItem("urbancchic-cart");
+    localStorage.removeItem("wandi-cart");
+
+    function cartOwnerKey() {
+      return account?.email ? String(account.email).trim().toLowerCase() : "guest";
+    }
+    function cartStorage() {
+      // Guests: session only (each browser session starts empty). Signed-in: private per email.
+      return account?.email ? localStorage : sessionStorage;
+    }
+    function cartStorageKey() {
+      return "velvetaura-cart:" + cartOwnerKey();
+    }
+    function readCart() {
+      try {
+        const raw = cartStorage().getItem(cartStorageKey());
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter((i) => i && i.sku && i.qty > 0) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    let cart = readCart();
     let promo = localStorage.getItem("velvetaura-promo") || "";
 
     function money(n) {
@@ -825,7 +866,8 @@
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-    function saveCart() { localStorage.setItem("velvetaura-cart", JSON.stringify(cart)); updateBagCount(); }
+    function saveCart() { cartStorage().setItem(cartStorageKey(), JSON.stringify(cart)); updateBagCount(); }
+    function loadCartForCurrentUser() { cart = readCart(); updateBagCount(); }
     function saveAccount() { localStorage.setItem("velvetaura-account", JSON.stringify(account)); }
     function toast(msg) {
       toastEl.textContent = msg;
@@ -849,7 +891,7 @@
       bagCount.dataset.count = String(n);
       document.querySelectorAll(".uspShip").forEach((el) => { el.textContent = locale.ship; });
       document.getElementById("flagLabel").textContent = locale.flag;
-      document.getElementById("currencyLabel").textContent = locale.currency;
+      document.getElementById("currencyLabel").textContent = locale.language;
     }
     function addToBag(sku, btn) {
       const p = productMap[String(sku)];
@@ -858,10 +900,10 @@
       if (existing) existing.qty += 1;
       else cart.push({ sku: String(sku), qty: 1 });
       saveCart();
-      toast("已加入购物车：" + (p.name || sku));
+      toast("Added to bag: " + (p.name || sku));
       if (btn) {
         btn.classList.add("added");
-        btn.textContent = "已加入";
+        btn.textContent = "ADDED";
         setTimeout(() => { btn.classList.remove("added"); btn.textContent = "ADD TO BAG"; }, 1200);
       }
     }
@@ -921,9 +963,9 @@
     }
 
     function renderBag() {
-      drawerTitle.textContent = "购物车";
+      drawerTitle.textContent = "Bag";
       if (!cart.length) {
-        drawerBody.innerHTML = '<div class="cart-empty"><p>购物车是空的</p><button class="primary-btn" type="button" id="keepShopping">继续购物</button></div>';
+        drawerBody.innerHTML = '<div class="cart-empty"><p>Your bag is empty</p><button class="primary-btn" type="button" id="keepShopping">CONTINUE SHOPPING</button></div>';
         drawerFoot.hidden = true;
         document.getElementById("keepShopping").onclick = closePanel;
         return;
@@ -949,8 +991,8 @@
         '<div class="summary-row"><span>Subtotal</span><span>' + money(subtotal) + "</span></div>" +
         (discount ? '<div class="summary-row"><span>FIRST15 (15%)</span><span>-' + money(discount) + "</span></div>" : "") +
         '<div class="summary-row total"><span>Total</span><span>' + money(total) + "</span></div>" +
-        '<button class="primary-btn" type="button" id="checkoutBtn">去结算</button>' +
-        '<button class="secondary-btn" type="button" id="clearBag">清空购物车</button>';
+        '<button class="primary-btn" type="button" id="checkoutBtn">CHECKOUT</button>' +
+        '<button class="secondary-btn" type="button" id="clearBag">CLEAR BAG</button>';
       drawerBody.querySelectorAll("[data-qty]").forEach((btn) => {
         btn.onclick = () => {
           const sku = btn.getAttribute("data-qty");
@@ -963,7 +1005,7 @@
         btn.onclick = () => setQty(btn.getAttribute("data-remove"), 0);
       });
       document.getElementById("promoApply").onclick = () => applyPromo(document.getElementById("promoInput").value);
-      document.getElementById("clearBag").onclick = () => { cart = []; saveCart(); openPanel("bag"); toast("购物车已清空"); };
+      document.getElementById("clearBag").onclick = () => { cart = []; saveCart(); openPanel("bag"); toast("Bag cleared"); };
       document.getElementById("checkoutBtn").onclick = () => {
         if (!account?.email) { openPanel("account"); toast("Sign in to checkout"); return; }
         toast("Order placed for " + money(total) + ". Thank you!");
@@ -983,6 +1025,7 @@
         document.getElementById("signOut").onclick = () => {
           account = null;
           localStorage.removeItem("velvetaura-account");
+          loadCartForCurrentUser();
           toast("Signed out");
           openPanel("account");
         };
@@ -993,11 +1036,12 @@
         '<div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@email.com" /></div>' +
         '<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="4" placeholder="••••••••" /></div>' +
         '<button class="primary-btn" type="submit">SIGN IN / SIGN UP</button></form>' +
-        '<p class="sub" style="margin-top:12px">New here? Create an account with the same form.</p>';
+        '<p class="sub" style="margin-top:12px">New here? Create an account with the same form. Your bag stays private to your account.</p>';
       document.getElementById("accountForm").onsubmit = (e) => {
         e.preventDefault();
         account = { email: document.getElementById("email").value.trim(), points: 120 };
         saveAccount();
+        loadCartForCurrentUser();
         toast("Welcome back");
         openPanel("account");
       };
@@ -1036,22 +1080,13 @@
     }
 
     function renderLocale() {
-      drawerTitle.textContent = "Currency & Region";
-      drawerBody.innerHTML = '<div class="locale-list">' + locales.map((l) =>
-        '<button type="button" data-locale="' + l.id + '"' + (l.id === locale.id ? ' class="on"' : "") + ">" +
-        "<strong>" + l.flag + " · " + l.currency + "</strong><div class=\"sub\">" + escapeHtml(l.ship) + "</div></button>"
-      ).join("") + "</div>";
-      drawerBody.querySelectorAll("[data-locale]").forEach((btn) => {
-        btn.onclick = () => {
-          locale = locales.find((l) => l.id === btn.getAttribute("data-locale")) || locales[0];
-          localStorage.setItem("velvetaura-locale", locale.id);
-          updateBagCount();
-          render();
-          if (activePanel === "bag") openPanel("bag");
-          else openPanel("locale");
-          toast("Switched to " + locale.currency);
-        };
-      });
+      drawerTitle.textContent = "Language";
+      drawerBody.innerHTML =
+        '<div class="locale-list">' +
+        '<button type="button" class="on" disabled>' +
+        "<strong>EN · English</strong>" +
+        '<div class="sub">This site is available in English only. Prices shown in EUR.</div>' +
+        "</button></div>";
     }
 
     const infoCopy = {
