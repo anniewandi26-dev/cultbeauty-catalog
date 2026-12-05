@@ -702,65 +702,6 @@
       padding: 0;
       white-space: nowrap;
     }
-    .cats {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 2px 2px 8px;
-      margin: 0 -12px;
-      padding-left: 12px;
-      padding-right: 12px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cats a {
-      flex: 0 0 72%;
-      max-width: 280px;
-      scroll-snap-align: start;
-      position: relative;
-      display: block;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: #163528;
-      color: #fff;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(16,38,28,.12);
-    }
-    .cats img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.02);
-    }
-    .cats .cat-copy {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 16px 14px 14px;
-      background: linear-gradient(180deg, transparent, rgba(16,38,28,.88));
-    }
-    .cats .cat-copy strong {
-      display: block;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.1;
-      margin: 0 0 4px;
-    }
-    .cats .cat-copy span {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #163528;
-      background: #e8c56a;
-      padding: 7px 10px;
-    }
     .pick-rail {
       display: flex;
       gap: 10px;
@@ -1336,15 +1277,6 @@
 
   <section class="section">
     <div class="section-head">
-      <h2>Shop by mood</h2>
-      <button class="linkish" type="button" data-cat="all" data-jump-shop>See all</button>
-    </div>
-    <p class="meta" style="margin:-4px 0 10px">Swipe for gifting, glow and fragrance edits.</p>
-    <div class="cats" id="cats"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
       <h2>Luxury picks</h2>
       <button class="linkish" type="button" id="luxHigh" data-jump-shop>€150+</button>
     </div>
@@ -1428,13 +1360,6 @@
 
   <script src="data/products.js"></script>
   <script>
-    const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
-    const categories = [
-      { label: "Christmas gifting", sub: "Sets & wow moments", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
-      { label: "Party makeup", sub: "Glow for nights out", img: img("20/original-MAKEUP-150920.png"), cat: "makeup" },
-      { label: "Skin rituals", sub: "Serum & cream edits", img: img("32/original-SKIN-150932.png"), cat: "skincare" },
-      { label: "Fragrance", sub: "Signature scents", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
-    ];
     const locales = [
       { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" },
       { id: "gbp", flag: "£", currency: "GBP", symbol: "£", rate: 0.86, language: "English", ship: "FREE Standard Delivery over £170" },
@@ -2269,14 +2194,6 @@
     });
     show(0);
     start();
-
-    document.getElementById("cats").innerHTML = categories.map((c) =>
-      '<a href="#shop" data-cat="' + c.cat + '">' +
-      '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + c.img + '" alt="" />' +
-      '<div class="cat-copy"><strong>' + escapeHtml(c.label) + "</strong>" +
-      '<div class="sub" style="color:rgba(255,255,255,.82);margin:0">' + escapeHtml(c.sub) + "</div>" +
-      "<span>Shop now</span></div></a>"
-    ).join("");
 
     const pickRail = document.getElementById("pickRail");
     const luxuryPicks = allProducts
