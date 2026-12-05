@@ -511,17 +511,17 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 220px;
-      padding: 8px 12px 4px;
+      min-height: 280px;
+      padding: 4px 8px 2px;
       background: #fff;
       text-align: center;
     }
     .hero-slide .shot img {
       display: block;
       margin: 0 auto;
-      width: 78%;
-      max-width: 300px;
-      height: 210px;
+      width: 92%;
+      max-width: 360px;
+      height: 270px;
       object-fit: contain;
       object-position: center center;
       transform: none;
@@ -529,8 +529,8 @@
       background: transparent;
     }
     .hero-slide .meta-card {
-      margin: 0 8px 30px;
-      padding: 5px 8px 7px;
+      margin: 0 8px 28px;
+      padding: 4px 8px 6px;
       border-radius: 10px;
       background: rgba(16,38,28,.94);
       color: #fff;
@@ -611,7 +611,7 @@
 
     .hero-btn {
       position: absolute;
-      top: 118px;
+      top: 148px;
       transform: translateY(-50%);
       width: 28px;
       height: 28px;
@@ -1555,17 +1555,34 @@
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
     function pickHeroProducts() {
-      const withImg = [];
-      for (let i = 0; i < allProducts.length && withImg.length < 80; i++) {
+      const MIN_PRICE = 150;
+      const cheapName = /\b(mini|sample|duo|travel|refill|lip balm|cleanser|toner)\b/i;
+      const luxuryBoost = /\b(set|kit|ritual|collection|coffret|gift|serum|cream|fragrance|perfume|advent)\b/i;
+      const pool = [];
+      for (let i = 0; i < allProducts.length; i++) {
         const p = allProducts[i];
-        if (p.image && p.price != null) withImg.push(p);
+        const price = Number(p.price);
+        if (!p.image || !(price >= MIN_PRICE)) continue;
+        if (cheapName.test(p.name || "")) continue;
+        pool.push(p);
       }
-      const festive = withImg.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
-      const pool = festive.length >= 6 ? festive : withImg;
-      const step = Math.max(1, Math.floor(pool.length / 6));
+      pool.sort((a, b) => {
+        const aBoost = luxuryBoost.test(a.name || "") ? 80 : 0;
+        const bBoost = luxuryBoost.test(b.name || "") ? 80 : 0;
+        const aFestive = (a.categories || []).includes("christmas") ? 40 : 0;
+        const bFestive = (b.categories || []).includes("christmas") ? 40 : 0;
+        return (Number(b.price) + bBoost + bFestive) - (Number(a.price) + aBoost + aFestive);
+      });
+      // Keep distinct brands so carousel feels premium, not repetitive
       const picked = [];
-      for (let i = 0; i < pool.length && picked.length < 6; i += step) picked.push(pool[i]);
-      return picked.length ? picked : withImg.slice(0, 6);
+      const seenBrand = new Set();
+      for (let i = 0; i < pool.length && picked.length < 8; i++) {
+        const brand = String(pool[i].brand || pool[i].name || "").toLowerCase();
+        if (seenBrand.has(brand)) continue;
+        seenBrand.add(brand);
+        picked.push(pool[i]);
+      }
+      return picked.length ? picked : pool.slice(0, 8);
     }
     const heroProducts = pickHeroProducts();
     let index = 0, playing = true, timer = null;
