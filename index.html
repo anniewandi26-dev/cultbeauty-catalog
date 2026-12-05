@@ -530,29 +530,31 @@
       background: var(--surface);
     }
 
-    /* Hero carousel — centered, full image, compact frame */
+    /* Product hero carousel */
     .hero-stage {
       position: relative;
       z-index: 2;
-      padding: 10px 28px 4px;
+      padding: 12px 12px 8px;
       display: flex;
       justify-content: center;
-      background: linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
+      background:
+        radial-gradient(520px 180px at 50% 0%, rgba(198,161,91,.16), transparent 70%),
+        linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
     }
     .hero {
       position: relative;
-      width: min(100%, 300px);
+      width: 100%;
       margin: 0 auto;
-      background: #f3f7f4;
+      background: #fff;
       overflow: hidden;
-      border-radius: 12px;
-      border: 1px solid rgba(198,161,91,.45);
-      box-shadow: 0 10px 24px rgba(16,38,28,.12);
+      border-radius: 16px;
+      border: 1px solid rgba(198,161,91,.5);
+      box-shadow: 0 14px 32px rgba(16,38,28,.14);
     }
     .hero-track {
       display: flex;
       width: 100%;
-      transition: transform 0.55s cubic-bezier(.22,.61,.36,1);
+      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
       will-change: transform;
     }
     .hero-slide {
@@ -561,79 +563,119 @@
       min-width: 100%;
       max-width: 100%;
       position: relative;
-      background: #f3f7f4;
-      line-height: 0;
+      background: linear-gradient(180deg, #fff 0%, #f7faf7 100%);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 420px;
     }
-    .hero-slide > img {
-      width: 100%;
-      height: auto;
-      max-height: 210px;
+    .hero-slide .shot {
+      display: grid;
+      place-items: center;
+      padding: 18px 18px 8px;
+      min-height: 280px;
+    }
+    .hero-slide .shot img {
+      width: min(100%, 280px);
+      height: min(280px, 58vw);
       object-fit: contain;
-      object-position: center center;
+      object-position: center;
       display: block;
-      margin: 0 auto;
-      background: #f3f7f4;
+      background: transparent;
     }
-    .hero-caption {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 18px;
-      z-index: 4;
-      pointer-events: none;
-      text-align: center;
+    .hero-slide .meta-card {
+      margin: 0 14px 48px;
+      padding: 12px 14px 14px;
+      border-radius: 12px;
+      background: rgba(16,38,28,.92);
       color: #fff;
-      text-shadow: 0 2px 10px rgba(0,0,0,.4);
+      text-align: center;
     }
-    .hero-caption .tag {
+    .hero-slide .meta-card .tag {
       display: inline-block;
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       padding: 3px 8px;
-      border: 1px solid rgba(232,197,106,.75);
+      border: 1px solid rgba(232,197,106,.7);
       color: #f3e2b0;
       font-size: 9px;
       letter-spacing: .14em;
       text-transform: uppercase;
       font-weight: 600;
-      background: rgba(16,38,28,.4);
     }
-    .hero-caption strong {
-      display: block;
+    .hero-slide .meta-card .brand {
+      margin: 0 0 4px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+    }
+    .hero-slide .meta-card .name {
+      margin: 0 0 8px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.2;
+      color: #fff;
     }
+    .hero-slide .meta-card .price-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hero-slide .meta-card .now {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e8c56a;
+    }
+    .hero-slide .meta-card .rrp {
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      text-decoration: line-through;
+    }
+    .hero-slide .meta-card .atb-hero {
+      width: 100%;
+      border: 0;
+      background: #e8c56a;
+      color: #163528;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      cursor: pointer;
+    }
+    .hero-slide .meta-card .atb-hero:hover { background: #f0d58a; }
+    .hero-slide .meta-card .atb-hero.added { background: var(--success); color: #fff; }
 
     .hero-btn {
       position: absolute;
-      top: 50%;
+      top: 38%;
       transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 36px;
       border: 0;
       border-radius: 50%;
-      background: rgba(255,253,249,.94);
+      background: rgba(255,253,249,.96);
       color: var(--pine);
       cursor: pointer;
       z-index: 5;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(16,38,28,.14);
+      box-shadow: 0 4px 14px rgba(16,38,28,.16);
     }
-    .hero-btn.prev { left: 6px; }
-    .hero-btn.next { right: 6px; }
-    .hero-btn svg { width: 14px; height: 14px; }
+    .hero-btn.prev { left: 8px; }
+    .hero-btn.next { right: 8px; }
+    .hero-btn svg { width: 16px; height: 16px; }
     .hero-pause {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 10px;
+      right: 10px;
       z-index: 5;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border: 0;
       border-radius: 50%;
-      background: rgba(255,253,249,.92);
+      background: rgba(255,253,249,.94);
       color: var(--pine);
       cursor: pointer;
       display: grid;
@@ -641,21 +683,21 @@
     }
     .hero-dots {
       position: absolute;
-      left: 0; right: 0; bottom: 8px;
+      left: 0; right: 0; bottom: 12px;
       display: flex;
       justify-content: center;
       gap: 6px;
       z-index: 5;
     }
     .hero-dots button {
-      width: 6px; height: 6px; border-radius: 50%;
-      border: 0; background: rgba(255,255,255,.45); padding: 0; cursor: pointer;
+      width: 7px; height: 7px; border-radius: 50%;
+      border: 0; background: rgba(255,255,255,.4); padding: 0; cursor: pointer;
       transition: transform .2s ease, background .2s ease;
     }
     .hero-dots button.on {
       background: #e8c56a;
       transform: scale(1.2);
-      box-shadow: 0 0 0 2px rgba(16,38,28,.2);
+      box-shadow: 0 0 0 2px rgba(16,38,28,.25);
     }
 
     /* Sections */
@@ -1108,16 +1150,12 @@
   </header>
 
   <div class="hero-stage">
-    <section class="hero" aria-label="Featured promotions">
+    <section class="hero" aria-label="Featured products">
       <div class="hero-track" id="heroTrack"></div>
-      <div class="hero-caption" id="heroCaption" aria-hidden="true">
-        <span class="tag">Velvet Christmas</span>
-        <strong id="heroCaptionText">A Wonderland of Beauty Discovery</strong>
-      </div>
-      <button class="hero-btn prev" type="button" aria-label="Previous slide" id="heroPrev">
+      <button class="hero-btn prev" type="button" aria-label="Previous product" id="heroPrev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
       </button>
-      <button class="hero-btn next" type="button" aria-label="Next slide" id="heroNext">
+      <button class="hero-btn next" type="button" aria-label="Next product" id="heroNext">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
       </button>
       <button class="hero-pause" type="button" aria-label="Pause slideshow" id="heroPause">
@@ -1209,15 +1247,6 @@
   <script src="data/products.js"></script>
   <script>
     const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
-    const heroSlides = [
-      { type: "banner", image: img("00/original-HP_desktop_WeeklyThemes_W7-083900.png"), href: "#shop", alt: "Christmas makeup gifts", caption: "Christmas Gift Edit" },
-      { type: "banner", image: "assets/hero-wonderland.png", href: "#shop", alt: "A Wonderland of Beauty Discovery", caption: "A Wonderland of Beauty" },
-      { type: "banner", image: img("35/original-HPBtn_Gifting-120735.png"), href: "#shop", alt: "Festive gifting", caption: "Wrap Them in Glow" },
-      { type: "banner", image: img("18/original-Desktop_HP_Hourglass_W2-142518.png"), href: "#shop", alt: "Hourglass gifts", caption: "Hourglass Holiday" },
-      { type: "banner", image: img("23/original-DESKTOP_Ouai-104623.png"), href: "#shop", alt: "OUAI gift sets", caption: "OUAI Gift Sets" },
-      { type: "banner", image: img("50/original-DESKTOP_Nars-112950.png"), href: "#shop", alt: "NARS Notorious Mascara", caption: "NARS Party Looks" },
-      { type: "banner", image: img("48/original-DESKTOP_Loccitane_W1-104048.png"), href: "#shop", alt: "L'Occitane residency", caption: "L'Occitane Residency" }
-    ];
     const categories = [
       { label: "CHRISTMAS", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
       { label: "NOW. NEW. NEXT.", img: img("22/original-HPBtn_NNN-120722.png"), cat: "new" },
@@ -1557,26 +1586,48 @@
       document.getElementById("infoOk").onclick = () => { closePanel(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
     }
 
-    /* Hero */
+    /* Hero — featured catalog products, 3s rotation */
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
-    const heroCaptionText = document.getElementById("heroCaptionText");
+    function pickHeroProducts() {
+      const all = (catalog?.products || []).filter((p) => p.image && p.price != null);
+      const festive = all.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
+      const pool = (festive.length >= 8 ? festive : all).slice();
+      // Prefer variety: take every Nth item for a nicer mix
+      const step = Math.max(1, Math.floor(pool.length / 12));
+      const picked = [];
+      for (let i = 0; i < pool.length && picked.length < 12; i += step) picked.push(pool[i]);
+      return picked.length ? picked : all.slice(0, 12);
+    }
+    const heroProducts = pickHeroProducts();
     let index = 0, playing = true, timer = null;
-    track.innerHTML = heroSlides.map((s) =>
-      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + escapeHtml(s.alt) + '" /></a>'
+    track.innerHTML = heroProducts.map((p) => {
+      const brand = (p.brand || "").replace(/^shop\s+/i, "");
+      const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
+      return '<article class="hero-slide" data-sku="' + escapeHtml(String(p.sku)) + '">' +
+        '<div class="shot"><img referrerpolicy="no-referrer" src="' + p.image + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
+        '<div class="meta-card">' +
+        '<span class="tag">Velvet Christmas</span>' +
+        (brand ? '<p class="brand">' + escapeHtml(brand) + "</p>" : "") +
+        '<h3 class="name">' + escapeHtml(p.name || p.sku) + "</h3>" +
+        '<div class="price-row">' + rrp + '<span class="now">' + money(p.price) + "</span></div>" +
+        '<button class="atb-hero" type="button" data-add="' + escapeHtml(String(p.sku)) + '">ADD TO BAG</button>' +
+        "</div></article>";
+    }).join("");
+    dots.innerHTML = heroProducts.map((_, i) =>
+      '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
     ).join("");
-    dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
     function show(i) {
-      index = (i + heroSlides.length) % heroSlides.length;
+      if (!heroProducts.length) return;
+      index = (i + heroProducts.length) % heroProducts.length;
       const slideW = track.parentElement ? track.parentElement.clientWidth : 0;
       track.style.transform = "translateX(-" + (index * slideW) + "px)";
       [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
-      if (heroCaptionText) heroCaptionText.textContent = heroSlides[index].caption || heroSlides[index].alt;
     }
     window.addEventListener("resize", () => show(index));
     function next() { show(index + 1); }
     function prev() { show(index - 1); }
-    function start() { stop(); if (!playing) return; timer = setInterval(next, 5000); }
+    function start() { stop(); if (!playing || heroProducts.length < 2) return; timer = setInterval(next, 3000); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
     document.getElementById("heroNext").onclick = () => { next(); start(); };
     document.getElementById("heroPrev").onclick = () => { prev(); start(); };
@@ -1588,6 +1639,14 @@
       start();
     };
     [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
+    track.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addToBag(btn.getAttribute("data-add"), btn);
+      };
+    });
+    show(0);
     start();
 
     document.getElementById("cats").innerHTML = categories.map((c) =>
