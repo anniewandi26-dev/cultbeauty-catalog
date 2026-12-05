@@ -530,85 +530,153 @@
       background: var(--surface);
     }
 
-    /* Welcome strip */
-    .welcome {
-      display: block;
-      line-height: 0;
-      width: 100%;
-      border: 0;
-      padding: 0;
-      background: none;
-      cursor: pointer;
+    /* Hero carousel — centered festive stage */
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      padding: 16px 18px 6px;
+      display: flex;
+      justify-content: center;
+      background:
+        radial-gradient(420px 160px at 50% 0%, rgba(198,161,91,.18), transparent 70%),
+        linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
     }
-    .welcome img { width: 100%; height: auto; }
-
-    /* Hero carousel */
     .hero {
       position: relative;
-      background: var(--surface);
+      width: min(100%, 380px);
+      margin: 0 auto;
+      background: #10261c;
       overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(198,161,91,.55);
+      box-shadow:
+        0 0 0 4px rgba(31,77,56,.08),
+        0 18px 40px rgba(16,38,28,.18);
+      aspect-ratio: 4 / 5;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(16,38,28,.18) 0%, transparent 28%, transparent 62%, rgba(16,38,28,.55) 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 12px;
     }
     .hero-track {
       display: flex;
+      height: 100%;
       transition: transform 0.7s cubic-bezier(.22,.61,.36,1);
       will-change: transform;
     }
     .hero-slide {
+      flex: 0 0 100%;
+      width: 100%;
       min-width: 100%;
+      height: 100%;
       position: relative;
-      background: var(--usp);
+      background: #10261c;
       line-height: 0;
     }
     .hero-slide > img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
       display: block;
+    }
+    .hero-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 28px;
+      z-index: 4;
+      pointer-events: none;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .hero-caption .tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border: 1px solid rgba(232,197,106,.75);
+      color: #f3e2b0;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      background: rgba(16,38,28,.35);
+    }
+    .hero-caption strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
     }
 
     .hero-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border: 0;
-      background: rgba(255,251,253,.94);
-      color: var(--ink);
+      border-radius: 50%;
+      background: rgba(255,253,249,.92);
+      color: var(--pine);
       cursor: pointer;
-      z-index: 3;
+      z-index: 5;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(30,21,32,.12);
+      box-shadow: 0 6px 18px rgba(16,38,28,.18);
     }
-    .hero-btn.prev { left: 12px; }
-    .hero-btn.next { right: 12px; }
-    .hero-btn svg { width: 18px; height: 18px; }
+    .hero-btn.prev { left: 10px; }
+    .hero-btn.next { right: 10px; }
+    .hero-btn svg { width: 16px; height: 16px; }
     .hero-pause {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
-      width: 36px;
-      height: 36px;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
       border: 0;
-      background: rgba(255,251,253,.92);
+      border-radius: 50%;
+      background: rgba(255,253,249,.9);
+      color: var(--pine);
       cursor: pointer;
       display: grid;
       place-items: center;
     }
     .hero-dots {
       position: absolute;
-      left: 0; right: 0; bottom: 14px;
+      left: 0; right: 0; bottom: 12px;
       display: flex;
       justify-content: center;
-      gap: 8px;
-      z-index: 3;
+      gap: 7px;
+      z-index: 5;
     }
     .hero-dots button {
-      width: 8px; height: 8px; border-radius: 50%;
-      border: 0; background: rgba(255,255,255,.45); padding: 0; cursor: pointer;
+      width: 7px; height: 7px; border-radius: 50%;
+      border: 0; background: rgba(255,255,255,.4); padding: 0; cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
     }
-    .hero-dots button.on { background: #fff; box-shadow: 0 0 0 1px rgba(30,21,32,.25); }
+    .hero-dots button.on {
+      background: #e8c56a;
+      transform: scale(1.25);
+      box-shadow: 0 0 0 2px rgba(16,38,28,.25);
+    }
 
     /* Sections */
     .section {
@@ -1059,23 +1127,25 @@
     </nav>
   </header>
 
-  <button class="welcome" type="button" data-action="apply-promo" aria-label="Apply festive 20% off over 200 offer">
-    <img referrerpolicy="no-referrer" alt="Festive offer: 20% OFF when you spend 200 or more." src="https://static.thcdn.com/widgets/257-eu/27/original-DESKTOP_StripBanner-153127.png" />
-  </button>
-
-  <section class="hero" aria-label="Featured promotions">
-    <div class="hero-track" id="heroTrack"></div>
-    <button class="hero-btn prev" type="button" aria-label="Previous slide" id="heroPrev">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
-    </button>
-    <button class="hero-btn next" type="button" aria-label="Next slide" id="heroNext">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
-    </button>
-    <button class="hero-pause" type="button" aria-label="Pause slideshow" id="heroPause">
-      <svg id="pauseIcon" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
-    </button>
-    <div class="hero-dots" id="heroDots"></div>
-  </section>
+  <div class="hero-stage">
+    <section class="hero" aria-label="Featured promotions">
+      <div class="hero-track" id="heroTrack"></div>
+      <div class="hero-caption" id="heroCaption" aria-hidden="true">
+        <span class="tag">Velvet Christmas</span>
+        <strong id="heroCaptionText">A Wonderland of Beauty Discovery</strong>
+      </div>
+      <button class="hero-btn prev" type="button" aria-label="Previous slide" id="heroPrev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button class="hero-btn next" type="button" aria-label="Next slide" id="heroNext">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button class="hero-pause" type="button" aria-label="Pause slideshow" id="heroPause">
+        <svg id="pauseIcon" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+      </button>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+  </div>
 
   <section class="section">
     <h2>Shop festive categories</h2>
@@ -1160,13 +1230,13 @@
   <script>
     const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
     const heroSlides = [
-      { type: "banner", image: "assets/hero-wonderland.png", href: "#shop", alt: "A Wonderland of Beauty Discovery" },
-      { type: "banner", image: img("13/original-DESKTOP_CultChoices-154913.png"), href: "#shop", alt: "The VelvetAura Choices Edit" },
-      { type: "banner", image: img("48/original-DESKTOP_Loccitane_W1-104048.png"), href: "#shop", alt: "L'Occitane residency" },
-      { type: "banner", image: img("18/original-Desktop_HP_Hourglass_W2-142518.png"), href: "#shop", alt: "Hourglass gifts" },
-      { type: "banner", image: img("50/original-DESKTOP_Nars-112950.png"), href: "#shop", alt: "NARS Notorious Mascara" },
-      { type: "banner", image: img("23/original-DESKTOP_Ouai-104623.png"), href: "#shop", alt: "OUAI gift sets" },
-      { type: "banner", image: img("00/original-HP_desktop_WeeklyThemes_W7-083900.png"), href: "#shop", alt: "Christmas makeup gifts" }
+      { type: "banner", image: img("00/original-HP_desktop_WeeklyThemes_W7-083900.png"), href: "#shop", alt: "Christmas makeup gifts", caption: "Christmas Gift Edit" },
+      { type: "banner", image: "assets/hero-wonderland.png", href: "#shop", alt: "A Wonderland of Beauty Discovery", caption: "A Wonderland of Beauty" },
+      { type: "banner", image: img("35/original-HPBtn_Gifting-120735.png"), href: "#shop", alt: "Festive gifting", caption: "Wrap Them in Glow" },
+      { type: "banner", image: img("18/original-Desktop_HP_Hourglass_W2-142518.png"), href: "#shop", alt: "Hourglass gifts", caption: "Hourglass Holiday" },
+      { type: "banner", image: img("23/original-DESKTOP_Ouai-104623.png"), href: "#shop", alt: "OUAI gift sets", caption: "OUAI Gift Sets" },
+      { type: "banner", image: img("50/original-DESKTOP_Nars-112950.png"), href: "#shop", alt: "NARS Notorious Mascara", caption: "NARS Party Looks" },
+      { type: "banner", image: img("48/original-DESKTOP_Loccitane_W1-104048.png"), href: "#shop", alt: "L'Occitane residency", caption: "L'Occitane Residency" }
     ];
     const categories = [
       { label: "CHRISTMAS", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
@@ -1510,15 +1580,17 @@
     /* Hero */
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
+    const heroCaptionText = document.getElementById("heroCaptionText");
     let index = 0, playing = true, timer = null;
     track.innerHTML = heroSlides.map((s) =>
-      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>'
+      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + escapeHtml(s.alt) + '" /></a>'
     ).join("");
     dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
     function show(i) {
       index = (i + heroSlides.length) % heroSlides.length;
       track.style.transform = "translateX(-" + index * 100 + "%)";
       [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+      if (heroCaptionText) heroCaptionText.textContent = heroSlides[index].caption || heroSlides[index].alt;
     }
     function next() { show(index + 1); }
     function prev() { show(index - 1); }
