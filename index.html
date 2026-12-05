@@ -2016,20 +2016,18 @@
         if (!checkoutDraft.dialCode) checkoutDraft.dialCode = "+353";
         drawerBody.innerHTML = stepsHtml +
           '<form id="shipForm">' +
-          '<div class="field"><label>Country / Region *</label><input id="coCountry" required maxlength="80" value="' + escapeHtml(checkoutDraft.country || "") + '" placeholder="e.g. Ireland" /><p class="hint">Type your country or region name.</p></div>' +
+          '<div class="field"><label>Country / Region *</label><input id="coCountry" required maxlength="80" value="' + escapeHtml(checkoutDraft.country || "") + '" /></div>' +
           '<div class="field-row"><div class="field"><label>First Name *</label><input id="coFirst" required maxlength="40" value="' + escapeHtml(checkoutDraft.firstName) + '" /></div>' +
             '<div class="field"><label>Last Name *</label><input id="coLast" required maxlength="40" value="' + escapeHtml(checkoutDraft.lastName) + '" /></div></div>' +
-          '<p class="hint" style="margin:-6px 0 12px">Enter your name as it appears on your ID for customs clearance.</p>' +
           '<div class="field"><label>Email *</label><input id="coEmail" type="email" required value="' + escapeHtml(checkoutDraft.email || account?.email || "") + '" /></div>' +
           '<div class="field"><label>Phone Number *</label><div class="phone-row">' +
-          '<input id="coDial" required maxlength="8" inputmode="tel" value="' + escapeHtml(checkoutDraft.dialCode || "") + '" placeholder="+353" />' +
-          '<input id="coPhone" type="tel" required inputmode="tel" value="' + escapeHtml(checkoutDraft.phone) + '" placeholder="Mobile number" /></div>' +
-          '<p class="hint">Type your country code and mobile number.</p></div>' +
-          '<div class="field"><label>Address Line 1 *</label><input id="coAddr1" required maxlength="80" value="' + escapeHtml(checkoutDraft.address1 || checkoutDraft.address || "") + '" placeholder="House number and street name" /></div>' +
-          '<div class="field"><label>Address Line 2 (optional)</label><input id="coAddr2" maxlength="80" value="' + escapeHtml(checkoutDraft.address2 || "") + '" placeholder="Apt, floor, unit, suite, company" /></div>' +
-          '<div class="field"><label>City / Town *</label><input id="coCity" required value="' + escapeHtml(checkoutDraft.city || "") + '" placeholder="City / Town" /></div>' +
-          '<div class="field"><label>State / Province / Region</label><input id="coState" maxlength="80" value="' + escapeHtml(checkoutDraft.state || "") + '" placeholder="State / Province / Region" /></div>' +
-          '<div class="field"><label>Postal Code / ZIP *</label><input id="coPost" required value="' + escapeHtml(checkoutDraft.postcode) + '" placeholder="Postal / ZIP code" /></div>' +
+          '<input id="coDial" required maxlength="8" inputmode="tel" value="' + escapeHtml(checkoutDraft.dialCode || "") + '" />' +
+          '<input id="coPhone" type="tel" required inputmode="tel" value="' + escapeHtml(checkoutDraft.phone) + '" /></div></div>' +
+          '<div class="field"><label>Address Line 1 *</label><input id="coAddr1" required maxlength="80" value="' + escapeHtml(checkoutDraft.address1 || checkoutDraft.address || "") + '" /></div>' +
+          '<div class="field"><label>Address Line 2 (optional)</label><input id="coAddr2" maxlength="80" value="' + escapeHtml(checkoutDraft.address2 || "") + '" /></div>' +
+          '<div class="field"><label>City / Town *</label><input id="coCity" required value="' + escapeHtml(checkoutDraft.city || "") + '" /></div>' +
+          '<div class="field"><label>State / Province / Region</label><input id="coState" maxlength="80" value="' + escapeHtml(checkoutDraft.state || "") + '" /></div>' +
+          '<div class="field"><label>Postal Code / ZIP *</label><input id="coPost" required value="' + escapeHtml(checkoutDraft.postcode) + '" /></div>' +
           "</form>";
         drawerFoot.hidden = false;
         drawerFoot.innerHTML =
@@ -2100,9 +2098,9 @@
           ).join("") + "</div>" +
           (checkoutDraft.payment === "card" ?
             '<div class="field"><label>Name on card</label><input id="cardName" required value="' + escapeHtml(checkoutDraft.cardName) + '" /></div>' +
-            '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
-            '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" placeholder="MM/YY" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
-            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" placeholder="123" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>' +
+            '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
+            '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
+            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>' +
             '<p class="sub">Demo checkout only — no real charge is made.</p>'
             : '<p class="sub">You will confirm ' + pays.find((p) => p.id === checkoutDraft.payment).label + " on the next step. Demo only — no real charge.</p>");
         drawerFoot.hidden = false;
