@@ -47,28 +47,6 @@
       position: relative;
       overflow-x: hidden;
     }
-    .app::before {
-      content: "";
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      z-index: 90;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9), transparent),
-        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,255,255,.75), transparent),
-        radial-gradient(2px 2px at 46% 12%, rgba(255,255,255,.85), transparent),
-        radial-gradient(1.5px 1.5px at 63% 55%, rgba(255,255,255,.7), transparent),
-        radial-gradient(2px 2px at 78% 28%, rgba(255,255,255,.9), transparent),
-        radial-gradient(1.5px 1.5px at 88% 68%, rgba(255,255,255,.65), transparent),
-        radial-gradient(2px 2px at 18% 78%, rgba(255,255,255,.8), transparent),
-        radial-gradient(1.5px 1.5px at 52% 88%, rgba(255,255,255,.7), transparent);
-      animation: snowfall 14s linear infinite;
-      opacity: .55;
-    }
-    @keyframes snowfall {
-      from { transform: translateY(-4%); }
-      to { transform: translateY(4%); }
-    }
     .app.locked {
       position: fixed;
       top: 0;
@@ -256,7 +234,6 @@
       z-index: 1;
       background: linear-gradient(90deg, #7f1f2d 0%, #9b2d3c 40%, #c6a15b 100%);
       background-size: 200% 100%;
-      animation: promo-shimmer 6s ease-in-out infinite;
       color: #fff;
       text-align: center;
       padding: 8px 10px;
@@ -270,10 +247,6 @@
       cursor: pointer;
       text-shadow: 0 1px 0 rgba(0,0,0,.2);
     }
-    @keyframes promo-shimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
 
     .xmas-tree, .santa {
       position: absolute;
@@ -286,49 +259,13 @@
       bottom: 6px;
       width: 44px;
       height: 58px;
-      animation: tree-sway 3.6s ease-in-out infinite;
       transform-origin: 50% 100%;
-    }
-    .xmas-tree .star {
-      transform-origin: 36px 10px;
-      animation: star-twinkle 1.6s ease-in-out infinite;
-    }
-    .xmas-tree .bulb {
-      animation: bulb-blink 1.8s ease-in-out infinite;
-    }
-    .xmas-tree .bulb.b2 { animation-delay: .4s; }
-    .xmas-tree .bulb.b3 { animation-delay: .8s; }
-    .xmas-tree .bulb.b4 { animation-delay: 1.2s; }
-    @keyframes tree-sway {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3deg); }
-    }
-    @keyframes star-twinkle {
-      0%, 100% { opacity: .7; transform: scale(.9); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-    @keyframes bulb-blink {
-      0%, 100% { opacity: .55; }
-      50% { opacity: 1; }
     }
     .santa {
       right: 2px;
       bottom: 4px;
       width: 48px;
       height: 60px;
-      animation: santa-bob 2.4s ease-in-out infinite;
-    }
-    .santa .sack {
-      animation: sack-wiggle 2.4s ease-in-out infinite;
-      transform-origin: 62px 70px;
-    }
-    @keyframes santa-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    @keyframes sack-wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(6deg); }
     }
 
     .festive-banner {
@@ -397,21 +334,16 @@
       overflow: hidden;
     }
     .lights span {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex: none;
-      box-shadow: 0 0 8px currentColor;
-      animation: twinkle 1.8s ease-in-out infinite;
+      opacity: .85;
     }
-    .lights span:nth-child(4n+1) { color: #e8c56a; background: #e8c56a; animation-delay: 0s; }
-    .lights span:nth-child(4n+2) { color: #ff6b6b; background: #ff6b6b; animation-delay: .3s; }
-    .lights span:nth-child(4n+3) { color: #7dcea0; background: #7dcea0; animation-delay: .6s; }
-    .lights span:nth-child(4n+4) { color: #85c1e9; background: #85c1e9; animation-delay: .9s; }
-    @keyframes twinkle {
-      0%, 100% { opacity: .35; transform: scale(.85); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
+    .lights span:nth-child(4n+1) { background: #e8c56a; }
+    .lights span:nth-child(4n+2) { background: #ff6b6b; }
+    .lights span:nth-child(4n+3) { background: #7dcea0; }
+    .lights span:nth-child(4n+4) { background: #85c1e9; }
 
     /* Header - mobile first */
     .header {
@@ -563,28 +495,16 @@
     .hero-track {
       position: relative;
       width: 100%;
-      min-height: 320px;
     }
     .hero-slide {
-      position: absolute;
-      inset: 0;
+      position: relative;
       width: 100%;
       background: #fff;
       display: flex;
       flex-direction: column;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity .35s ease;
-      z-index: 0;
+      transition: opacity .25s ease;
     }
-    .hero-slide.on {
-      position: relative;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      z-index: 1;
-    }
+    .hero-slide .brand { display: block !important; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.72); margin: 0 0 2px; text-align: left; }
     .hero-slide .shot {
       flex: 1 1 auto;
       display: flex;
@@ -795,6 +715,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 22px 10px;
+    }
+    .grid > article {
+      content-visibility: auto;
+      contain-intrinsic-size: 320px;
     }
     article .shot {
       aspect-ratio: 1;
@@ -1047,9 +971,7 @@
       z-index: 2;
     }
     @media (prefers-reduced-motion: reduce) {
-      .app::before, .promo, .lights span, .usp-track,
-      .festive-offer .flake, .festive-offer .ornament, .festive-offer .gift, .festive-offer .sparkle,
-      .xmas-tree, .xmas-tree .star, .xmas-tree .bulb, .santa, .santa .sack { animation: none !important; }
+      .usp-track { animation: none !important; }
     }
     .foot {
       margin: 0 auto;
@@ -1094,8 +1016,6 @@
   <div class="app">
   <div class="lights" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
   <div class="usp" aria-label="Promotions">
     <div class="usp-track" id="uspTrack">
@@ -1112,18 +1032,6 @@
     </div>
   </div>
   <div class="festive-offer">
-    <div class="fx" aria-hidden="true">
-      <i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i>
-      <i class="flake"></i><i class="flake"></i><i class="flake"></i>
-      <span class="ornament red"></span>
-      <span class="ornament gold"></span>
-      <span class="ornament green"></span>
-      <span class="gift left"></span>
-      <span class="gift right"></span>
-      <span class="sparkle s1"></span>
-      <span class="sparkle s2"></span>
-      <span class="sparkle s3"></span>
-    </div>
     <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €200+</button>
     <div class="festive-banner">
       <svg class="xmas-tree" viewBox="0 0 72 96" aria-hidden="true">
@@ -1314,8 +1222,13 @@
     ];
 
     const catalog = window.CATALOG;
-    const productMap = Object.fromEntries((catalog?.products || []).map((p) => [String(p.sku), p]));
-    const PAGE = 48;
+    const allProducts = catalog?.products || [];
+    const productMap = Object.create(null);
+    for (let i = 0; i < allProducts.length; i++) {
+      const p = allProducts[i];
+      productMap[String(p.sku)] = p;
+    }
+    const PAGE = 24;
     const meta = document.getElementById("meta");
     const grid = document.getElementById("grid");
     const chips = document.getElementById("chips");
@@ -1638,49 +1551,78 @@
       document.getElementById("infoOk").onclick = () => { closePanel(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
     }
 
-    /* Hero — big centered products, fade every 3s */
+    /* Hero — one big centered product at a time, swap every 3s */
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
     function pickHeroProducts() {
-      const all = (catalog?.products || []).filter((p) => p.image && p.price != null);
-      const festive = all.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
-      const pool = (festive.length >= 8 ? festive : all).slice();
-      const step = Math.max(1, Math.floor(pool.length / 12));
+      const withImg = [];
+      for (let i = 0; i < allProducts.length && withImg.length < 80; i++) {
+        const p = allProducts[i];
+        if (p.image && p.price != null) withImg.push(p);
+      }
+      const festive = withImg.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
+      const pool = festive.length >= 6 ? festive : withImg;
+      const step = Math.max(1, Math.floor(pool.length / 6));
       const picked = [];
-      for (let i = 0; i < pool.length && picked.length < 12; i += step) picked.push(pool[i]);
-      return picked.length ? picked : all.slice(0, 12);
+      for (let i = 0; i < pool.length && picked.length < 6; i += step) picked.push(pool[i]);
+      return picked.length ? picked : withImg.slice(0, 6);
     }
     const heroProducts = pickHeroProducts();
     let index = 0, playing = true, timer = null;
-    track.innerHTML = heroProducts.map((p, i) => {
-      const brand = (p.brand || "").replace(/^shop\s+/i, "");
-      const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
-      return '<article class="hero-slide' + (i === 0 ? " on" : "") + '" data-sku="' + escapeHtml(String(p.sku)) + '">' +
-        '<div class="shot"><img referrerpolicy="no-referrer" decoding="async" src="' + p.image + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
-        '<div class="meta-card">' +
-        '<span class="tag">Velvet Christmas</span>' +
-        (brand ? '<p class="brand">' + escapeHtml(brand) + "</p>" : "") +
-        '<h3 class="name">' + escapeHtml(p.name || p.sku) + "</h3>" +
-        '<div class="price-row">' + rrp + '<span class="now">' + money(p.price) + "</span></div>" +
-        '<button class="atb-hero" type="button" data-add="' + escapeHtml(String(p.sku)) + '">ADD TO BAG</button>' +
-        "</div></article>";
-    }).join("");
+    track.innerHTML =
+      '<article class="hero-slide on" id="heroSlide">' +
+      '<div class="shot"><img id="heroImg" referrerpolicy="no-referrer" decoding="async" alt="" /></div>' +
+      '<div class="meta-card">' +
+      '<span class="tag">Velvet Christmas</span>' +
+      '<p class="brand" id="heroBrand"></p>' +
+      '<h3 class="name" id="heroName"></h3>' +
+      '<div class="price-row" id="heroPrice"></div>' +
+      '<button class="atb-hero" type="button" id="heroAdd">ADD TO BAG</button>' +
+      "</div></article>";
     dots.innerHTML = heroProducts.map((_, i) =>
       '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
     ).join("");
-    const slides = [...track.querySelectorAll(".hero-slide")];
+    const heroImg = document.getElementById("heroImg");
+    const heroBrand = document.getElementById("heroBrand");
+    const heroName = document.getElementById("heroName");
+    const heroPrice = document.getElementById("heroPrice");
+    const heroAdd = document.getElementById("heroAdd");
+    const heroSlide = document.getElementById("heroSlide");
     function show(i) {
       if (!heroProducts.length) return;
       index = ((i % heroProducts.length) + heroProducts.length) % heroProducts.length;
-      slides.forEach((slide, n) => slide.classList.toggle("on", n === index));
-      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+      const p = heroProducts[index];
+      const brand = (p.brand || "").replace(/^shop\s+/i, "");
+      heroSlide.style.opacity = "0";
+      window.requestAnimationFrame(() => {
+        heroImg.src = p.image;
+        heroImg.alt = p.name || "";
+        heroBrand.textContent = brand;
+        heroBrand.style.display = brand ? "" : "none";
+        heroName.textContent = p.name || p.sku;
+        heroPrice.innerHTML =
+          (p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "") +
+          '<span class="now">' + money(p.price) + "</span>";
+        heroAdd.setAttribute("data-add", String(p.sku));
+        heroAdd.classList.remove("added");
+        heroAdd.textContent = "ADD TO BAG";
+        [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+        heroSlide.style.opacity = "1";
+      });
+      // preload next image only
+      const nextP = heroProducts[(index + 1) % heroProducts.length];
+      if (nextP?.image) {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = nextP.image;
+      }
     }
     function next() { show(index + 1); }
     function prev() { show(index - 1); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
-      if (!playing || heroProducts.length < 2) return;
+      if (!playing || heroProducts.length < 2 || document.hidden) return;
       timer = setInterval(next, 3000);
     }
     document.getElementById("heroNext").onclick = () => { next(); start(); };
@@ -1693,12 +1635,13 @@
       start();
     };
     [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
-    track.querySelectorAll("[data-add]").forEach((btn) => {
-      btn.onclick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        addToBag(btn.getAttribute("data-add"), btn);
-      };
+    heroAdd.onclick = (e) => {
+      e.preventDefault();
+      addToBag(heroAdd.getAttribute("data-add"), heroAdd);
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
     });
     show(0);
     start();
@@ -1707,20 +1650,27 @@
       '<a href="#shop" data-cat="' + c.cat + '"><img referrerpolicy="no-referrer" src="' + c.img + '" alt="" /><span>' + c.label + "</span></a>"
     ).join("");
 
+    let filterCacheKey = "";
+    let filterCacheRows = null;
     function filtered() {
       const query = q.value.trim().toLowerCase();
-      let rows = (catalog?.products || []).filter((p) => {
+      const sortKey = sort.value;
+      const cacheKey = category + "|" + sortKey + "|" + query;
+      if (cacheKey === filterCacheKey && filterCacheRows) return filterCacheRows;
+      let rows = allProducts.filter((p) => {
         if (category !== "all" && !(p.categories || []).includes(category)) return false;
         if (!query) return true;
         return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query) || (p.brand || "").toLowerCase().includes(query);
       });
-      const key = sort.value;
-      return rows.slice().sort((a, b) => {
-        if (key === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
-        if (key === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
-        if (key === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
+      rows = rows.slice().sort((a, b) => {
+        if (sortKey === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
+        if (sortKey === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
+        if (sortKey === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
         return (a.name || "").localeCompare(b.name || "");
       });
+      filterCacheKey = cacheKey;
+      filterCacheRows = rows;
+      return rows;
     }
     function setCategory(id) {
       category = id || "all";
@@ -1736,7 +1686,7 @@
       const slice = rows.slice((page - 1) * PAGE, page * PAGE);
       meta.textContent = rows.length.toLocaleString() + " products · " + locale.currency + " prices";
       grid.innerHTML = slice.map((p) => {
-        const image = p.image ? '<img alt="" referrerpolicy="no-referrer" loading="lazy" src="' + p.image + '" />' : "";
+        const image = p.image ? '<img alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + p.image + '" />' : "";
         const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
         const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
         const brand = (p.brand || "").replace(/^shop\s+/i, "");
@@ -1751,13 +1701,15 @@
           '<button class="atb" type="button" data-add="' + p.sku + '">ADD TO BAG</button>' +
           "</article>";
       }).join("");
-      grid.querySelectorAll("[data-add]").forEach((btn) => {
-        btn.onclick = () => addToBag(btn.getAttribute("data-add"), btn);
-      });
       prevBtn.disabled = page <= 1;
       nextBtn.disabled = page >= pages;
       pageLabel.textContent = rows.length ? page + " / " + pages : "";
     }
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn || !grid.contains(btn)) return;
+      addToBag(btn.getAttribute("data-add"), btn);
+    });
 
     const all = document.createElement("button");
     all.textContent = "All";
@@ -1784,7 +1736,11 @@
       b.onclick = () => setCategory(c.id);
       chips.appendChild(b);
     });
-    q.oninput = () => { page = 1; render(); };
+    let searchTimer = null;
+    q.oninput = () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { page = 1; render(); }, 220);
+    };
     sort.onchange = () => { page = 1; render(); };
     prevBtn.onclick = () => { page--; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
     nextBtn.onclick = () => { page++; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
