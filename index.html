@@ -919,7 +919,7 @@
     .secondary-btn { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--ink); margin-top: 8px; }
     .field { margin: 0 0 12px; }
     .field label { display: block; font-size: 12px; margin-bottom: 6px; }
-    .field input, .field textarea, .chat-input {
+    .field input, .field textarea, .field select, .chat-input {
       width: 100%;
       border: 1px solid var(--line);
       padding: 10px 12px;
@@ -927,6 +927,50 @@
       background: #fff;
     }
     .field textarea { min-height: 90px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkout-steps {
+      display: flex;
+      gap: 6px;
+      margin: 0 0 14px;
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .checkout-steps span {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 2px solid var(--line);
+    }
+    .checkout-steps span.on {
+      color: var(--pine);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .pay-list { display: grid; gap: 8px; margin: 0 0 12px; }
+    .pay-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      padding: 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .pay-list label.on {
+      border-color: var(--pine);
+      background: var(--surface);
+    }
+    .pay-list input { width: auto; margin: 0; }
+    .order-box {
+      border: 1px solid var(--line);
+      padding: 12px;
+      margin: 0 0 12px;
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.45;
+    }
     .locale-list { display: grid; gap: 8px; }
     .locale-list button {
       text-align: left;
@@ -1253,31 +1297,81 @@
     let locale = locales.find((l) => l.id === localStorage.getItem("velvetaura-locale")) || locales[0];
     if (!locales.some((l) => l.id === locale.id)) locale = locales[0];
     localStorage.setItem("velvetaura-locale", locale.id);
-    // Drop shared legacy cart so visitors never inherit someone else's bag
-    localStorage.removeItem("velvetaura-cart");
-    localStorage.removeItem("urbancchic-cart");
-    localStorage.removeItem("wandi-cart");
+
+    const CART_KEY = "velvetaura-cart-v3";
+    let checkoutStep = 1;
+    let checkoutDraft = JSON.parse(localStorage.getItem("velvetaura-checkout") || "null") || {
+      fullName: "",
+      email: "",
+      phone: "",
+      address: "",
+      city: "",
+      postcode: "",
+      country: "Ireland",
+      delivery: "standard",
+      payment: "card",
+      cardName: "",
+      cardNumber: "",
+      cardExpiry: "",
+      cardCvc: ""
+    };
 
     function cartOwnerKey() {
       return account?.email ? String(account.email).trim().toLowerCase() : "guest";
     }
-    function cartStorage() {
-      // Guests: session only (each browser session starts empty). Signed-in: private per email.
-      return account?.email ? localStorage : sessionStorage;
-    }
-    function cartStorageKey() {
-      return "velvetaura-cart:" + cartOwnerKey();
-    }
-    function readCart() {
+    function readRawCart(storage, key) {
       try {
-        const raw = cartStorage().getItem(cartStorageKey());
-        const parsed = raw ? JSON.parse(raw) : [];
+        const parsed = JSON.parse(storage.getItem(key) || "[]");
         return Array.isArray(parsed) ? parsed.filter((i) => i && i.sku && i.qty > 0) : [];
       } catch (_) {
         return [];
       }
     }
+    function mergeCartLists() {
+      const map = new Map();
+      for (let a = 0; a < arguments.length; a++) {
+        (arguments[a] || []).forEach((item) => {
+          const sku = String(item.sku);
+          const qty = Number(item.qty) || 0;
+          if (!sku || qty <= 0) return;
+          const prev = map.get(sku);
+          map.set(sku, { sku: sku, qty: (prev ? prev.qty : 0) + qty });
+        });
+      }
+      return Array.from(map.values());
+    }
+    function readCart() {
+      const email = cartOwnerKey();
+      return mergeCartLists(
+        readRawCart(localStorage, CART_KEY),
+        readRawCart(localStorage, "velvetaura-cart:" + email),
+        readRawCart(sessionStorage, "velvetaura-cart:guest"),
+        readRawCart(localStorage, "velvetaura-cart:guest")
+      );
+    }
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      localStorage.setItem("velvetaura-cart:" + cartOwnerKey(), JSON.stringify(cart));
+      // keep guest mirror cleared once persisted
+      sessionStorage.removeItem("velvetaura-cart:guest");
+      updateBagCount();
+    }
+    function loadCartForCurrentUser() {
+      cart = readCart();
+      saveCart();
+      updateBagCount();
+    }
+    function saveAccount() { localStorage.setItem("velvetaura-account", JSON.stringify(account)); }
+    function saveCheckoutDraft() { localStorage.setItem("velvetaura-checkout", JSON.stringify(checkoutDraft)); }
+    function saveOrder(order) {
+      const key = "velvetaura-orders:" + (account?.email ? cartOwnerKey() : "guest");
+      const prev = JSON.parse(localStorage.getItem(key) || "[]");
+      prev.unshift(order);
+      localStorage.setItem(key, JSON.stringify(prev.slice(0, 20)));
+    }
+
     let cart = readCart();
+    saveCart();
     let promo = localStorage.getItem("velvetaura-promo") || "";
     if (promo === "FIRST15") {
       promo = "FESTIVE20";
@@ -1291,9 +1385,6 @@
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-    function saveCart() { cartStorage().setItem(cartStorageKey(), JSON.stringify(cart)); updateBagCount(); }
-    function loadCartForCurrentUser() { cart = readCart(); updateBagCount(); }
-    function saveAccount() { localStorage.setItem("velvetaura-account", JSON.stringify(account)); }
     function toast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
@@ -1384,10 +1475,24 @@
       drawerFoot.hidden = true;
       drawerFoot.innerHTML = "";
       if (name === "bag") renderBag();
+      else if (name === "checkout") renderCheckout();
       else if (name === "account") renderAccount();
       else if (name === "ask") renderAsk();
       else if (name === "locale") renderLocale();
       else renderInfo(name);
+    }
+
+    function deliveryFee(subtotal) {
+      if (checkoutDraft.delivery === "express") return 12;
+      if (checkoutDraft.delivery === "next") return 18;
+      return subtotal >= 200 ? 0 : 5.95;
+    }
+    function orderTotals() {
+      const subtotal = cartSubtotal();
+      const discount = discountAmount(subtotal);
+      const ship = deliveryFee(subtotal - discount);
+      const total = Math.max(0, subtotal - discount + ship);
+      return { subtotal: subtotal, discount: discount, ship: ship, total: total };
     }
 
     function renderBag() {
@@ -1410,16 +1515,14 @@
           "<strong>" + money((p.price || 0) * item.qty) + "</strong></div>" +
           '<button class="remove-item" type="button" data-remove="' + item.sku + '">Remove</button></div></div>';
       }).join("");
-      const subtotal = cartSubtotal();
-      const discount = discountAmount(subtotal);
-      const total = subtotal - discount;
+      const totals = orderTotals();
       drawerFoot.hidden = false;
       drawerFoot.innerHTML =
         '<div class="promo-row"><input id="promoInput" placeholder="Promo code" value="' + escapeHtml(promo) + '" /><button type="button" id="promoApply">APPLY</button></div>' +
-        '<div class="summary-row"><span>Subtotal</span><span>' + money(subtotal) + "</span></div>" +
-        (discount ? '<div class="summary-row"><span>FESTIVE20 (20%)</span><span>-' + money(discount) + "</span></div>" :
+        '<div class="summary-row"><span>Subtotal</span><span>' + money(totals.subtotal) + "</span></div>" +
+        (totals.discount ? '<div class="summary-row"><span>FESTIVE20 (20%)</span><span>-' + money(totals.discount) + "</span></div>" :
           (promo === "FESTIVE20" ? '<div class="summary-row"><span>FESTIVE20</span><span>Spend ' + money(FESTIVE_MIN) + "+ to unlock 20%</span></div>" : "")) +
-        '<div class="summary-row total"><span>Total</span><span>' + money(total) + "</span></div>" +
+        '<div class="summary-row total"><span>Total</span><span>' + money(totals.subtotal - totals.discount) + "</span></div>" +
         '<button class="primary-btn" type="button" id="checkoutBtn">CHECKOUT</button>' +
         '<button class="secondary-btn" type="button" id="clearBag">CLEAR BAG</button>';
       drawerBody.querySelectorAll("[data-qty]").forEach((btn) => {
@@ -1436,26 +1539,222 @@
       document.getElementById("promoApply").onclick = () => applyPromo(document.getElementById("promoInput").value);
       document.getElementById("clearBag").onclick = () => { cart = []; saveCart(); openPanel("bag"); toast("Bag cleared"); };
       document.getElementById("checkoutBtn").onclick = () => {
-        if (!account?.email) { openPanel("account"); toast("Sign in to checkout"); return; }
-        toast("Order placed for " + money(total) + ". Thank you!");
+        checkoutStep = 1;
+        if (account?.email && !checkoutDraft.email) checkoutDraft.email = account.email;
+        openPanel("checkout");
+      };
+    }
+
+    function renderCheckout() {
+      if (!cart.length) {
+        openPanel("bag");
+        return;
+      }
+      drawerTitle.textContent = "Checkout";
+      const totals = orderTotals();
+      const steps = ["Shipping", "Delivery", "Payment", "Review"];
+      const stepsHtml = '<div class="checkout-steps">' + steps.map((s, i) =>
+        '<span class="' + (checkoutStep === i + 1 ? "on" : "") + '">' + (i + 1) + ". " + s + "</span>"
+      ).join("") + "</div>";
+
+      if (checkoutStep === 1) {
+        drawerBody.innerHTML = stepsHtml +
+          '<form id="shipForm">' +
+          '<div class="field"><label>Full name</label><input id="coName" required value="' + escapeHtml(checkoutDraft.fullName) + '" /></div>' +
+          '<div class="field"><label>Email</label><input id="coEmail" type="email" required value="' + escapeHtml(checkoutDraft.email || account?.email || "") + '" /></div>' +
+          '<div class="field"><label>Phone</label><input id="coPhone" type="tel" required value="' + escapeHtml(checkoutDraft.phone) + '" /></div>' +
+          '<div class="field"><label>Address</label><input id="coAddress" required value="' + escapeHtml(checkoutDraft.address) + '" /></div>' +
+          '<div class="field-row"><div class="field"><label>City</label><input id="coCity" required value="' + escapeHtml(checkoutDraft.city) + '" /></div>' +
+          '<div class="field"><label>Postcode</label><input id="coPost" required value="' + escapeHtml(checkoutDraft.postcode) + '" /></div></div>' +
+          '<div class="field"><label>Country</label><select id="coCountry">' +
+          ["Ireland","United Kingdom","France","Germany","Spain","Italy","United States","China","Singapore","Australia"].map((c) =>
+            '<option' + (checkoutDraft.country === c ? " selected" : "") + ">" + c + "</option>"
+          ).join("") +
+          "</select></div></form>";
+        drawerFoot.hidden = false;
+        drawerFoot.innerHTML =
+          '<button class="secondary-btn" type="button" id="coBackBag">BACK TO BAG</button>' +
+          '<button class="primary-btn" type="button" id="coNext">CONTINUE TO DELIVERY</button>';
+        document.getElementById("coBackBag").onclick = () => openPanel("bag");
+        document.getElementById("coNext").onclick = () => {
+          const form = document.getElementById("shipForm");
+          if (!form.reportValidity()) return;
+          checkoutDraft.fullName = document.getElementById("coName").value.trim();
+          checkoutDraft.email = document.getElementById("coEmail").value.trim();
+          checkoutDraft.phone = document.getElementById("coPhone").value.trim();
+          checkoutDraft.address = document.getElementById("coAddress").value.trim();
+          checkoutDraft.city = document.getElementById("coCity").value.trim();
+          checkoutDraft.postcode = document.getElementById("coPost").value.trim();
+          checkoutDraft.country = document.getElementById("coCountry").value;
+          saveCheckoutDraft();
+          if (!account?.email) {
+            account = { email: checkoutDraft.email, points: 120 };
+            saveAccount();
+          }
+          checkoutStep = 2;
+          openPanel("checkout");
+        };
+        return;
+      }
+
+      if (checkoutStep === 2) {
+        drawerBody.innerHTML = stepsHtml +
+          '<div class="pay-list" id="deliveryList">' +
+          '<label class="' + (checkoutDraft.delivery === "standard" ? "on" : "") + '"><input type="radio" name="delivery" value="standard"' + (checkoutDraft.delivery === "standard" ? " checked" : "") + ' /><span><strong>Standard</strong><div class="sub">' + (totals.subtotal >= 200 ? "FREE over €200" : money(5.95) + " · 3–5 days") + "</div></span></label>" +
+          '<label class="' + (checkoutDraft.delivery === "express" ? "on" : "") + '"><input type="radio" name="delivery" value="express"' + (checkoutDraft.delivery === "express" ? " checked" : "") + ' /><span><strong>Express</strong><div class="sub">' + money(12) + " · 1–2 days</div></span></label>" +
+          '<label class="' + (checkoutDraft.delivery === "next" ? "on" : "") + '"><input type="radio" name="delivery" value="next"' + (checkoutDraft.delivery === "next" ? " checked" : "") + ' /><span><strong>Next Day</strong><div class="sub">' + money(18) + " · order before 2pm</div></span></label>" +
+          "</div>";
+        drawerFoot.hidden = false;
+        drawerFoot.innerHTML =
+          '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
+          '<button class="primary-btn" type="button" id="coNext">CONTINUE TO PAYMENT</button>';
+        drawerBody.querySelectorAll("input[name=delivery]").forEach((input) => {
+          input.onchange = () => {
+            checkoutDraft.delivery = input.value;
+            saveCheckoutDraft();
+            openPanel("checkout");
+          };
+        });
+        document.getElementById("coBack").onclick = () => { checkoutStep = 1; openPanel("checkout"); };
+        document.getElementById("coNext").onclick = () => { checkoutStep = 3; openPanel("checkout"); };
+        return;
+      }
+
+      if (checkoutStep === 3) {
+        const pays = [
+          { id: "card", label: "Credit / Debit Card", sub: "Visa, Mastercard, Amex" },
+          { id: "paypal", label: "PayPal", sub: "Pay with your PayPal balance" },
+          { id: "apple", label: "Apple Pay", sub: "Fast checkout on Apple devices" },
+          { id: "google", label: "Google Pay", sub: "Pay with saved Google cards" },
+          { id: "klarna", label: "Klarna", sub: "Pay in 3 interest-free instalments" }
+        ];
+        drawerBody.innerHTML = stepsHtml +
+          '<div class="pay-list" id="payList">' + pays.map((p) =>
+            '<label class="' + (checkoutDraft.payment === p.id ? "on" : "") + '"><input type="radio" name="payment" value="' + p.id + '"' + (checkoutDraft.payment === p.id ? " checked" : "") + " /><span><strong>" + p.label + '</strong><div class="sub">' + p.sub + "</div></span></label>"
+          ).join("") + "</div>" +
+          (checkoutDraft.payment === "card" ?
+            '<div class="field"><label>Name on card</label><input id="cardName" required value="' + escapeHtml(checkoutDraft.cardName) + '" /></div>' +
+            '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
+            '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" placeholder="MM/YY" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
+            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" placeholder="123" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>' +
+            '<p class="sub">Demo checkout only — no real charge is made.</p>'
+            : '<p class="sub">You will confirm ' + pays.find((p) => p.id === checkoutDraft.payment).label + " on the next step. Demo only — no real charge.</p>");
+        drawerFoot.hidden = false;
+        drawerFoot.innerHTML =
+          '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
+          '<button class="primary-btn" type="button" id="coNext">REVIEW ORDER</button>';
+        drawerBody.querySelectorAll("input[name=payment]").forEach((input) => {
+          input.onchange = () => {
+            checkoutDraft.payment = input.value;
+            saveCheckoutDraft();
+            openPanel("checkout");
+          };
+        });
+        document.getElementById("coBack").onclick = () => { checkoutStep = 2; openPanel("checkout"); };
+        document.getElementById("coNext").onclick = () => {
+          if (checkoutDraft.payment === "card") {
+            const name = document.getElementById("cardName");
+            const num = document.getElementById("cardNumber");
+            const exp = document.getElementById("cardExpiry");
+            const cvc = document.getElementById("cardCvc");
+            if (![name, num, exp, cvc].every((el) => el && el.value.trim())) {
+              toast("Please complete card details");
+              return;
+            }
+            checkoutDraft.cardName = name.value.trim();
+            checkoutDraft.cardNumber = num.value.trim();
+            checkoutDraft.cardExpiry = exp.value.trim();
+            checkoutDraft.cardCvc = cvc.value.trim();
+            saveCheckoutDraft();
+          }
+          checkoutStep = 4;
+          openPanel("checkout");
+        };
+        return;
+      }
+
+      // step 4 review
+      const payLabel = ({ card: "Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
+      const shipLabel = ({ standard: "Standard", express: "Express", next: "Next Day" })[checkoutDraft.delivery] || "Standard";
+      drawerBody.innerHTML = stepsHtml +
+        '<div class="order-box"><strong>Ship to</strong><br>' +
+        escapeHtml(checkoutDraft.fullName) + "<br>" +
+        escapeHtml(checkoutDraft.address) + "<br>" +
+        escapeHtml(checkoutDraft.city) + " " + escapeHtml(checkoutDraft.postcode) + "<br>" +
+        escapeHtml(checkoutDraft.country) + "<br>" +
+        escapeHtml(checkoutDraft.email) + " · " + escapeHtml(checkoutDraft.phone) +
+        "</div>" +
+        '<div class="order-box"><strong>Delivery:</strong> ' + shipLabel + "<br><strong>Payment:</strong> " + payLabel + "</div>" +
+        '<div class="order-box">' + cart.map((item) => {
+          const p = productMap[item.sku] || { name: item.sku, price: 0 };
+          return '<div class="summary-row"><span>' + escapeHtml(p.name || item.sku) + " × " + item.qty + "</span><span>" + money((p.price || 0) * item.qty) + "</span></div>";
+        }).join("") +
+        '<div class="summary-row"><span>Subtotal</span><span>' + money(totals.subtotal) + "</span></div>" +
+        (totals.discount ? '<div class="summary-row"><span>Discount</span><span>-' + money(totals.discount) + "</span></div>" : "") +
+        '<div class="summary-row"><span>Shipping</span><span>' + (totals.ship ? money(totals.ship) : "FREE") + "</span></div>" +
+        '<div class="summary-row total"><span>Total</span><span>' + money(totals.total) + "</span></div></div>";
+      drawerFoot.hidden = false;
+      drawerFoot.innerHTML =
+        '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
+        '<button class="primary-btn" type="button" id="placeOrder">PAY ' + money(totals.total) + "</button>";
+      document.getElementById("coBack").onclick = () => { checkoutStep = 3; openPanel("checkout"); };
+      document.getElementById("placeOrder").onclick = () => {
+        const orderId = "VA" + Date.now().toString().slice(-8);
+        const order = {
+          id: orderId,
+          at: new Date().toISOString(),
+          email: checkoutDraft.email,
+          items: cart.map((i) => ({ sku: i.sku, qty: i.qty, price: productMap[i.sku]?.price || 0, name: productMap[i.sku]?.name || i.sku })),
+          totals: totals,
+          delivery: checkoutDraft.delivery,
+          payment: checkoutDraft.payment,
+          address: {
+            fullName: checkoutDraft.fullName,
+            address: checkoutDraft.address,
+            city: checkoutDraft.city,
+            postcode: checkoutDraft.postcode,
+            country: checkoutDraft.country,
+            phone: checkoutDraft.phone
+          }
+        };
+        saveOrder(order);
         cart = [];
         saveCart();
-        closePanel();
+        checkoutStep = 5;
+        drawerTitle.textContent = "Order confirmed";
+        drawerBody.innerHTML =
+          '<div class="order-box"><strong>Thank you!</strong><br>Order <strong>' + orderId + "</strong> is confirmed.<br>" +
+          "A receipt will be sent to " + escapeHtml(checkoutDraft.email) + ".<br>" +
+          "Paid with " + payLabel + " · " + money(totals.total) + ".</div>" +
+          '<p class="sub">This is a demo checkout. No real payment was taken.</p>';
+        drawerFoot.hidden = false;
+        drawerFoot.innerHTML = '<button class="primary-btn" type="button" id="coDone">CONTINUE SHOPPING</button>';
+        document.getElementById("coDone").onclick = () => { checkoutStep = 1; closePanel(); };
+        toast("Payment successful · " + orderId);
+        updateBagCount();
       };
     }
 
     function renderAccount() {
       drawerTitle.textContent = "Account";
       if (account?.email) {
+        const orders = JSON.parse(localStorage.getItem("velvetaura-orders:" + cartOwnerKey()) || "[]");
         drawerBody.innerHTML =
           "<p>Signed in as <strong>" + escapeHtml(account.email) + "</strong></p>" +
-          "<p class=\"sub\">Status points: " + (account.points || 0) + "</p>" +
-          '<button class="primary-btn" type="button" id="signOut">SIGN OUT</button>';
+          "<p class=\"sub\">Status points: " + (account.points || 0) + " · Bag items stay with you when you sign in.</p>" +
+          (orders.length ? '<div class="order-box"><strong>Recent orders</strong><br>' + orders.slice(0, 3).map((o) =>
+            escapeHtml(o.id) + " · " + money(o.totals?.total || 0)
+          ).join("<br>") + "</div>" : "") +
+          '<button class="primary-btn" type="button" id="goBag">VIEW BAG</button>' +
+          '<button class="secondary-btn" type="button" id="signOut">SIGN OUT</button>';
+        document.getElementById("goBag").onclick = () => openPanel("bag");
         document.getElementById("signOut").onclick = () => {
+          saveCart();
           account = null;
           localStorage.removeItem("velvetaura-account");
-          loadCartForCurrentUser();
-          toast("Signed out");
+          // Keep the same bag contents after sign-out
+          saveCart();
+          toast("Signed out — your bag is still here");
           openPanel("account");
         };
         return;
@@ -1465,14 +1764,18 @@
         '<div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@email.com" /></div>' +
         '<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="4" placeholder="••••••••" /></div>' +
         '<button class="primary-btn" type="submit">SIGN IN / SIGN UP</button></form>' +
-        '<p class="sub" style="margin-top:12px">New here? Create an account with the same form. Your bag stays private to your account.</p>';
+        '<p class="sub" style="margin-top:12px">Your current bag is kept when you sign in.</p>';
       document.getElementById("accountForm").onsubmit = (e) => {
         e.preventDefault();
-        account = { email: document.getElementById("email").value.trim(), points: 120 };
+        const email = document.getElementById("email").value.trim();
+        const current = cart.slice();
+        account = { email: email, points: account?.points || 120 };
         saveAccount();
-        loadCartForCurrentUser();
-        toast("Welcome back");
-        openPanel("account");
+        // Merge any previous account bag with the bag you already filled
+        cart = mergeCartLists(current, readRawCart(localStorage, "velvetaura-cart:" + email.toLowerCase()));
+        saveCart();
+        toast("Welcome back — your bag is ready");
+        openPanel("bag");
       };
     }
 
