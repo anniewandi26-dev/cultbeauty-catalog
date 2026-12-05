@@ -1553,7 +1553,7 @@
     const CART_KEY = "velvetaura-cart-v3";
     let checkoutStep = 1;
     let checkoutDraft = Object.assign({
-      country: "IE",
+      country: "Ireland",
       firstName: "",
       lastName: "",
       fullName: "",
@@ -1573,71 +1573,31 @@
       cardCvc: ""
     }, JSON.parse(localStorage.getItem("velvetaura-checkout") || "null") || {});
 
-    const CHECKOUT_COUNTRIES = [
-      { code: "IE", name: "Ireland", dial: "+353" },
-      { code: "GB", name: "United Kingdom", dial: "+44" },
-      { code: "US", name: "United States", dial: "+1" },
-      { code: "CA", name: "Canada", dial: "+1" },
-      { code: "AU", name: "Australia", dial: "+61" },
-      { code: "FR", name: "France", dial: "+33" },
-      { code: "DE", name: "Germany", dial: "+49" },
-      { code: "ES", name: "Spain", dial: "+34" },
-      { code: "IT", name: "Italy", dial: "+39" },
-      { code: "NL", name: "Netherlands", dial: "+31" },
-      { code: "CN", name: "China", dial: "+86" },
-      { code: "HK", name: "Hong Kong", dial: "+852" },
-      { code: "TW", name: "Taiwan", dial: "+886" },
-      { code: "JP", name: "Japan", dial: "+81" },
-      { code: "KR", name: "South Korea", dial: "+82" },
-      { code: "SG", name: "Singapore", dial: "+65" },
-      { code: "MY", name: "Malaysia", dial: "+60" },
-      { code: "AE", name: "United Arab Emirates", dial: "+971" },
-      { code: "SA", name: "Saudi Arabia", dial: "+966" },
-      { code: "IN", name: "India", dial: "+91" }
-    ];
-    const STATE_OPTIONS = {
-      US: ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC"],
-      CA: ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"],
-      AU: ["ACT","NSW","NT","QLD","SA","TAS","VIC","WA"]
+    const COUNTRY_CODE_NAMES = {
+      IE: "Ireland", GB: "United Kingdom", US: "United States", CA: "Canada", AU: "Australia",
+      FR: "France", DE: "Germany", ES: "Spain", IT: "Italy", NL: "Netherlands",
+      CN: "China", HK: "Hong Kong", TW: "Taiwan", JP: "Japan", KR: "South Korea",
+      SG: "Singapore", MY: "Malaysia", AE: "United Arab Emirates", SA: "Saudi Arabia", IN: "India"
     };
-    function countryMeta(code) {
-      return CHECKOUT_COUNTRIES.find((c) => c.code === code) || CHECKOUT_COUNTRIES[0];
-    }
-    function shippingRules(code) {
-      const c = code || "IE";
-      return {
-        asianName: ["CN","HK","TW","JP","KR","SG","MY","TH","VN"].includes(c),
-        hideCity: ["SG","HK","MO"].includes(c),
-        stateMode: STATE_OPTIONS[c] ? "required" : (["GB","IE","NL","AE"].includes(c) ? "hidden" : "optional"),
-        states: STATE_OPTIONS[c] || [],
-        postcodeMode: ["AE","HK","MO","QA","BH"].includes(c) ? "hidden" : "required",
-        addressMax: 45
-      };
-    }
-    // migrate older drafts that stored country names instead of ISO codes
-    if (checkoutDraft.country && String(checkoutDraft.country).length > 2) {
-      const found = CHECKOUT_COUNTRIES.find((c) => c.name === checkoutDraft.country);
-      checkoutDraft.country = found ? found.code : "IE";
+    // migrate older drafts that stored ISO country codes
+    if (checkoutDraft.country && COUNTRY_CODE_NAMES[checkoutDraft.country]) {
+      checkoutDraft.country = COUNTRY_CODE_NAMES[checkoutDraft.country];
     }
     if (!checkoutDraft.address1 && checkoutDraft.address) checkoutDraft.address1 = checkoutDraft.address;
 
     function displayShipName(d) {
-      if (shippingRules(d.country).asianName && d.fullName) return d.fullName;
       const western = [d.firstName, d.lastName].filter(Boolean).join(" ").trim();
       return western || d.fullName || "";
     }
     function displayShipAddress(d) {
-      const meta = countryMeta(d.country);
-      const rules = shippingRules(d.country);
       const lines = [];
       lines.push(displayShipName(d));
       if (d.address1) lines.push(d.address1);
       if (d.address2) lines.push(d.address2);
       const cityLine = [d.city, d.state, d.postcode].filter(Boolean).join(", ");
       if (cityLine) lines.push(cityLine);
-      else if (rules.hideCity && d.postcode) lines.push(d.postcode);
-      lines.push(meta.name);
-      lines.push((d.dialCode || meta.dial) + " " + (d.phone || ""));
+      if (d.country) lines.push(d.country);
+      lines.push(((d.dialCode || "") + " " + (d.phone || "")).trim());
       if (d.email) lines.push(d.email);
       return lines.filter(Boolean);
     }
@@ -2053,84 +2013,44 @@
       ).join("") + "</div>";
 
       if (checkoutStep === 1) {
-        const rules = shippingRules(checkoutDraft.country);
-        const meta = countryMeta(checkoutDraft.country);
-        if (!checkoutDraft.dialCode) checkoutDraft.dialCode = meta.dial;
+        if (!checkoutDraft.dialCode) checkoutDraft.dialCode = "+353";
         drawerBody.innerHTML = stepsHtml +
           '<form id="shipForm">' +
-          '<div class="field"><label>Country / Region *</label><select id="coCountry" required>' +
-          CHECKOUT_COUNTRIES.map((c) =>
-            '<option value="' + c.code + '"' + (checkoutDraft.country === c.code ? " selected" : "") + ">" + escapeHtml(c.name) + "</option>"
-          ).join("") +
-          "</select></div>" +
-          (rules.asianName
-            ? '<div class="field"><label>Full Name *</label><input id="coFullName" required maxlength="80" value="' + escapeHtml(checkoutDraft.fullName) + '" placeholder="Name as on ID" /><p class="hint">Enter your name exactly as on your ID for customs clearance.</p></div>'
-            : '<div class="field-row"><div class="field"><label>First Name *</label><input id="coFirst" required maxlength="40" value="' + escapeHtml(checkoutDraft.firstName) + '" /></div>' +
-              '<div class="field"><label>Last Name *</label><input id="coLast" required maxlength="40" value="' + escapeHtml(checkoutDraft.lastName) + '" /></div></div>' +
-              '<p class="hint" style="margin:-6px 0 12px">Enter your name as it appears on your ID for customs clearance.</p>') +
+          '<div class="field"><label>Country / Region *</label><input id="coCountry" required maxlength="80" value="' + escapeHtml(checkoutDraft.country || "") + '" placeholder="e.g. Ireland" /><p class="hint">Type your country or region name.</p></div>' +
+          '<div class="field-row"><div class="field"><label>First Name *</label><input id="coFirst" required maxlength="40" value="' + escapeHtml(checkoutDraft.firstName) + '" /></div>' +
+            '<div class="field"><label>Last Name *</label><input id="coLast" required maxlength="40" value="' + escapeHtml(checkoutDraft.lastName) + '" /></div></div>' +
+          '<p class="hint" style="margin:-6px 0 12px">Enter your name as it appears on your ID for customs clearance.</p>' +
           '<div class="field"><label>Email *</label><input id="coEmail" type="email" required value="' + escapeHtml(checkoutDraft.email || account?.email || "") + '" /></div>' +
           '<div class="field"><label>Phone Number *</label><div class="phone-row">' +
-          '<select id="coDial" required>' + CHECKOUT_COUNTRIES.map((c) =>
-            '<option value="' + c.dial + '"' + (checkoutDraft.dialCode === c.dial ? " selected" : "") + ">" + c.dial + "</option>"
-          ).join("") + "</select>" +
+          '<input id="coDial" required maxlength="8" inputmode="tel" value="' + escapeHtml(checkoutDraft.dialCode || "") + '" placeholder="+353" />' +
           '<input id="coPhone" type="tel" required inputmode="tel" value="' + escapeHtml(checkoutDraft.phone) + '" placeholder="Mobile number" /></div>' +
-          '<p class="hint">International logistics and customs rely on a reachable phone number.</p></div>' +
-          '<div class="field"><label>Address Line 1 *</label><input id="coAddr1" required maxlength="' + rules.addressMax + '" value="' + escapeHtml(checkoutDraft.address1 || checkoutDraft.address || "") + '" placeholder="House number and street name" /><p class="hint">Max ' + rules.addressMax + " characters so shipping labels print clearly.</p></div>" +
-          '<div class="field"><label>Address Line 2 (optional)</label><input id="coAddr2" maxlength="' + rules.addressMax + '" value="' + escapeHtml(checkoutDraft.address2 || "") + '" placeholder="Apt, floor, unit, suite, company" /></div>' +
-          '<div class="field' + (rules.hideCity ? " hidden-field" : "") + '" id="cityField"><label>City / Town *</label><input id="coCity" ' + (rules.hideCity ? "" : "required ") + 'value="' + escapeHtml(checkoutDraft.city || (rules.hideCity ? meta.name : "")) + '" /></div>' +
-          '<div class="field' + (rules.stateMode === "hidden" ? " hidden-field" : "") + '" id="stateField"><label>State / Province / Region' + (rules.stateMode === "required" ? " *" : "") + "</label>" +
-          (rules.states.length
-            ? '<select id="coState"' + (rules.stateMode === "required" ? " required" : "") + '><option value="">Select</option>' +
-              rules.states.map((s) => '<option value="' + s + '"' + (checkoutDraft.state === s ? " selected" : "") + ">" + s + "</option>").join("") +
-              "</select>"
-            : '<input id="coState" value="' + escapeHtml(checkoutDraft.state || "") + '" placeholder="State / Province" />') +
-          "</div>" +
-          '<div class="field' + (rules.postcodeMode === "hidden" ? " hidden-field" : "") + '" id="postField"><label>Postal Code / ZIP *' +
-          '</label><input id="coPost" ' + (rules.postcodeMode === "required" ? "required " : "") + 'value="' + escapeHtml(checkoutDraft.postcode) + '" placeholder="Postal / ZIP code" /></div>' +
+          '<p class="hint">Type your country code and mobile number.</p></div>' +
+          '<div class="field"><label>Address Line 1 *</label><input id="coAddr1" required maxlength="80" value="' + escapeHtml(checkoutDraft.address1 || checkoutDraft.address || "") + '" placeholder="House number and street name" /></div>' +
+          '<div class="field"><label>Address Line 2 (optional)</label><input id="coAddr2" maxlength="80" value="' + escapeHtml(checkoutDraft.address2 || "") + '" placeholder="Apt, floor, unit, suite, company" /></div>' +
+          '<div class="field"><label>City / Town *</label><input id="coCity" required value="' + escapeHtml(checkoutDraft.city || "") + '" placeholder="City / Town" /></div>' +
+          '<div class="field"><label>State / Province / Region</label><input id="coState" maxlength="80" value="' + escapeHtml(checkoutDraft.state || "") + '" placeholder="State / Province / Region" /></div>' +
+          '<div class="field"><label>Postal Code / ZIP *</label><input id="coPost" required value="' + escapeHtml(checkoutDraft.postcode) + '" placeholder="Postal / ZIP code" /></div>' +
           "</form>";
         drawerFoot.hidden = false;
         drawerFoot.innerHTML =
           '<button class="secondary-btn" type="button" id="coBackBag">BACK TO BAG</button>' +
           '<button class="primary-btn" type="button" id="coNext">CONTINUE TO DELIVERY</button>';
-        document.getElementById("coCountry").onchange = () => {
-          const code = document.getElementById("coCountry").value;
-          checkoutDraft.country = code;
-          checkoutDraft.dialCode = countryMeta(code).dial;
-          checkoutDraft.state = "";
-          if (shippingRules(code).hideCity) checkoutDraft.city = countryMeta(code).name;
-          saveCheckoutDraft();
-          openPanel("checkout");
-        };
         document.getElementById("coBackBag").onclick = () => openPanel("bag");
         document.getElementById("coNext").onclick = () => {
           const form = document.getElementById("shipForm");
-          const liveRules = shippingRules(document.getElementById("coCountry").value);
-          const cityEl = document.getElementById("coCity");
-          const stateEl = document.getElementById("coState");
-          const postEl = document.getElementById("coPost");
-          if (cityEl) cityEl.required = !liveRules.hideCity;
-          if (stateEl) stateEl.required = liveRules.stateMode === "required";
-          if (postEl) postEl.required = liveRules.postcodeMode === "required";
           if (!form.reportValidity()) return;
-          checkoutDraft.country = document.getElementById("coCountry").value;
-          if (liveRules.asianName) {
-            checkoutDraft.fullName = document.getElementById("coFullName").value.trim();
-            checkoutDraft.firstName = "";
-            checkoutDraft.lastName = "";
-          } else {
-            checkoutDraft.firstName = document.getElementById("coFirst").value.trim();
-            checkoutDraft.lastName = document.getElementById("coLast").value.trim();
-            checkoutDraft.fullName = displayShipName(checkoutDraft);
-          }
+          checkoutDraft.country = document.getElementById("coCountry").value.trim();
+          checkoutDraft.firstName = document.getElementById("coFirst").value.trim();
+          checkoutDraft.lastName = document.getElementById("coLast").value.trim();
+          checkoutDraft.fullName = displayShipName(checkoutDraft);
           checkoutDraft.email = document.getElementById("coEmail").value.trim();
-          checkoutDraft.dialCode = document.getElementById("coDial").value;
+          checkoutDraft.dialCode = document.getElementById("coDial").value.trim();
           checkoutDraft.phone = document.getElementById("coPhone").value.trim();
           checkoutDraft.address1 = document.getElementById("coAddr1").value.trim();
           checkoutDraft.address2 = document.getElementById("coAddr2").value.trim();
-          checkoutDraft.city = liveRules.hideCity ? countryMeta(checkoutDraft.country).name : document.getElementById("coCity").value.trim();
-          checkoutDraft.state = liveRules.stateMode === "hidden" ? "" : (document.getElementById("coState")?.value || "").trim();
-          checkoutDraft.postcode = liveRules.postcodeMode === "hidden" ? "" : document.getElementById("coPost").value.trim();
-          // keep legacy fields in sync for older order display helpers
+          checkoutDraft.city = document.getElementById("coCity").value.trim();
+          checkoutDraft.state = document.getElementById("coState").value.trim();
+          checkoutDraft.postcode = document.getElementById("coPost").value.trim();
           checkoutDraft.address = checkoutDraft.address1;
           saveCheckoutDraft();
           if (!account?.email) {
