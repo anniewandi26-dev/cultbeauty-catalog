@@ -270,13 +270,71 @@
       50% { background-position: 100% 50%; }
     }
 
+    .xmas-tree, .santa {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .xmas-tree {
+      left: 2px;
+      bottom: 8px;
+      width: 72px;
+      height: 96px;
+      animation: tree-sway 3.6s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+    .xmas-tree .star {
+      transform-origin: 36px 10px;
+      animation: star-twinkle 1.6s ease-in-out infinite;
+    }
+    .xmas-tree .bulb {
+      animation: bulb-blink 1.8s ease-in-out infinite;
+    }
+    .xmas-tree .bulb.b2 { animation-delay: .4s; }
+    .xmas-tree .bulb.b3 { animation-delay: .8s; }
+    .xmas-tree .bulb.b4 { animation-delay: 1.2s; }
+    @keyframes tree-sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes star-twinkle {
+      0%, 100% { opacity: .7; transform: scale(.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes bulb-blink {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+    .santa {
+      right: 0;
+      bottom: 6px;
+      width: 78px;
+      height: 98px;
+      animation: santa-bob 2.4s ease-in-out infinite;
+    }
+    .santa .sack {
+      animation: sack-wiggle 2.4s ease-in-out infinite;
+      transform-origin: 62px 70px;
+    }
+    @keyframes santa-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes sack-wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+
     .festive-banner {
       position: relative;
       z-index: 1;
       display: grid;
       gap: 6px;
-      padding: 22px 48px 26px;
+      padding: 22px 78px 28px;
       text-align: center;
+      min-height: 150px;
+      align-content: center;
     }
     .festive-banner .eyebrow {
       margin: 0;
@@ -360,35 +418,51 @@
       background: linear-gradient(90deg, var(--pine), var(--gold), var(--promo), var(--gold), var(--pine));
     }
     .header-row {
-      padding: 12px 14px;
+      padding: 14px 10px;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .header-left, .utils {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 4px;
     }
     .utils { justify-content: flex-end; }
     .logo {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-size: clamp(24px, 7vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
       text-align: center;
-      line-height: 1.1;
-      white-space: nowrap;
+      line-height: .98;
+      white-space: normal;
+      display: block;
+      padding: 2px 2px;
       color: var(--pine);
-      background: linear-gradient(120deg, var(--pine) 0%, #245c43 45%, var(--gold) 100%);
+      background: linear-gradient(120deg, #163528 0%, #245c43 40%, #c6a15b 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,.35));
+    }
+    .logo .logo-mark {
+      display: block;
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: .32em;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+      opacity: .9;
+    }
+    .logo .logo-main {
+      display: block;
     }
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border: 0;
       background: none;
       padding: 0;
@@ -842,7 +916,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .app::before, .promo, .lights span, .usp-track,
-      .festive-offer .flake, .festive-offer .ornament, .festive-offer .gift, .festive-offer .sparkle { animation: none !important; }
+      .festive-offer .flake, .festive-offer .ornament, .festive-offer .gift, .festive-offer .sparkle,
+      .xmas-tree, .xmas-tree .star, .xmas-tree .bulb, .santa, .santa .sack { animation: none !important; }
     }
     .foot {
       margin: 0 auto;
@@ -909,6 +984,32 @@
     </div>
     <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €200+</button>
     <div class="festive-banner">
+      <svg class="xmas-tree" viewBox="0 0 72 96" aria-hidden="true">
+        <polygon class="star" points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#e8c56a"/>
+        <polygon points="36,18 58,42 14,42" fill="#1f4d38"/>
+        <polygon points="36,32 62,58 10,58" fill="#245c43"/>
+        <polygon points="36,48 66,78 6,78" fill="#163528"/>
+        <rect x="32" y="78" width="8" height="12" rx="1" fill="#6b4a2f"/>
+        <circle class="bulb b1" cx="28" cy="38" r="2.4" fill="#ff6b6b"/>
+        <circle class="bulb b2" cx="46" cy="48" r="2.4" fill="#e8c56a"/>
+        <circle class="bulb b3" cx="24" cy="62" r="2.4" fill="#85c1e9"/>
+        <circle class="bulb b4" cx="50" cy="68" r="2.4" fill="#ff6b6b"/>
+        <circle class="bulb b2" cx="36" cy="54" r="2.2" fill="#7dcea0"/>
+      </svg>
+      <svg class="santa" viewBox="0 0 78 98" aria-hidden="true">
+        <ellipse class="sack" cx="62" cy="70" rx="12" ry="14" fill="#9b2d3c"/>
+        <circle cx="62" cy="58" r="4" fill="#c6a15b"/>
+        <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#9b2d3c"/>
+        <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+        <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#9b2d3c"/>
+        <circle cx="48" cy="24" r="5" fill="#fff"/>
+        <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+        <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+        <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+        <path d="M36 48c2 2 6 2 8 0" fill="none" stroke="#c0394a" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="30" y="58" width="20" height="8" rx="2" fill="#c6a15b"/>
+        <path d="M28 86h24v6H28z" fill="#1e1520"/>
+      </svg>
       <p class="eyebrow">Season of glow</p>
       <h1>A Velvet Christmas</h1>
       <p>Gifts, glow and fragrance for the festive season.</p>
@@ -926,7 +1027,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </div>
-      <a class="logo" href="#">VelvetAura Beauty</a>
+      <a class="logo" href="#"><span class="logo-mark">Merry Christmas</span><span class="logo-main">VelvetAura Beauty</span></a>
       <div class="utils">
         <button class="icon-btn" type="button" data-open="ask" aria-label="Ask VelvetAura"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 14.2 8.8 20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg></button>
         <button class="icon-btn" type="button" data-open="account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></button>
