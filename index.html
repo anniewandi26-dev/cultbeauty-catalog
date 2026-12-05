@@ -43,7 +43,17 @@
       font-size: 13px;
       flex-wrap: wrap;
     }
-    .usp a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .usp button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
     .usp svg { width: 18px; height: 18px; flex: none; }
 
     /* Promo strip */
@@ -57,6 +67,9 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       display: block;
+      width: 100%;
+      border: 0;
+      cursor: pointer;
     }
 
     /* Header */
@@ -164,6 +177,11 @@
     .welcome {
       display: block;
       line-height: 0;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
     }
     .welcome img { width: 100%; height: auto; }
 
@@ -316,6 +334,173 @@
       letter-spacing: 0.06em;
       cursor: pointer;
     }
+    .atb:hover { background: #333; }
+    .atb.added { background: #1a661a; }
+    .bag-count {
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #b74604;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+      margin-left: 2px;
+    }
+    .bag-count:empty, .bag-count[data-count="0"] { display: none; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111;
+      color: #fff;
+      padding: 12px 18px;
+      font-size: 13px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      max-width: min(420px, calc(100% - 32px));
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100%;
+      background: #fff;
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform .28s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0,0,0,.12);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
+    .drawer-close {
+      border: 0;
+      background: none;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .drawer-body { flex: 1; overflow: auto; padding: 16px 18px; }
+    .drawer-foot {
+      border-top: 1px solid var(--line);
+      padding: 16px 18px 20px;
+      background: #fff;
+    }
+    .cart-empty { color: var(--muted); text-align: center; padding: 48px 12px; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item img { width: 72px; height: 72px; object-fit: cover; background: #f5f5f5; }
+    .cart-item h3 { margin: 0 0 4px; font-size: 13px; line-height: 1.35; font-weight: 500; }
+    .cart-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: 8px; }
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #ccc;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: #fff;
+      cursor: pointer;
+    }
+    .qty span { min-width: 28px; text-align: center; font-size: 13px; }
+    .remove-item {
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 6px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+    .summary-row.total { font-weight: 700; font-size: 16px; margin-top: 10px; }
+    .promo-row { display: flex; gap: 8px; margin: 12px 0 14px; }
+    .promo-row input {
+      flex: 1;
+      border: 1px solid #ccc;
+      padding: 10px 12px;
+    }
+    .promo-row button, .primary-btn, .secondary-btn {
+      border: 0;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .primary-btn { width: 100%; background: #000; color: #fff; }
+    .primary-btn:hover { background: #333; }
+    .secondary-btn { width: 100%; background: #fff; color: #000; border: 1px solid #000; margin-top: 8px; }
+    .field { margin: 0 0 12px; }
+    .field label { display: block; font-size: 12px; margin-bottom: 6px; }
+    .field input, .field textarea, .chat-input {
+      width: 100%;
+      border: 1px solid #ccc;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .locale-list { display: grid; gap: 8px; }
+    .locale-list button {
+      text-align: left;
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .locale-list button.on { border-color: #000; background: #f7f7f7; }
+    .chat-log { display: grid; gap: 10px; margin-bottom: 12px; }
+    .bubble {
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 90%;
+    }
+    .bubble.bot { background: #f3f3f3; }
+    .bubble.user { background: #111; color: #fff; margin-left: auto; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form button { flex: none; }
     .pager {
       display: flex;
       gap: 8px;
@@ -346,7 +531,17 @@
       font-size: 13px;
     }
     .foot h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .foot a { display: block; color: #ddd; margin: 0 0 8px; }
+    .foot a, .foot button {
+      display: block;
+      color: #ddd;
+      margin: 0 0 8px;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .foot button:hover, .foot a:hover { color: #fff; }
     .foot p { color: #bbb; line-height: 1.5; margin: 0; }
     .copy { max-width: var(--max); margin: 24px auto 0; color: #888; font-size: 12px; }
 
@@ -368,12 +563,12 @@
 </head>
 <body>
   <div class="usp">
-    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg>FREE Standard Delivery over €200</a>
-    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Get 15% off your first order</a>
-    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for email exclusives</a>
-    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 9H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5L12 3z"/></svg>Earn Status Points</a>
+    <button type="button" data-open="shipping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg><span id="uspShip">FREE Standard Delivery over €200</span></button>
+    <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Get 15% off your first order</button>
+    <button type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for email exclusives</button>
+    <button type="button" data-open="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 9H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5L12 3z"/></svg>Earn Status Points</button>
   </div>
-  <a class="promo" href="#shop">Get 15% OFF your first haul with code FIRST15</a>
+  <button class="promo" type="button" data-action="apply-promo">Get 15% OFF your first haul with code FIRST15</button>
 
   <header class="header">
     <div class="header-row">
@@ -383,10 +578,10 @@
       </form>
       <a class="logo" href="#">WANDI BEAUTY</a>
       <div class="utils">
-        <button class="ask" type="button" onclick="document.getElementById('q').focus()"><span aria-hidden="true">✦</span><span>ASK WANDI</span></button>
-        <button class="util" type="button"><span class="flag">EU</span><span class="label">EUR</span></button>
-        <a class="util" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="label">Account</span></a>
-        <a class="util" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="label">Bag</span></a>
+        <button class="ask" type="button" data-open="ask"><span aria-hidden="true">✦</span><span>ASK WANDI</span></button>
+        <button class="util" type="button" data-open="locale" id="localeBtn"><span class="flag" id="flagLabel">EU</span><span class="label" id="currencyLabel">EUR</span></button>
+        <button class="util" type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="label">Account</span></button>
+        <button class="util" type="button" data-open="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="label">Bag</span><span class="bag-count" id="bagCount" data-count="0"></span></button>
       </div>
     </div>
     <nav class="nav">
@@ -405,9 +600,9 @@
     </nav>
   </header>
 
-  <a class="welcome" href="#shop">
+  <button class="welcome" type="button" data-action="apply-promo" aria-label="Apply FIRST15 welcome offer">
     <img referrerpolicy="no-referrer" alt="A Welcome TREAT. 15% OFF your first beauty haul with code FIRST15." src="https://static.thcdn.com/widgets/257-eu/27/original-DESKTOP_StripBanner-153127.png" />
-  </a>
+  </button>
 
   <section class="hero" aria-label="Featured promotions">
     <div class="hero-track" id="heroTrack"></div>
@@ -461,32 +656,45 @@
       </div>
       <div>
         <h3>Customer Service</h3>
-        <a href="#shop">Contact Us</a>
-        <a href="#shop">Help Centre / FAQs</a>
-        <a href="#shop">Shipping</a>
-        <a href="#shop">Returns</a>
+        <button type="button" data-open="contact">Contact Us</button>
+        <button type="button" data-open="help">Help Centre / FAQs</button>
+        <button type="button" data-open="shipping">Shipping</button>
+        <button type="button" data-open="returns">Returns</button>
       </div>
       <div>
         <h3>About</h3>
-        <a href="#shop">About Us</a>
-        <a href="#shop">Wandi Conscious</a>
-        <a href="#shop">Status Points</a>
+        <button type="button" data-open="about">About Us</button>
+        <button type="button" data-cat="conscious">Wandi Conscious</button>
+        <button type="button" data-open="status">Status Points</button>
       </div>
       <div>
         <h3>Legal</h3>
-        <a href="#shop">Terms &amp; Conditions</a>
-        <a href="#shop">Privacy Policy</a>
-        <a href="#shop">Cookie Policy</a>
+        <button type="button" data-open="terms">Terms &amp; Conditions</button>
+        <button type="button" data-open="privacy">Privacy Policy</button>
+        <button type="button" data-open="cookies">Cookie Policy</button>
       </div>
       <div>
         <h3>Find Out More</h3>
-        <a href="#shop">Student Discounts</a>
-        <a href="#shop">Refer A Friend</a>
-        <a href="#shop">Affiliates</a>
+        <button type="button" data-open="student">Student Discounts</button>
+        <button type="button" data-open="refer">Refer A Friend</button>
+        <button type="button" data-open="affiliates">Affiliates</button>
       </div>
     </div>
     <div class="copy">© 2026 Wandi Beauty</div>
   </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Bag</h2>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot" hidden></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/products.js"></script>
   <script>
@@ -500,7 +708,6 @@
       { type: "banner", image: img("23/original-DESKTOP_Ouai-104623.png"), href: "#shop", alt: "OUAI gift sets" },
       { type: "banner", image: img("00/original-HP_desktop_WeeklyThemes_W7-083900.png"), href: "#shop", alt: "Christmas makeup gifts" }
     ];
-
     const categories = [
       { label: "THE RESIDENCY", img: img("34/original-CultResidency_UpdatedButton_Loccitane-103334.png"), cat: "body" },
       { label: "NOW. NEW. NEXT.", img: img("22/original-HPBtn_NNN-120722.png"), cat: "new" },
@@ -509,55 +716,15 @@
       { label: "SKIN", img: img("32/original-SKIN-150932.png"), cat: "skincare" },
       { label: "FRAGRANCE", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
     ];
+    const locales = [
+      { id: "eu", flag: "EU", currency: "EUR", symbol: "€", rate: 1, ship: "FREE Standard Delivery over €200" },
+      { id: "gb", flag: "UK", currency: "GBP", symbol: "£", rate: 0.86, ship: "FREE Standard Delivery over £30" },
+      { id: "us", flag: "US", currency: "USD", symbol: "$", rate: 1.08, ship: "FREE Standard Delivery over $200" }
+    ];
 
-    /* Hero */
-    const track = document.getElementById("heroTrack");
-    const dots = document.getElementById("heroDots");
-    let index = 0;
-    let playing = true;
-    let timer = null;
-
-    track.innerHTML = heroSlides.map((s) =>
-      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>'
-    ).join("");
-
-    dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
-
-    function show(i) {
-      index = (i + heroSlides.length) % heroSlides.length;
-      track.style.transform = "translateX(-" + index * 100 + "%)";
-      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
-    }
-    function next() { show(index + 1); }
-    function prev() { show(index - 1); }
-    function start() {
-      stop();
-      if (!playing) return;
-      timer = setInterval(next, 5000);
-    }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
-
-    document.getElementById("heroNext").onclick = () => { next(); start(); };
-    document.getElementById("heroPrev").onclick = () => { prev(); start(); };
-    document.getElementById("heroPause").onclick = () => {
-      playing = !playing;
-      document.getElementById("pauseIcon").innerHTML = playing
-        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
-        : '<path d="M8 5v14l11-7z"></path>';
-      document.getElementById("heroPause").setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
-      start();
-    };
-    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
-    start();
-
-    /* Categories */
-    document.getElementById("cats").innerHTML = categories.map((c) =>
-      '<a href="#shop" data-cat="' + c.cat + '"><img referrerpolicy="no-referrer" src="' + c.img + '" alt="" /><span>' + c.label + "</span></a>"
-    ).join("");
-
-    /* Catalog */
-    const PAGE = 48;
     const catalog = window.CATALOG;
+    const productMap = Object.fromEntries((catalog?.products || []).map((p) => [String(p.sku), p]));
+    const PAGE = 48;
     const meta = document.getElementById("meta");
     const grid = document.getElementById("grid");
     const chips = document.getElementById("chips");
@@ -566,14 +733,306 @@
     const prevBtn = document.getElementById("prev");
     const nextBtn = document.getElementById("next");
     const pageLabel = document.getElementById("pageLabel");
-    const names = Object.fromEntries((catalog?.categories || []).map((c) => [c.id, c.name]));
+    const overlay = document.getElementById("overlay");
+    const drawer = document.getElementById("drawer");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerFoot = document.getElementById("drawerFoot");
+    const toastEl = document.getElementById("toast");
+    const bagCount = document.getElementById("bagCount");
+
     let category = "all";
     let page = 1;
+    let activePanel = null;
+    let toastTimer = null;
+    let account = JSON.parse(localStorage.getItem("wandi-account") || "null");
+    let locale = locales.find((l) => l.id === localStorage.getItem("wandi-locale")) || locales[0];
+    let cart = JSON.parse(localStorage.getItem("wandi-cart") || "[]");
+    let promo = localStorage.getItem("wandi-promo") || "";
 
-    function money(n) { return n == null ? "" : Number(n).toFixed(2) + "€"; }
+    function money(n) {
+      if (n == null || Number.isNaN(Number(n))) return "—";
+      return locale.symbol + (Number(n) * locale.rate).toFixed(2);
+    }
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
+    function saveCart() { localStorage.setItem("wandi-cart", JSON.stringify(cart)); updateBagCount(); }
+    function saveAccount() { localStorage.setItem("wandi-account", JSON.stringify(account)); }
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+    function cartCount() { return cart.reduce((n, i) => n + i.qty, 0); }
+    function cartSubtotal() {
+      return cart.reduce((sum, i) => {
+        const p = productMap[i.sku];
+        return sum + (p?.price || 0) * i.qty;
+      }, 0);
+    }
+    function discountAmount(subtotal) {
+      return promo === "FIRST15" ? subtotal * 0.15 : 0;
+    }
+    function updateBagCount() {
+      const n = cartCount();
+      bagCount.textContent = n ? String(n) : "";
+      bagCount.dataset.count = String(n);
+      document.getElementById("uspShip").textContent = locale.ship;
+      document.getElementById("flagLabel").textContent = locale.flag;
+      document.getElementById("currencyLabel").textContent = locale.currency;
+    }
+    function addToBag(sku, btn) {
+      const p = productMap[String(sku)];
+      if (!p) return;
+      const existing = cart.find((i) => i.sku === String(sku));
+      if (existing) existing.qty += 1;
+      else cart.push({ sku: String(sku), qty: 1 });
+      saveCart();
+      toast("Added to bag: " + (p.name || sku));
+      if (btn) {
+        btn.classList.add("added");
+        btn.textContent = "ADDED";
+        setTimeout(() => { btn.classList.remove("added"); btn.textContent = "ADD TO BAG"; }, 1200);
+      }
+    }
+    function setQty(sku, qty) {
+      qty = Math.max(0, qty);
+      if (qty === 0) cart = cart.filter((i) => i.sku !== sku);
+      else {
+        const item = cart.find((i) => i.sku === sku);
+        if (item) item.qty = qty;
+      }
+      saveCart();
+      if (activePanel === "bag") openPanel("bag");
+    }
+    function applyPromo(code) {
+      code = String(code || "").trim().toUpperCase();
+      if (code === "FIRST15") {
+        promo = "FIRST15";
+        localStorage.setItem("wandi-promo", promo);
+        toast("Code FIRST15 applied — 15% off");
+        if (activePanel === "bag") openPanel("bag");
+        else openPanel("bag");
+        return true;
+      }
+      toast("Invalid code. Try FIRST15");
+      return false;
+    }
+
+    function closePanel() {
+      activePanel = null;
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      overlay.classList.remove("open");
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+    function openPanel(name) {
+      activePanel = name;
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add("open"));
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      drawerFoot.hidden = true;
+      drawerFoot.innerHTML = "";
+      if (name === "bag") renderBag();
+      else if (name === "account") renderAccount();
+      else if (name === "ask") renderAsk();
+      else if (name === "locale") renderLocale();
+      else renderInfo(name);
+    }
+
+    function renderBag() {
+      drawerTitle.textContent = "Your Bag";
+      if (!cart.length) {
+        drawerBody.innerHTML = '<div class="cart-empty"><p>Your bag is empty.</p><button class="primary-btn" type="button" id="keepShopping">KEEP SHOPPING</button></div>';
+        drawerFoot.hidden = true;
+        document.getElementById("keepShopping").onclick = closePanel;
+        return;
+      }
+      drawerBody.innerHTML = cart.map((item) => {
+        const p = productMap[item.sku] || { name: item.sku, price: 0, image: "" };
+        return '<div class="cart-item">' +
+          (p.image ? '<img referrerpolicy="no-referrer" src="' + p.image + '" alt="" />' : "<div></div>") +
+          "<div><h3>" + escapeHtml(p.name || item.sku) + "</h3>" +
+          "<div>" + money(p.price) + "</div>" +
+          '<div class="cart-meta"><div class="qty">' +
+          '<button type="button" data-qty="' + item.sku + '" data-delta="-1">−</button><span>' + item.qty + "</span>" +
+          '<button type="button" data-qty="' + item.sku + '" data-delta="1">+</button></div>' +
+          "<strong>" + money((p.price || 0) * item.qty) + "</strong></div>" +
+          '<button class="remove-item" type="button" data-remove="' + item.sku + '">Remove</button></div></div>';
+      }).join("");
+      const subtotal = cartSubtotal();
+      const discount = discountAmount(subtotal);
+      const total = subtotal - discount;
+      drawerFoot.hidden = false;
+      drawerFoot.innerHTML =
+        '<div class="promo-row"><input id="promoInput" placeholder="Promo code" value="' + escapeHtml(promo) + '" /><button type="button" id="promoApply">APPLY</button></div>' +
+        '<div class="summary-row"><span>Subtotal</span><span>' + money(subtotal) + "</span></div>" +
+        (discount ? '<div class="summary-row"><span>FIRST15 (15%)</span><span>-' + money(discount) + "</span></div>" : "") +
+        '<div class="summary-row total"><span>Total</span><span>' + money(total) + "</span></div>" +
+        '<button class="primary-btn" type="button" id="checkoutBtn">CHECKOUT</button>' +
+        '<button class="secondary-btn" type="button" id="clearBag">CLEAR BAG</button>';
+      drawerBody.querySelectorAll("[data-qty]").forEach((btn) => {
+        btn.onclick = () => {
+          const sku = btn.getAttribute("data-qty");
+          const item = cart.find((i) => i.sku === sku);
+          if (!item) return;
+          setQty(sku, item.qty + Number(btn.getAttribute("data-delta")));
+        };
+      });
+      drawerBody.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.onclick = () => setQty(btn.getAttribute("data-remove"), 0);
+      });
+      document.getElementById("promoApply").onclick = () => applyPromo(document.getElementById("promoInput").value);
+      document.getElementById("clearBag").onclick = () => { cart = []; saveCart(); openPanel("bag"); toast("Bag cleared"); };
+      document.getElementById("checkoutBtn").onclick = () => {
+        if (!account?.email) { openPanel("account"); toast("Sign in to checkout"); return; }
+        toast("Order placed for " + money(total) + ". Thank you!");
+        cart = [];
+        saveCart();
+        closePanel();
+      };
+    }
+
+    function renderAccount() {
+      drawerTitle.textContent = "Account";
+      if (account?.email) {
+        drawerBody.innerHTML =
+          "<p>Signed in as <strong>" + escapeHtml(account.email) + "</strong></p>" +
+          "<p class=\"sub\">Status points: " + (account.points || 0) + "</p>" +
+          '<button class="primary-btn" type="button" id="signOut">SIGN OUT</button>';
+        document.getElementById("signOut").onclick = () => {
+          account = null;
+          localStorage.removeItem("wandi-account");
+          toast("Signed out");
+          openPanel("account");
+        };
+        return;
+      }
+      drawerBody.innerHTML =
+        '<form id="accountForm">' +
+        '<div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@email.com" /></div>' +
+        '<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="4" placeholder="••••••••" /></div>' +
+        '<button class="primary-btn" type="submit">SIGN IN / SIGN UP</button></form>' +
+        '<p class="sub" style="margin-top:12px">New here? Create an account with the same form.</p>';
+      document.getElementById("accountForm").onsubmit = (e) => {
+        e.preventDefault();
+        account = { email: document.getElementById("email").value.trim(), points: 120 };
+        saveAccount();
+        toast("Welcome back");
+        openPanel("account");
+      };
+    }
+
+    function renderAsk() {
+      drawerTitle.textContent = "Ask Wandi";
+      drawerBody.innerHTML =
+        '<div class="chat-log" id="chatLog">' +
+        '<div class="bubble bot">Hi! Ask me for skincare, makeup, fragrance picks or help finding a product.</div>' +
+        "</div>" +
+        '<form class="chat-form" id="chatForm"><input class="chat-input" id="chatInput" placeholder="Ask something…" required /><button class="primary-btn" type="submit">SEND</button></form>';
+      const log = document.getElementById("chatLog");
+      document.getElementById("chatForm").onsubmit = (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        log.innerHTML += '<div class="bubble user">' + escapeHtml(text) + "</div>";
+        input.value = "";
+        const qLower = text.toLowerCase();
+        let reply = "I can help you browse. Try searching for a brand or product above.";
+        let cat = null;
+        if (/skin|serum|cream|moist/.test(qLower)) { reply = "For skincare, start with our Skin edit — serums, creams and masks are ready below."; cat = "skincare"; }
+        else if (/make ?up|lip|mascara|blush/.test(qLower)) { reply = "Makeup picks are in the Makeup category. Want glow or party glam?"; cat = "makeup"; }
+        else if (/perfume|fragrance|scent/.test(qLower)) { reply = "Explore Fragrance for discovery sets and signature scents."; cat = "fragrance"; }
+        else if (/gift|christmas|advent/.test(qLower)) { reply = "Gift sets and holiday edits live under Christmas / Gifting."; cat = "christmas"; }
+        else if (/discount|sale|first15|promo/.test(qLower)) { reply = "Use code FIRST15 for 15% off your first haul. I can apply it to your bag."; }
+        log.innerHTML += '<div class="bubble bot">' + escapeHtml(reply) + "</div>";
+        log.scrollTop = log.scrollHeight;
+        if (/first15|promo|discount/.test(qLower)) applyPromo("FIRST15");
+        if (cat) {
+          setTimeout(() => { closePanel(); setCategory(cat); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); }, 400);
+        }
+      };
+    }
+
+    function renderLocale() {
+      drawerTitle.textContent = "Currency & Region";
+      drawerBody.innerHTML = '<div class="locale-list">' + locales.map((l) =>
+        '<button type="button" data-locale="' + l.id + '"' + (l.id === locale.id ? ' class="on"' : "") + ">" +
+        "<strong>" + l.flag + " · " + l.currency + "</strong><div class=\"sub\">" + escapeHtml(l.ship) + "</div></button>"
+      ).join("") + "</div>";
+      drawerBody.querySelectorAll("[data-locale]").forEach((btn) => {
+        btn.onclick = () => {
+          locale = locales.find((l) => l.id === btn.getAttribute("data-locale")) || locales[0];
+          localStorage.setItem("wandi-locale", locale.id);
+          updateBagCount();
+          render();
+          if (activePanel === "bag") openPanel("bag");
+          else openPanel("locale");
+          toast("Switched to " + locale.currency);
+        };
+      });
+    }
+
+    const infoCopy = {
+      shipping: ["Shipping", "Orders over the free-delivery threshold ship for free with standard delivery. International timings vary by destination."],
+      returns: ["Returns", "Most unused items can be returned within 30 days. Opened cosmetics may be excluded for hygiene reasons."],
+      help: ["Help Centre", "Search products above, use Ask Wandi for recommendations, or open your bag to apply promo code FIRST15."],
+      contact: ["Contact Us", "Email hello@wandibeauty.example and we will get back within 1–2 working days."],
+      about: ["About Us", "Wandi Beauty curates the now, new and next in skincare, makeup, fragrance and more."],
+      status: ["Status Points", "Earn points on every order when signed in. 120 welcome points are added to new accounts."],
+      terms: ["Terms & Conditions", "Demo storefront for browsing and bagging products. No real payment is processed."],
+      privacy: ["Privacy Policy", "Account email and bag contents are stored only in your browser (localStorage)."],
+      cookies: ["Cookie Policy", "This demo uses localStorage for bag, account and locale preferences."],
+      student: ["Student Discounts", "Students can browse the Offers category. Promo FIRST15 also gives 15% off first orders."],
+      refer: ["Refer A Friend", "Share Wandi Beauty with a friend. Demo referral credit can be simulated after signup."],
+      affiliates: ["Affiliates", "Affiliate programme coming soon. For now, explore the full catalog below."]
+    };
+    function renderInfo(name) {
+      const info = infoCopy[name] || ["Info", "Thanks for visiting Wandi Beauty."];
+      drawerTitle.textContent = info[0];
+      drawerBody.innerHTML = "<p>" + escapeHtml(info[1]) + '</p><button class="primary-btn" type="button" id="infoOk">CONTINUE SHOPPING</button>';
+      document.getElementById("infoOk").onclick = () => { closePanel(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+    }
+
+    /* Hero */
+    const track = document.getElementById("heroTrack");
+    const dots = document.getElementById("heroDots");
+    let index = 0, playing = true, timer = null;
+    track.innerHTML = heroSlides.map((s) =>
+      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>'
+    ).join("");
+    dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
+    function show(i) {
+      index = (i + heroSlides.length) % heroSlides.length;
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+    }
+    function next() { show(index + 1); }
+    function prev() { show(index - 1); }
+    function start() { stop(); if (!playing) return; timer = setInterval(next, 5000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    document.getElementById("heroNext").onclick = () => { next(); start(); };
+    document.getElementById("heroPrev").onclick = () => { prev(); start(); };
+    document.getElementById("heroPause").onclick = () => {
+      playing = !playing;
+      document.getElementById("pauseIcon").innerHTML = playing
+        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
+        : '<path d="M8 5v14l11-7z"></path>';
+      start();
+    };
+    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
+    start();
+
+    document.getElementById("cats").innerHTML = categories.map((c) =>
+      '<a href="#shop" data-cat="' + c.cat + '"><img referrerpolicy="no-referrer" src="' + c.img + '" alt="" /><span>' + c.label + "</span></a>"
+    ).join("");
+
     function filtered() {
       const query = q.value.trim().toLowerCase();
       let rows = (catalog?.products || []).filter((p) => {
@@ -582,30 +1041,26 @@
         return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query) || (p.brand || "").toLowerCase().includes(query);
       });
       const key = sort.value;
-      rows = rows.slice().sort((a, b) => {
+      return rows.slice().sort((a, b) => {
         if (key === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
         if (key === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
         if (key === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
         return (a.name || "").localeCompare(b.name || "");
       });
-      return rows;
     }
     function setCategory(id) {
-      category = id;
+      category = id || "all";
       page = 1;
-      [...chips.children].forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+      [...chips.children].forEach((b) => b.classList.toggle("on", b.dataset.id === category));
       render();
     }
     function render() {
-      if (!catalog?.products) {
-        meta.textContent = "Catalog unavailable.";
-        return;
-      }
+      if (!catalog?.products) { meta.textContent = "Catalog unavailable."; return; }
       const rows = filtered();
       const pages = Math.max(1, Math.ceil(rows.length / PAGE));
       if (page > pages) page = pages;
       const slice = rows.slice((page - 1) * PAGE, page * PAGE);
-      meta.textContent = rows.length.toLocaleString() + " products · EUR prices";
+      meta.textContent = rows.length.toLocaleString() + " products · " + locale.currency + " prices";
       grid.innerHTML = slice.map((p) => {
         const image = p.image ? '<img alt="" referrerpolicy="no-referrer" loading="lazy" src="' + p.image + '" />' : "";
         const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
@@ -616,12 +1071,15 @@
           '<a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + image + "</a>" +
           badge +
           '<h3 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h3>" +
-          '<div class="price">' + rrp + '<span class="now">' + (p.price == null ? "—" : money(p.price)) + "</span></div>" +
+          '<div class="price">' + rrp + '<span class="now">' + money(p.price) + "</span></div>" +
           (brand ? '<div class="sub">' + escapeHtml(brand) + "</div>" : "") +
           stars +
-          '<button class="atb" type="button">ADD TO BAG</button>' +
+          '<button class="atb" type="button" data-add="' + p.sku + '">ADD TO BAG</button>' +
           "</article>";
       }).join("");
+      grid.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.onclick = () => addToBag(btn.getAttribute("data-add"), btn);
+      });
       prevBtn.disabled = page <= 1;
       nextBtn.disabled = page >= pages;
       pageLabel.textContent = rows.length ? page + " / " + pages : "";
@@ -642,15 +1100,29 @@
     });
     q.oninput = () => { page = 1; render(); };
     sort.onchange = () => { page = 1; render(); };
-    prevBtn.onclick = () => { page--; render(); window.scrollTo({ top: document.getElementById("shop").offsetTop - 80, behavior: "smooth" }); };
-    nextBtn.onclick = () => { page++; render(); window.scrollTo({ top: document.getElementById("shop").offsetTop - 80, behavior: "smooth" }); };
+    prevBtn.onclick = () => { page--; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+    nextBtn.onclick = () => { page++; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+
     document.querySelectorAll("[data-cat]").forEach((el) => {
       el.addEventListener("click", (e) => {
         const id = el.getAttribute("data-cat");
         if (!id) return;
+        if (el.tagName === "BUTTON") e.preventDefault();
+        closePanel();
         setCategory(id);
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
       });
     });
+    document.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => openPanel(el.getAttribute("data-open")));
+    });
+    document.querySelectorAll("[data-action=apply-promo]").forEach((el) => {
+      el.addEventListener("click", () => applyPromo("FIRST15"));
+    });
+    document.getElementById("drawerClose").onclick = closePanel;
+    overlay.onclick = closePanel;
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+
     window.goSearch = function (e) {
       e.preventDefault();
       q.value = document.getElementById("headerSearch").value;
@@ -659,6 +1131,22 @@
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
       return false;
     };
+
+    // Nav labels without data-cat still jump to matching chips when possible
+    document.querySelectorAll(".nav a").forEach((a) => {
+      if (a.hasAttribute("data-cat")) return;
+      a.addEventListener("click", (e) => {
+        const label = a.textContent.trim().toLowerCase();
+        const map = { christmas: "christmas", "new & trending": "new", brands: "all", offers: "sale", culture: "all" };
+        const id = map[label];
+        if (!id) return;
+        e.preventDefault();
+        setCategory(id);
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    updateBagCount();
     render();
   </script>
 </body>
