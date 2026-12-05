@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>WANDI BEAUTY | The Home of Beauty Discovery</title>
+  <title>UrbanChic Beauty | The Home of Beauty Discovery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
@@ -634,9 +634,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </div>
-      <a class="logo" href="#">WANDI BEAUTY</a>
+      <a class="logo" href="#">UrbanChic Beauty</a>
       <div class="utils">
-        <button class="icon-btn" type="button" data-open="ask" aria-label="Ask Wandi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 14.2 8.8 20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg></button>
+        <button class="icon-btn" type="button" data-open="ask" aria-label="Ask UrbanChic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 14.2 8.8 20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg></button>
         <button class="icon-btn" type="button" data-open="account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></button>
         <button class="icon-btn" type="button" data-open="bag" aria-label="购物车">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/></svg>
@@ -660,7 +660,7 @@
       <a href="#shop" data-cat="haircare">Haircare</a>
       <a href="#shop" data-cat="body">Bodycare &amp; Wellness</a>
       <a href="#shop" data-cat="sale">Offers</a>
-      <a href="#shop" data-cat="conscious">Wandi Conscious</a>
+      <a href="#shop" data-cat="conscious">UrbanChic Conscious</a>
       <a href="#shop">Culture</a>
       <button type="button" data-open="locale" id="localeBtn"><span class="flag" id="flagLabel">EU</span> <span id="currencyLabel">EUR</span></button>
     </nav>
@@ -717,8 +717,8 @@
   <footer>
     <div class="foot">
       <div>
-        <h3>Wandi Beauty</h3>
-        <p>Wandi Beauty is the home of beauty discovery — bringing you the now, new and next from the world’s most-loved brands. Explore our curation of skincare, makeup, fragrance and more.</p>
+        <h3>UrbanChic Beauty</h3>
+        <p>UrbanChic Beauty is the home of beauty discovery — bringing you the now, new and next from the world’s most-loved brands. Explore our curation of skincare, makeup, fragrance and more.</p>
       </div>
       <div>
         <h3>Customer Service</h3>
@@ -730,7 +730,7 @@
       <div>
         <h3>About</h3>
         <button type="button" data-open="about">About Us</button>
-        <button type="button" data-cat="conscious">Wandi Conscious</button>
+        <button type="button" data-cat="conscious">UrbanChic Conscious</button>
         <button type="button" data-open="status">Status Points</button>
       </div>
       <div>
@@ -746,7 +746,7 @@
         <button type="button" data-open="affiliates">Affiliates</button>
       </div>
     </div>
-    <div class="copy">© 2026 Wandi Beauty</div>
+    <div class="copy">© 2026 UrbanChic Beauty</div>
   </footer>
 
   <div class="overlay" id="overlay" hidden></div>
@@ -768,7 +768,7 @@
     const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
     const heroSlides = [
       { type: "banner", image: "assets/hero-wonderland.png", href: "#shop", alt: "A Wonderland of Beauty Discovery" },
-      { type: "banner", image: img("13/original-DESKTOP_CultChoices-154913.png"), href: "#shop", alt: "The Wandi Choices Edit" },
+      { type: "banner", image: img("13/original-DESKTOP_CultChoices-154913.png"), href: "#shop", alt: "The UrbanChic Choices Edit" },
       { type: "banner", image: img("48/original-DESKTOP_Loccitane_W1-104048.png"), href: "#shop", alt: "L'Occitane residency" },
       { type: "banner", image: img("18/original-Desktop_HP_Hourglass_W2-142518.png"), href: "#shop", alt: "Hourglass gifts" },
       { type: "banner", image: img("50/original-DESKTOP_Nars-112950.png"), href: "#shop", alt: "NARS Notorious Mascara" },
@@ -812,10 +812,10 @@
     let page = 1;
     let activePanel = null;
     let toastTimer = null;
-    let account = JSON.parse(localStorage.getItem("wandi-account") || "null");
-    let locale = locales.find((l) => l.id === localStorage.getItem("wandi-locale")) || locales[0];
-    let cart = JSON.parse(localStorage.getItem("wandi-cart") || "[]");
-    let promo = localStorage.getItem("wandi-promo") || "";
+    let account = JSON.parse(localStorage.getItem("urbancchic-account") || "null");
+    let locale = locales.find((l) => l.id === localStorage.getItem("urbancchic-locale")) || locales[0];
+    let cart = JSON.parse(localStorage.getItem("urbancchic-cart") || "[]");
+    let promo = localStorage.getItem("urbancchic-promo") || "";
 
     function money(n) {
       if (n == null || Number.isNaN(Number(n))) return "—";
@@ -824,8 +824,8 @@
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-    function saveCart() { localStorage.setItem("wandi-cart", JSON.stringify(cart)); updateBagCount(); }
-    function saveAccount() { localStorage.setItem("wandi-account", JSON.stringify(account)); }
+    function saveCart() { localStorage.setItem("urbancchic-cart", JSON.stringify(cart)); updateBagCount(); }
+    function saveAccount() { localStorage.setItem("urbancchic-account", JSON.stringify(account)); }
     function toast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
@@ -878,7 +878,7 @@
       code = String(code || "").trim().toUpperCase();
       if (code === "FIRST15") {
         promo = "FIRST15";
-        localStorage.setItem("wandi-promo", promo);
+        localStorage.setItem("urbancchic-promo", promo);
         toast("Code FIRST15 applied — 15% off");
         if (activePanel === "bag") openPanel("bag");
         else openPanel("bag");
@@ -981,7 +981,7 @@
           '<button class="primary-btn" type="button" id="signOut">SIGN OUT</button>';
         document.getElementById("signOut").onclick = () => {
           account = null;
-          localStorage.removeItem("wandi-account");
+          localStorage.removeItem("urbancchic-account");
           toast("Signed out");
           openPanel("account");
         };
@@ -1003,7 +1003,7 @@
     }
 
     function renderAsk() {
-      drawerTitle.textContent = "Ask Wandi";
+      drawerTitle.textContent = "Ask UrbanChic";
       drawerBody.innerHTML =
         '<div class="chat-log" id="chatLog">' +
         '<div class="bubble bot">Hi! Ask me for skincare, makeup, fragrance picks or help finding a product.</div>' +
@@ -1043,7 +1043,7 @@
       drawerBody.querySelectorAll("[data-locale]").forEach((btn) => {
         btn.onclick = () => {
           locale = locales.find((l) => l.id === btn.getAttribute("data-locale")) || locales[0];
-          localStorage.setItem("wandi-locale", locale.id);
+          localStorage.setItem("urbancchic-locale", locale.id);
           updateBagCount();
           render();
           if (activePanel === "bag") openPanel("bag");
@@ -1056,19 +1056,19 @@
     const infoCopy = {
       shipping: ["Shipping", "Orders over the free-delivery threshold ship for free with standard delivery. International timings vary by destination."],
       returns: ["Returns", "Most unused items can be returned within 30 days. Opened cosmetics may be excluded for hygiene reasons."],
-      help: ["Help Centre", "Search products above, use Ask Wandi for recommendations, or open your bag to apply promo code FIRST15."],
+      help: ["Help Centre", "Search products above, use Ask UrbanChic for recommendations, or open your bag to apply promo code FIRST15."],
       contact: ["Contact Us", "Email support@urbanchicbeauty.com and we will get back within 1–2 working days."],
-      about: ["About Us", "Wandi Beauty curates the now, new and next in skincare, makeup, fragrance and more."],
+      about: ["About Us", "UrbanChic Beauty curates the now, new and next in skincare, makeup, fragrance and more."],
       status: ["Status Points", "Earn points on every order when signed in. 120 welcome points are added to new accounts."],
       terms: ["Terms & Conditions", "Demo storefront for browsing and bagging products. No real payment is processed."],
       privacy: ["Privacy Policy", "Account email and bag contents are stored only in your browser (localStorage)."],
       cookies: ["Cookie Policy", "This demo uses localStorage for bag, account and locale preferences."],
       student: ["Student Discounts", "Students can browse the Offers category. Promo FIRST15 also gives 15% off first orders."],
-      refer: ["Refer A Friend", "Share Wandi Beauty with a friend. Demo referral credit can be simulated after signup."],
+      refer: ["Refer A Friend", "Share UrbanChic Beauty with a friend. Demo referral credit can be simulated after signup."],
       affiliates: ["Affiliates", "Affiliate programme coming soon. For now, explore the full catalog below."]
     };
     function renderInfo(name) {
-      const info = infoCopy[name] || ["Info", "Thanks for visiting Wandi Beauty."];
+      const info = infoCopy[name] || ["Info", "Thanks for visiting UrbanChic Beauty."];
       drawerTitle.textContent = info[0];
       drawerBody.innerHTML = "<p>" + escapeHtml(info[1]) + '</p><button class="primary-btn" type="button" id="infoOk">CONTINUE SHOPPING</button>';
       document.getElementById("infoOk").onclick = () => { closePanel(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
