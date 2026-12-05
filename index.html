@@ -181,62 +181,14 @@
     .hero-slide {
       min-width: 100%;
       position: relative;
-      aspect-ratio: 1920 / 700;
       background: #111;
+      line-height: 0;
     }
     .hero-slide > img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
     }
-    .hero-slide.wonderland {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #1a2340;
-    }
-    .hero-slide.wonderland .copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      padding: 40px 48px;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255,255,255,.18), transparent 28%),
-        radial-gradient(circle at 88% 22%, rgba(255,255,255,.14), transparent 30%),
-        radial-gradient(circle at 48% 92%, rgba(255,255,255,.12), transparent 34%),
-        #1a2340;
-    }
-    .hero-slide.wonderland h2 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(34px, 4.2vw, 58px);
-      line-height: 1.08;
-      margin: 0 0 18px;
-      text-shadow: 0 0 24px rgba(255,255,255,.35);
-      max-width: 11ch;
-    }
-    .hero-slide.wonderland p {
-      margin: 0 0 28px;
-      font-size: clamp(14px, 1.2vw, 16px);
-      line-height: 1.55;
-      max-width: 38ch;
-      opacity: 0.95;
-    }
-    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-    .hero-ctas a {
-      background: #fff;
-      color: #000;
-      padding: 12px 18px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-    .hero-slide.wonderland .media { min-height: 100%; }
-    .hero-slide.wonderland .media img { width: 100%; height: 100%; object-fit: cover; }
 
     .hero-btn {
       position: absolute;
@@ -404,9 +356,6 @@
       .utils .label { display: none; }
       .ask span:last-child { display: none; }
       .cats { grid-template-columns: repeat(3, 1fr); }
-      .hero-slide.wonderland { grid-template-columns: 1fr; }
-      .hero-slide.wonderland .media { aspect-ratio: 4/3; }
-      .hero-slide { aspect-ratio: 16/10; }
       .foot { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
@@ -568,15 +517,9 @@
     let playing = true;
     let timer = null;
 
-    track.innerHTML = heroSlides.map((s) => {
-      if (s.type === "wonderland") {
-        return '<div class="hero-slide wonderland">' +
-          '<div class="copy"><h2>' + s.title + "</h2><p>" + s.text + "</p>" +
-          '<div class="hero-ctas">' + s.ctas.map((c) => '<a href="' + c.href + '">' + c.label + "</a>").join("") + "</div></div>" +
-          '<div class="media"><img src="' + s.image + '" alt="" /></div></div>';
-      }
-      return '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>';
-    }).join("");
+    track.innerHTML = heroSlides.map((s) =>
+      '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>'
+    ).join("");
 
     dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
 
