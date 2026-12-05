@@ -789,15 +789,16 @@
       border: 6px solid #163528;
       box-shadow: 0 10px 28px rgba(16,38,28,.22), inset 0 0 0 3px rgba(232,197,106,.55);
       background: conic-gradient(
-        from -22.5deg,
-        #1f4d38 0deg 45deg,
-        #9b2d3c 45deg 90deg,
-        #274f3c 90deg 135deg,
-        #c6a15b 135deg 180deg,
-        #1f4d38 180deg 225deg,
-        #7a2432 225deg 270deg,
-        #2f6b4f 270deg 315deg,
-        #e8c56a 315deg 360deg
+        from -20deg,
+        #1f4d38 0deg 40deg,
+        #9b2d3c 40deg 80deg,
+        #274f3c 80deg 120deg,
+        #c6a15b 120deg 160deg,
+        #1f4d38 160deg 200deg,
+        #7a2432 200deg 240deg,
+        #2f6b4f 240deg 280deg,
+        #9b2d3c 280deg 320deg,
+        #e8c56a 320deg 360deg
       );
       position: relative;
       transition: transform 7s cubic-bezier(0.12, 0.75, 0.12, 1);
@@ -808,17 +809,17 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 74px;
+      width: 68px;
       text-align: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: .04em;
+      letter-spacing: .03em;
       text-transform: uppercase;
       color: #fff;
       text-shadow: 0 1px 2px rgba(0,0,0,.45);
       transform-origin: center center;
       pointer-events: none;
-      line-height: 1.15;
+      line-height: 1.1;
     }
     .spin-label.dark { color: #163528; text-shadow: none; }
     .spin-hub {
@@ -842,16 +843,10 @@
       opacity: .7;
       cursor: not-allowed;
     }
-    .spin-form {
+    .spin-cta {
       display: grid;
       gap: 8px;
       margin-top: 4px;
-    }
-    .spin-form input {
-      border: 1px solid var(--line);
-      padding: 11px 12px;
-      background: #fff;
-      width: 100%;
     }
     .spin-result {
       min-height: 20px;
@@ -1406,14 +1401,14 @@
       <h2>Festive lucky spin</h2>
       <button class="linkish" type="button" data-open="vouchers">My vouchers</button>
     </div>
-    <p class="meta" style="margin:-4px 0 8px">One email · one spin · 7 seconds of suspense. Prizes land in your voucher wallet.</p>
+    <p class="meta" style="margin:-4px 0 8px">Members only · one spin per account · 7 seconds of suspense. Wins land in My Vouchers.</p>
     <div class="spin-stage">
       <div class="spin-pointer" aria-hidden="true"></div>
       <div class="spin-wheel" id="luckyWheel" aria-hidden="true"></div>
       <button class="spin-hub" type="button" id="spinBtn">SPIN</button>
     </div>
-    <div class="spin-form">
-      <input id="spinEmail" type="email" autocomplete="email" placeholder="Enter email to claim your spin" />
+    <div class="spin-cta">
+      <button class="secondary-btn" type="button" id="spinSignIn" hidden>SIGN IN TO SPIN</button>
     </div>
     <p class="spin-result" id="spinResult"></p>
   </section>
@@ -1697,25 +1692,28 @@
       localStorage.setItem("velvetaura-promo", promo);
     }
 
+    const SPIN_SEG_DEG = 40;
     const SPIN_SEGMENTS = [
-      { key: "none", label: "No luck", dark: false },
+      { key: "thanks", label: "Thank you", dark: false },
       { key: "v20", label: "€20 off", dark: false },
-      { key: "none2", label: "No luck", dark: false },
+      { key: "thanks2", label: "Thank you", dark: false },
       { key: "p5", label: "5% off", dark: true },
-      { key: "p10", label: "10% off", dark: false },
+      { key: "thanks3", label: "Thank you", dark: false },
       { key: "v50", label: "€50 off", dark: false },
+      { key: "p10", label: "10% off", dark: false },
       { key: "extra", label: "+1 spin", dark: false },
       { key: "jackpot", label: "€1000", dark: true }
     ];
     const SPIN_WEIGHTS = [
-      { index: 0, w: 32 },
-      { index: 2, w: 28 },
-      { index: 1, w: 12 },
-      { index: 3, w: 10 },
-      { index: 4, w: 8 },
+      { index: 0, w: 24 },
+      { index: 2, w: 22 },
+      { index: 4, w: 20 },
+      { index: 1, w: 10 },
+      { index: 3, w: 8 },
+      { index: 6, w: 7 },
       { index: 5, w: 5 },
-      { index: 6, w: 5 }
-      // jackpot index 7 intentionally omitted — never awarded
+      { index: 7, w: 4 }
+      // jackpot index 8 intentionally omitted — never awarded
     ];
     let spinLog = JSON.parse(localStorage.getItem("velvetaura-spin-log") || "{}");
     let voucherWallet = JSON.parse(localStorage.getItem("velvetaura-vouchers") || "{}");
@@ -1754,8 +1752,8 @@
       if (!key) return [];
       return voucherWallet[key] || [];
     }
-    function currentVoucherEmail() {
-      return normalizeEmail(account?.email || document.getElementById("spinEmail")?.value || "");
+    function accountKey() {
+      return normalizeEmail(account?.email || "");
     }
     function findVoucherByCode(code) {
       const want = String(code || "").trim().toUpperCase();
@@ -1783,15 +1781,35 @@
       if (v.type === "percent") return s * ((Number(v.amount) || 0) / 100);
       return 0;
     }
-    function canSpinEmail(email) {
-      const key = normalizeEmail(email);
-      if (!key || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) return { ok: false, reason: "Enter a valid email to spin." };
+    function updateSpinGateUI() {
+      const signInBtn = document.getElementById("spinSignIn");
+      const result = document.getElementById("spinResult");
+      const hub = document.getElementById("spinBtn");
+      if (!signInBtn || !hub) return;
+      if (!account?.email) {
+        signInBtn.hidden = false;
+        hub.disabled = true;
+        hub.textContent = "LOCK";
+        if (result && !spinning) result.textContent = "Sign in to your account to spin.";
+        return;
+      }
+      signInBtn.hidden = true;
+      const gate = canSpinAccount();
+      if (!spinning) {
+        hub.disabled = !gate.ok;
+        hub.textContent = "SPIN";
+        if (result && !gate.ok) result.textContent = gate.reason;
+        else if (result && result.textContent === "Sign in to your account to spin.") result.textContent = "";
+      }
+    }
+    function canSpinAccount() {
+      const key = accountKey();
+      if (!key) return { ok: false, reason: "Sign in to your account to spin." };
       const rec = spinLog[key] || { used: false, extra: 0 };
       if (!rec.used || (rec.extra || 0) > 0) return { ok: true, key, rec };
-      return { ok: false, reason: "This email already used its spin. Check My Vouchers." };
+      return { ok: false, reason: "This account already used its spin. Check My Vouchers." };
     }
-    function consumeSpin(email, wonExtra) {
-      const key = normalizeEmail(email);
+    function consumeSpin(key, wonExtra) {
       const rec = spinLog[key] || { used: false, extra: 0 };
       if (rec.used && (rec.extra || 0) > 0) rec.extra -= 1;
       else rec.used = true;
@@ -1799,8 +1817,7 @@
       spinLog[key] = rec;
       saveSpinLog();
     }
-    function awardVoucher(email, segment) {
-      const key = normalizeEmail(email);
+    function awardVoucher(key, segment) {
       if (!key) return null;
       const map = {
         v20: { type: "flat", amount: 20, label: "€20 voucher" },
@@ -2250,6 +2267,7 @@
           // Keep the same bag contents after sign-out
           saveCart();
           toast("Signed out — your bag is still here");
+          updateSpinGateUI();
           openPanel("account");
         };
         return;
@@ -2271,60 +2289,47 @@
         // Merge any previous account bag with the bag you already filled
         cart = mergeCartLists(current, readRawCart(localStorage, "velvetaura-cart:" + email.toLowerCase()));
         saveCart();
-        const spinInput = document.getElementById("spinEmail");
-        if (spinInput) spinInput.value = email;
         toast("Welcome back — your bag is ready");
+        updateSpinGateUI();
         openPanel("bag");
       };
     }
 
     function renderVouchers() {
       drawerTitle.textContent = "My Vouchers";
-      const known = normalizeEmail(account?.email || "");
-      const lookupDefault = known || normalizeEmail(document.getElementById("spinEmail")?.value || "");
+      if (!account?.email) {
+        drawerBody.innerHTML =
+          '<p class="sub" style="margin:0 0 12px">Sign in to see spin prizes saved to your account.</p>' +
+          '<button class="primary-btn" type="button" id="voucherNeedSignIn">SIGN IN</button>' +
+          '<button class="secondary-btn" type="button" id="voucherToSpin">BACK TO SPIN</button>';
+        document.getElementById("voucherNeedSignIn").onclick = () => openPanel("account");
+        document.getElementById("voucherToSpin").onclick = () => {
+          closePanel();
+          document.getElementById("luckySpin").scrollIntoView({ behavior: "smooth" });
+        };
+        return;
+      }
+      const list = vouchersFor(account.email);
       drawerBody.innerHTML =
-        '<p class="sub" style="margin:0 0 10px">Spin prizes are saved to the email used on the wheel. Apply a voucher in your bag at checkout.</p>' +
-        (!known
-          ? '<div class="field"><label for="voucherEmail">Email</label><input id="voucherEmail" type="email" value="' + escapeHtml(lookupDefault) + '" placeholder="you@email.com" /></div>' +
-            '<button class="secondary-btn" type="button" id="voucherLookup">SHOW VOUCHERS</button>'
-          : "<p>Wallet for <strong>" + escapeHtml(account.email) + "</strong></p>") +
-        '<div class="voucher-list" id="voucherList"></div>' +
+        "<p>Voucher wallet for <strong>" + escapeHtml(account.email) + "</strong></p>" +
+        '<p class="sub" style="margin:0 0 10px">Apply a prize in your bag before checkout.</p>' +
+        '<div class="voucher-list" id="voucherList">' +
+        (list.length
+          ? list.map((v) =>
+              '<div class="voucher-card"><strong>' + escapeHtml(v.label) + "</strong>" +
+              '<div class="sub">Won ' + escapeHtml((v.wonAt || "").slice(0, 10)) + "</div>" +
+              '<div class="code">' + escapeHtml(v.code) + "</div>" +
+              '<button class="primary-btn" type="button" data-apply-voucher="' + escapeHtml(v.code) + '">' +
+              (promo && promo.toUpperCase() === String(v.code).toUpperCase() ? "APPLIED" : "APPLY IN BAG") +
+              "</button></div>"
+            ).join("")
+          : '<div class="voucher-empty">No vouchers yet. Try the festive lucky spin.</div>') +
+        "</div>" +
         '<button class="primary-btn" type="button" id="voucherToBag">GO TO BAG</button>' +
         '<button class="secondary-btn" type="button" id="voucherToSpin">BACK TO SPIN</button>';
-
-      function paintList(email) {
-        const list = vouchersFor(email);
-        const box = document.getElementById("voucherList");
-        if (!email) {
-          box.innerHTML = '<div class="voucher-empty">Enter the email you used to spin.</div>';
-          return;
-        }
-        if (!list.length) {
-          box.innerHTML = '<div class="voucher-empty">No vouchers yet. Try the festive lucky spin.</div>';
-          return;
-        }
-        box.innerHTML = list.map((v) =>
-          '<div class="voucher-card"><strong>' + escapeHtml(v.label) + "</strong>" +
-          '<div class="sub">Won ' + escapeHtml((v.wonAt || "").slice(0, 10)) + "</div>" +
-          '<div class="code">' + escapeHtml(v.code) + "</div>" +
-          '<button class="primary-btn" type="button" data-apply-voucher="' + escapeHtml(v.code) + '">' +
-          (promo && promo.toUpperCase() === String(v.code).toUpperCase() ? "APPLIED" : "APPLY IN BAG") +
-          "</button></div>"
-        ).join("");
-        box.querySelectorAll("[data-apply-voucher]").forEach((btn) => {
-          btn.onclick = () => applyPromo(btn.getAttribute("data-apply-voucher"));
-        });
-      }
-
-      paintList(known || lookupDefault);
-      const lookupBtn = document.getElementById("voucherLookup");
-      if (lookupBtn) {
-        lookupBtn.onclick = () => {
-          const email = normalizeEmail(document.getElementById("voucherEmail").value);
-          paintList(email);
-          if (email) document.getElementById("spinEmail").value = email;
-        };
-      }
+      drawerBody.querySelectorAll("[data-apply-voucher]").forEach((btn) => {
+        btn.onclick = () => applyPromo(btn.getAttribute("data-apply-voucher"));
+      });
       document.getElementById("voucherToBag").onclick = () => openPanel("bag");
       document.getElementById("voucherToSpin").onclick = () => {
         closePanel();
@@ -2523,66 +2528,72 @@
     // Festive lucky wheel
     const luckyWheel = document.getElementById("luckyWheel");
     const spinBtn = document.getElementById("spinBtn");
-    const spinEmail = document.getElementById("spinEmail");
     const spinResult = document.getElementById("spinResult");
+    const spinSignIn = document.getElementById("spinSignIn");
     luckyWheel.innerHTML = SPIN_SEGMENTS.map((seg, i) => {
-      const rot = i * 45;
+      const rot = i * SPIN_SEG_DEG;
       return '<div class="spin-label' + (seg.dark ? " dark" : "") + '" style="transform: translate(-50%, -50%) rotate(' + rot + "deg) translateY(-112px)\">" +
         escapeHtml(seg.label) + "</div>";
     }).join("");
-    if (account?.email) spinEmail.value = account.email;
+    spinSignIn.onclick = () => openPanel("account");
+    updateSpinGateUI();
 
-    function finishSpin(email, index) {
+    function finishSpin(accountId, index) {
       const seg = SPIN_SEGMENTS[index];
-      const key = seg.key === "none2" ? "none" : seg.key;
+      const key = String(seg.key).startsWith("thanks") ? "thanks" : seg.key;
       spinning = false;
-      spinBtn.disabled = false;
-      spinBtn.textContent = "SPIN";
 
       if (key === "jackpot") {
-        spinResult.textContent = "So close — no cash jackpot this round.";
-        consumeSpin(email, false);
+        spinResult.textContent = "So close — the €1000 jackpot stays on the board.";
+        consumeSpin(accountId, false);
+        updateSpinGateUI();
         return;
       }
       if (key === "extra") {
-        consumeSpin(email, true);
-        spinResult.textContent = "Bonus! You earned one extra spin.";
+        consumeSpin(accountId, true);
+        spinResult.textContent = "Bonus! Your account earned one extra spin.";
         toast("Extra spin unlocked");
+        updateSpinGateUI();
         return;
       }
-      if (key === "none") {
-        consumeSpin(email, false);
-        spinResult.textContent = "No luck this time — better luck next festive season.";
-        toast("No prize this spin");
+      if (key === "thanks") {
+        consumeSpin(accountId, false);
+        spinResult.textContent = "Thank you for playing — no prize this round.";
+        toast("Thank you for spinning");
+        updateSpinGateUI();
         return;
       }
-      const voucher = awardVoucher(email, { key });
-      consumeSpin(email, false);
+      const voucher = awardVoucher(accountId, { key });
+      consumeSpin(accountId, false);
       if (voucher) {
         spinResult.textContent = "You won " + voucher.label + " · saved to My Vouchers";
         toast("Won " + voucher.label);
       } else {
         spinResult.textContent = "Spin complete.";
       }
+      updateSpinGateUI();
     }
 
     spinBtn.onclick = () => {
       if (spinning) return;
-      const gate = canSpinEmail(spinEmail.value);
+      const gate = canSpinAccount();
       if (!gate.ok) {
         spinResult.textContent = gate.reason;
         toast(gate.reason);
+        if (!account?.email) openPanel("account");
+        updateSpinGateUI();
         return;
       }
       const index = pickSpinIndex();
-      const safeIndex = index === 7 ? 0 : index;
+      const jackpotIndex = SPIN_SEGMENTS.findIndex((s) => s.key === "jackpot");
+      const safeIndex = index === jackpotIndex ? 0 : index;
       spinning = true;
       spinBtn.disabled = true;
       spinBtn.textContent = "...";
       spinResult.textContent = "Spinning… hang tight for 7 seconds";
       const turns = 5 + Math.floor(Math.random() * 2);
       const mod = ((wheelRotation % 360) + 360) % 360;
-      const targetMod = (360 - safeIndex * 45) % 360;
+      const targetMod = (360 - safeIndex * SPIN_SEG_DEG) % 360;
       let delta = (targetMod - mod + 360) % 360;
       if (delta < 20) delta += 360;
       wheelRotation += turns * 360 + delta;
