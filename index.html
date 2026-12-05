@@ -846,7 +846,10 @@
     .spin-cta {
       display: grid;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
+    }
+    .spin-cta .primary-btn {
+      margin-top: 0;
     }
     .spin-result {
       min-height: 20px;
@@ -856,6 +859,14 @@
       font-weight: 600;
       text-align: center;
     }
+    .spin-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .spin-hint strong { color: var(--pine); }
     .voucher-list { display: grid; gap: 10px; margin: 12px 0; }
     .voucher-card {
       border: 1px dashed var(--gold);
@@ -1407,8 +1418,9 @@
       <div class="spin-wheel" id="luckyWheel" aria-hidden="true"></div>
       <button class="spin-hub" type="button" id="spinBtn">SPIN</button>
     </div>
-    <div class="spin-cta">
-      <button class="secondary-btn" type="button" id="spinSignIn" hidden>SIGN IN TO SPIN</button>
+    <div class="spin-cta" id="spinCta">
+      <p class="spin-hint" id="spinHint">Tap <strong>SPIN</strong> to play — members only.</p>
+      <button class="primary-btn" type="button" id="spinRegister">REGISTER</button>
     </div>
     <p class="spin-result" id="spinResult"></p>
   </section>
@@ -1719,6 +1731,7 @@
     let voucherWallet = JSON.parse(localStorage.getItem("velvetaura-vouchers") || "{}");
     let spinning = false;
     let wheelRotation = 0;
+    let spinPromptShown = false;
 
     function money(n) {
       if (n == null || Number.isNaN(Number(n))) return "—";
@@ -1781,30 +1794,56 @@
       if (v.type === "percent") return s * ((Number(v.amount) || 0) / 100);
       return 0;
     }
+    let accountReturnTo = null;
+    function openAccountForSpin() {
+      accountReturnTo = "spin";
+      openPanel("account");
+    }
     function updateSpinGateUI() {
-      const signInBtn = document.getElementById("spinSignIn");
+      const cta = document.getElementById("spinCta");
+      const registerBtn = document.getElementById("spinRegister");
+      const hint = document.getElementById("spinHint");
       const result = document.getElementById("spinResult");
       const hub = document.getElementById("spinBtn");
-      if (!signInBtn || !hub) return;
+      if (!cta || !registerBtn || !hub) return;
+
       if (!account?.email) {
-        signInBtn.hidden = false;
-        hub.disabled = true;
-        hub.textContent = "LOCK";
-        if (result && !spinning) result.textContent = "Sign in to your account to spin.";
+        cta.hidden = false;
+        registerBtn.hidden = false;
+        hub.disabled = false;
+        hub.textContent = "SPIN";
+        if (hint) {
+          hint.hidden = false;
+          hint.innerHTML = spinPromptShown
+            ? 'Create a free account first — then you can spin.'
+            : 'Tap <strong>SPIN</strong> to play — members only.';
+        }
+        if (result && !spinning && !spinPromptShown) result.textContent = "";
         return;
       }
-      signInBtn.hidden = true;
+
+      registerBtn.hidden = true;
       const gate = canSpinAccount();
       if (!spinning) {
         hub.disabled = !gate.ok;
         hub.textContent = "SPIN";
-        if (result && !gate.ok) result.textContent = gate.reason;
-        else if (result && result.textContent === "Sign in to your account to spin.") result.textContent = "";
+      }
+      if (hint) {
+        if (gate.ok) {
+          hint.hidden = false;
+          hint.innerHTML = "You're signed in — tap <strong>SPIN</strong> for your chance.";
+        } else {
+          hint.hidden = true;
+        }
+      }
+      cta.hidden = gate.ok ? false : true;
+      if (result && !spinning) {
+        result.textContent = gate.ok ? "" : gate.reason;
       }
     }
     function canSpinAccount() {
       const key = accountKey();
-      if (!key) return { ok: false, reason: "Sign in to your account to spin." };
+      if (!key) return { ok: false, reason: "Register an account to spin." };
       const rec = spinLog[key] || { used: false, extra: 0 };
       if (!rec.used || (rec.extra || 0) > 0) return { ok: true, key, rec };
       return { ok: false, reason: "This account already used its spin. Check My Vouchers." };
@@ -2245,8 +2284,10 @@
     }
 
     function renderAccount() {
-      drawerTitle.textContent = "Account";
+      const fromSpin = accountReturnTo === "spin";
+      drawerTitle.textContent = fromSpin ? "Register to spin" : "Account";
       if (account?.email) {
+        accountReturnTo = null;
         const orders = JSON.parse(localStorage.getItem("velvetaura-orders:" + cartOwnerKey()) || "[]");
         const vCount = vouchersFor(account.email).length;
         drawerBody.innerHTML =
@@ -2256,15 +2297,20 @@
             escapeHtml(o.id) + " · " + money(o.totals?.total || 0)
           ).join("<br>") + "</div>" : "") +
           '<button class="primary-btn" type="button" id="goVouchers">MY VOUCHERS' + (vCount ? " (" + vCount + ")" : "") + "</button>" +
+          '<button class="secondary-btn" type="button" id="goSpin">GO TO SPIN</button>' +
           '<button class="secondary-btn" type="button" id="goBag">VIEW BAG</button>' +
           '<button class="secondary-btn" type="button" id="signOut">SIGN OUT</button>';
         document.getElementById("goVouchers").onclick = () => openPanel("vouchers");
+        document.getElementById("goSpin").onclick = () => {
+          closePanel();
+          document.getElementById("luckySpin").scrollIntoView({ behavior: "smooth" });
+        };
         document.getElementById("goBag").onclick = () => openPanel("bag");
         document.getElementById("signOut").onclick = () => {
           saveCart();
           account = null;
           localStorage.removeItem("velvetaura-account");
-          // Keep the same bag contents after sign-out
+          spinPromptShown = false;
           saveCart();
           toast("Signed out — your bag is still here");
           updateSpinGateUI();
@@ -2273,12 +2319,15 @@
         return;
       }
       drawerBody.innerHTML =
+        (fromSpin
+          ? '<p class="sub" style="margin:0 0 12px">Register a free account to unlock your one festive spin. Prizes are saved to <strong>My Vouchers</strong>.</p>'
+          : "") +
         '<form id="accountForm">' +
         '<div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@email.com" /></div>' +
         '<div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="4" placeholder="••••••••" /></div>' +
-        '<button class="primary-btn" type="submit">SIGN IN / SIGN UP</button></form>' +
+        '<button class="primary-btn" type="submit">' + (fromSpin ? "REGISTER & SPIN" : "SIGN IN / SIGN UP") + "</button></form>" +
         '<button class="secondary-btn" type="button" id="goVouchersGuest">MY VOUCHERS</button>' +
-        '<p class="sub" style="margin-top:12px">Your current bag is kept when you sign in.</p>';
+        '<p class="sub" style="margin-top:12px">Already a member? Use the same form to sign in.</p>';
       document.getElementById("goVouchersGuest").onclick = () => openPanel("vouchers");
       document.getElementById("accountForm").onsubmit = (e) => {
         e.preventDefault();
@@ -2286,11 +2335,19 @@
         const current = cart.slice();
         account = { email: email, points: account?.points || 120 };
         saveAccount();
-        // Merge any previous account bag with the bag you already filled
         cart = mergeCartLists(current, readRawCart(localStorage, "velvetaura-cart:" + email.toLowerCase()));
         saveCart();
-        toast("Welcome back — your bag is ready");
+        spinPromptShown = false;
+        const backToSpin = accountReturnTo === "spin";
+        accountReturnTo = null;
         updateSpinGateUI();
+        if (backToSpin) {
+          toast("Account ready — tap SPIN");
+          closePanel();
+          document.getElementById("luckySpin").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        toast("Welcome back — your bag is ready");
         openPanel("bag");
       };
     }
@@ -2529,13 +2586,13 @@
     const luckyWheel = document.getElementById("luckyWheel");
     const spinBtn = document.getElementById("spinBtn");
     const spinResult = document.getElementById("spinResult");
-    const spinSignIn = document.getElementById("spinSignIn");
+    const spinRegister = document.getElementById("spinRegister");
     luckyWheel.innerHTML = SPIN_SEGMENTS.map((seg, i) => {
       const rot = i * SPIN_SEG_DEG;
       return '<div class="spin-label' + (seg.dark ? " dark" : "") + '" style="transform: translate(-50%, -50%) rotate(' + rot + "deg) translateY(-112px)\">" +
         escapeHtml(seg.label) + "</div>";
     }).join("");
-    spinSignIn.onclick = () => openPanel("account");
+    spinRegister.onclick = () => openAccountForSpin();
     updateSpinGateUI();
 
     function finishSpin(accountId, index) {
@@ -2576,11 +2633,17 @@
 
     spinBtn.onclick = () => {
       if (spinning) return;
+      if (!account?.email) {
+        spinPromptShown = true;
+        spinResult.textContent = "Register an account first to unlock your spin.";
+        toast("Register to spin");
+        updateSpinGateUI();
+        return;
+      }
       const gate = canSpinAccount();
       if (!gate.ok) {
         spinResult.textContent = gate.reason;
         toast(gate.reason);
-        if (!account?.email) openPanel("account");
         updateSpinGateUI();
         return;
       }
