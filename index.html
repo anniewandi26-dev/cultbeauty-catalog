@@ -42,20 +42,28 @@
     img { display: block; max-width: 100%; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
-    /* USP - single line on mobile */
+    /* USP marquee */
     .usp {
       background: var(--usp);
       color: #fff;
-      display: flex;
-      justify-content: flex-start;
-      gap: 28px;
-      padding: 10px 14px;
+      padding: 10px 0;
       font-size: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      overflow: hidden;
+      white-space: nowrap;
     }
-    .usp::-webkit-scrollbar { display: none; }
-    .usp button {
+    .usp-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      width: max-content;
+      animation: usp-scroll 28s linear infinite;
+    }
+    .usp:hover .usp-track { animation-play-state: paused; }
+    @keyframes usp-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .usp-track button {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -65,8 +73,16 @@
       color: inherit;
       cursor: pointer;
       padding: 0;
+      flex: none;
     }
-    .usp svg { width: 16px; height: 16px; flex: none; }
+    .usp-track svg { width: 16px; height: 16px; flex: none; }
+    .usp-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.45);
+      flex: none;
+    }
 
     /* Promo strip */
     .promo {
@@ -575,11 +591,17 @@
 </head>
 <body>
   <div class="app">
-  <div class="usp">
-    <button type="button" data-open="shipping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg><span id="uspShip">FREE Standard Delivery over €200</span></button>
-    <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Get 15% off your first order</button>
-    <button type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for email exclusives</button>
-    <button type="button" data-open="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 9H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5L12 3z"/></svg>Earn Status Points</button>
+  <div class="usp" aria-label="Promotions">
+    <div class="usp-track" id="uspTrack">
+      <button type="button" data-open="shipping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg><span class="uspShip">FREE Standard Delivery over €200</span></button>
+      <span class="usp-dot" aria-hidden="true"></span>
+      <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Get 15% off your first order</button>
+      <span class="usp-dot" aria-hidden="true"></span>
+      <button type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for email exclusives</button>
+      <span class="usp-dot" aria-hidden="true"></span>
+      <button type="button" data-open="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 9H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5L12 3z"/></svg>Earn Status Points</button>
+      <span class="usp-dot" aria-hidden="true"></span>
+    </div>
   </div>
   <button class="promo" type="button" data-action="apply-promo">Get 15% OFF your first haul with code FIRST15</button>
 
@@ -805,7 +827,7 @@
       const n = cartCount();
       bagCount.textContent = n ? String(n) : "";
       bagCount.dataset.count = String(n);
-      document.getElementById("uspShip").textContent = locale.ship;
+      document.querySelectorAll(".uspShip").forEach((el) => { el.textContent = locale.ship; });
       document.getElementById("flagLabel").textContent = locale.flag;
       document.getElementById("currencyLabel").textContent = locale.currency;
     }
@@ -1128,6 +1150,10 @@
     sort.onchange = () => { page = 1; render(); };
     prevBtn.onclick = () => { page--; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
     nextBtn.onclick = () => { page++; render(); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); };
+
+    // Duplicate USP items for seamless marquee loop before binding clicks
+    const uspTrack = document.getElementById("uspTrack");
+    uspTrack.innerHTML += uspTrack.innerHTML;
 
     document.querySelectorAll("[data-cat]").forEach((el) => {
       el.addEventListener("click", (e) => {
