@@ -1,159 +1,722 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>商品与价格</title>
+  <title>WANDI BEAUTY | The Home of Beauty Discovery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: light; --ink: #111; --muted: #5c5c5c; --line: #e6e6e6; --bg: #fafafa; --sale: #b74604; }
+    :root {
+      --ink: #000;
+      --muted: #4c4c4c;
+      --line: #e5e5e5;
+      --usp: #111;
+      --promo: #b74604;
+      --bg: #fff;
+      --cream: #f6f1ea;
+      --max: 1440px;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
-    header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
-    .bar { max-width: 1280px; margin: 0 auto; padding: 16px 20px 12px; }
-    h1 { font-size: 22px; letter-spacing: -0.03em; margin: 0 0 4px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* USP */
+    .usp {
+      background: var(--usp);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 10px 16px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .usp a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .usp svg { width: 18px; height: 18px; flex: none; }
+
+    /* Promo strip */
+    .promo {
+      background: var(--promo);
+      color: #fff;
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-row {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 24px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      line-height: 1;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cfcfcf;
+      max-width: 420px;
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      gap: 8px;
+      background: #fff;
+    }
+    .search input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      font-size: 14px;
+      background: transparent;
+    }
+    .search svg { width: 18px; height: 18px; opacity: 0.7; flex: none; }
+    .utils {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .ask {
+      background: #000;
+      color: #fff;
+      border: 0;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .util {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .util svg { width: 22px; height: 22px; }
+    .flag {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0052b4;
+      display: inline-grid;
+      place-items: center;
+      color: #ffda44;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 12px 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 2px;
+    }
+    .nav a {
+      font-size: 12px;
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+    .nav a:hover { text-decoration: underline; }
+
+    /* Welcome strip */
+    .welcome {
+      display: block;
+      line-height: 0;
+    }
+    .welcome img { width: 100%; height: auto; }
+
+    /* Hero carousel */
+    .hero {
+      position: relative;
+      background: #eee;
+      overflow: hidden;
+    }
+    .hero-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(.22,.61,.36,1);
+      will-change: transform;
+    }
+    .hero-slide {
+      min-width: 100%;
+      position: relative;
+      aspect-ratio: 1920 / 700;
+      background: #111;
+    }
+    .hero-slide > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-slide.wonderland {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #1a2340;
+    }
+    .hero-slide.wonderland .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 40px 48px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.18), transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(255,255,255,.14), transparent 30%),
+        radial-gradient(circle at 48% 92%, rgba(255,255,255,.12), transparent 34%),
+        #1a2340;
+    }
+    .hero-slide.wonderland h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height: 1.08;
+      margin: 0 0 18px;
+      text-shadow: 0 0 24px rgba(255,255,255,.35);
+      max-width: 11ch;
+    }
+    .hero-slide.wonderland p {
+      margin: 0 0 28px;
+      font-size: clamp(14px, 1.2vw, 16px);
+      line-height: 1.55;
+      max-width: 38ch;
+      opacity: 0.95;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .hero-ctas a {
+      background: #fff;
+      color: #000;
+      padding: 12px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .hero-slide.wonderland .media { min-height: 100%; }
+    .hero-slide.wonderland .media img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: #fff;
+      cursor: pointer;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+    }
+    .hero-btn.prev { left: 12px; }
+    .hero-btn.next { right: 12px; }
+    .hero-btn svg { width: 18px; height: 18px; }
+    .hero-pause {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      background: rgba(255,255,255,.92);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .hero-dots {
+      position: absolute;
+      left: 0; right: 0; bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 3;
+    }
+    .hero-dots button {
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 0; background: rgba(0,0,0,.25); padding: 0; cursor: pointer;
+    }
+    .hero-dots button.on { background: #000; }
+
+    /* Sections */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 36px 24px 8px;
+    }
+    .section h2 {
+      margin: 0 0 18px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .cats a { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+    .cats img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; background: #f3f3f3; }
+
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; width: min(720px, 100%); }
+    .tools input, .tools select {
+      border: 1px solid #ccc;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .tools input { flex: 1; min-width: 180px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+    .chips button {
+      border: 1px solid #ccc;
+      background: #fff;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chips button.on { background: #000; color: #fff; border-color: #000; }
     .meta { color: var(--muted); font-size: 13px; margin: 0; }
-    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    input, select { font: inherit; border: 1px solid #ccc; padding: 10px 12px; background: #fff; }
-    input { flex: 1; min-width: 220px; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .chips button { border: 1px solid #ccc; background: #fff; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
-    .chips button.on { background: #111; color: #fff; border-color: #111; }
-    main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 48px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 16px; }
-    article { display: flex; flex-direction: column; min-width: 0; }
-    article a.shot { aspect-ratio: 1; background: var(--bg); display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 28px 16px;
+    }
+    article .shot {
+      aspect-ratio: 1;
+      background: #f7f7f7;
+      display: block;
+    }
     article img { width: 100%; height: 100%; object-fit: cover; }
-    .name { margin: 10px 0 6px; font-size: 14px; line-height: 1.35; font-weight: 500; }
-    .name a { color: inherit; text-decoration: none; }
-    .name a:hover { text-decoration: underline; }
-    .badge { display: inline-block; font-size: 11px; letter-spacing: 0.04em; border: 1px solid #111; padding: 2px 6px; margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      border: 1px solid #111;
+      padding: 2px 6px;
+      letter-spacing: 0.04em;
+    }
+    .name { margin: 8px 0 6px; font-size: 14px; line-height: 1.35; font-weight: 500; }
     .price { font-size: 14px; }
     .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
     .now { font-weight: 600; }
-    .stars { color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 28px; }
-    .pager button { font: inherit; padding: 8px 14px; border: 1px solid #111; background: #fff; cursor: pointer; }
-    .pager button:disabled { opacity: 0.35; cursor: default; }
-    .empty { padding: 48px 0; color: var(--muted); }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .atb {
+      margin-top: 10px;
+      width: 100%;
+      border: 0;
+      background: #000;
+      color: #fff;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .pager {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin: 28px 0 8px;
+    }
+    .pager button {
+      border: 1px solid #111;
+      background: #fff;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .pager button:disabled { opacity: .35; cursor: default; }
+
+    footer {
+      margin-top: 48px;
+      background: #111;
+      color: #fff;
+      padding: 40px 24px 28px;
+    }
+    .foot {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, 1fr);
+      gap: 28px;
+      font-size: 13px;
+    }
+    .foot h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .foot a { display: block; color: #ddd; margin: 0 0 8px; }
+    .foot p { color: #bbb; line-height: 1.5; margin: 0; }
+    .copy { max-width: var(--max); margin: 24px auto 0; color: #888; font-size: 12px; }
+
+    @media (max-width: 980px) {
+      .header-row { grid-template-columns: 1fr auto; }
+      .search { display: none; }
+      .utils .label { display: none; }
+      .ask span:last-child { display: none; }
+      .cats { grid-template-columns: repeat(3, 1fr); }
+      .hero-slide.wonderland { grid-template-columns: 1fr; }
+      .hero-slide.wonderland .media { aspect-ratio: 4/3; }
+      .hero-slide { aspect-ratio: 16/10; }
+      .foot { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .usp { display: none; }
+      .nav { display: none; }
+      .cats { grid-template-columns: repeat(2, 1fr); }
+      .foot { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="bar">
-      <h1>商品与价格</h1>
-      <p class="meta" id="meta">正在读取目录…</p>
+  <div class="usp">
+    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg>FREE Standard Delivery over €200</a>
+    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Get 15% off your first order</a>
+    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for email exclusives</a>
+    <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 9H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5L12 3z"/></svg>Earn Status Points</a>
+  </div>
+  <a class="promo" href="#shop">Get 15% OFF your first haul with code FIRST15</a>
+
+  <header class="header">
+    <div class="header-row">
+      <form class="search" action="#shop" onsubmit="return goSearch(event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search for a product or brand" />
+      </form>
+      <a class="logo" href="#">WANDI BEAUTY</a>
+      <div class="utils">
+        <button class="ask" type="button" onclick="document.getElementById('q').focus()"><span aria-hidden="true">✦</span><span>ASK WANDI</span></button>
+        <button class="util" type="button"><span class="flag">EU</span><span class="label">EUR</span></button>
+        <a class="util" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="label">Account</span></a>
+        <a class="util" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="label">Bag</span></a>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#shop">Christmas</a>
+      <a href="#shop">New &amp; Trending</a>
+      <a href="#shop">Brands</a>
+      <a href="#shop" data-cat="skincare">Skincare</a>
+      <a href="#shop" data-cat="skincare">Korean Skincare</a>
+      <a href="#shop" data-cat="makeup">Makeup</a>
+      <a href="#shop" data-cat="fragrance">Fragrance</a>
+      <a href="#shop" data-cat="haircare">Haircare</a>
+      <a href="#shop" data-cat="body">Bodycare &amp; Wellness</a>
+      <a href="#shop" data-cat="sale">Offers</a>
+      <a href="#shop" data-cat="conscious">Wandi Conscious</a>
+      <a href="#shop">Culture</a>
+    </nav>
+  </header>
+
+  <a class="welcome" href="#shop">
+    <img referrerpolicy="no-referrer" alt="A Welcome TREAT. 15% OFF your first beauty haul with code FIRST15." src="https://static.thcdn.com/widgets/257-eu/27/original-DESKTOP_StripBanner-153127.png" />
+  </a>
+
+  <section class="hero" aria-label="Featured promotions">
+    <div class="hero-track" id="heroTrack"></div>
+    <button class="hero-btn prev" type="button" aria-label="Previous slide" id="heroPrev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <button class="hero-btn next" type="button" aria-label="Next slide" id="heroNext">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <button class="hero-pause" type="button" aria-label="Pause slideshow" id="heroPause">
+      <svg id="pauseIcon" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+    </button>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <section class="section">
+    <h2>Shop by category</h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="catalog-head">
+      <div>
+        <h2 style="margin-bottom:6px">Shop all</h2>
+        <p class="meta" id="meta">Loading catalog…</p>
+      </div>
       <div class="tools">
-        <input id="q" type="search" placeholder="搜索商品名称或编号" />
+        <input id="q" type="search" placeholder="Search products" />
         <select id="sort">
-          <option value="name">按名称</option>
-          <option value="price-asc">价格从低到高</option>
-          <option value="price-desc">价格从高到低</option>
-          <option value="rating">评分从高到低</option>
+          <option value="name">Sort by name</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Top rated</option>
         </select>
       </div>
-      <div class="chips" id="chips"></div>
     </div>
-  </header>
-  <main>
+    <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>没有匹配的商品。</p>
     <div class="pager">
-      <button id="prev" type="button">上一页</button>
+      <button id="prev" type="button">Previous</button>
       <span id="pageLabel"></span>
-      <button id="next" type="button">下一页</button>
+      <button id="next" type="button">Next</button>
     </div>
-  </main>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h3>Wandi Beauty</h3>
+        <p>Wandi Beauty is the home of beauty discovery — bringing you the now, new and next from the world’s most-loved brands. Explore our curation of skincare, makeup, fragrance and more.</p>
+      </div>
+      <div>
+        <h3>Customer Service</h3>
+        <a href="#shop">Contact Us</a>
+        <a href="#shop">Help Centre / FAQs</a>
+        <a href="#shop">Shipping</a>
+        <a href="#shop">Returns</a>
+      </div>
+      <div>
+        <h3>About</h3>
+        <a href="#shop">About Us</a>
+        <a href="#shop">Wandi Conscious</a>
+        <a href="#shop">Status Points</a>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <a href="#shop">Terms &amp; Conditions</a>
+        <a href="#shop">Privacy Policy</a>
+        <a href="#shop">Cookie Policy</a>
+      </div>
+      <div>
+        <h3>Find Out More</h3>
+        <a href="#shop">Student Discounts</a>
+        <a href="#shop">Refer A Friend</a>
+        <a href="#shop">Affiliates</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Wandi Beauty</div>
+  </footer>
+
   <script src="data/products.js"></script>
   <script>
+    const img = (path) => "https://static.thcdn.com/widgets/257-en/" + path;
+    const heroSlides = [
+      { type: "banner", image: "assets/hero-wonderland.png", href: "#shop", alt: "A Wonderland of Beauty Discovery" },
+      { type: "banner", image: img("13/original-DESKTOP_CultChoices-154913.png"), href: "#shop", alt: "The Wandi Choices Edit" },
+      { type: "banner", image: img("48/original-DESKTOP_Loccitane_W1-104048.png"), href: "#shop", alt: "L'Occitane residency" },
+      { type: "banner", image: img("18/original-Desktop_HP_Hourglass_W2-142518.png"), href: "#shop", alt: "Hourglass gifts" },
+      { type: "banner", image: img("50/original-DESKTOP_Nars-112950.png"), href: "#shop", alt: "NARS Notorious Mascara" },
+      { type: "banner", image: img("23/original-DESKTOP_Ouai-104623.png"), href: "#shop", alt: "OUAI gift sets" },
+      { type: "banner", image: img("00/original-HP_desktop_WeeklyThemes_W7-083900.png"), href: "#shop", alt: "Christmas makeup gifts" }
+    ];
+
+    const categories = [
+      { label: "THE RESIDENCY", img: img("34/original-CultResidency_UpdatedButton_Loccitane-103334.png"), cat: "body" },
+      { label: "NOW. NEW. NEXT.", img: img("22/original-HPBtn_NNN-120722.png"), cat: "new" },
+      { label: "GIFTING", img: img("35/original-HPBtn_Gifting-120735.png"), cat: "christmas" },
+      { label: "MAKEUP", img: img("20/original-MAKEUP-150920.png"), cat: "makeup" },
+      { label: "SKIN", img: img("32/original-SKIN-150932.png"), cat: "skincare" },
+      { label: "FRAGRANCE", img: img("53/original-FRAGRANCE-131753.png"), cat: "fragrance" }
+    ];
+
+    /* Hero */
+    const track = document.getElementById("heroTrack");
+    const dots = document.getElementById("heroDots");
+    let index = 0;
+    let playing = true;
+    let timer = null;
+
+    track.innerHTML = heroSlides.map((s) => {
+      if (s.type === "wonderland") {
+        return '<div class="hero-slide wonderland">' +
+          '<div class="copy"><h2>' + s.title + "</h2><p>" + s.text + "</p>" +
+          '<div class="hero-ctas">' + s.ctas.map((c) => '<a href="' + c.href + '">' + c.label + "</a>").join("") + "</div></div>" +
+          '<div class="media"><img src="' + s.image + '" alt="" /></div></div>';
+      }
+      return '<a class="hero-slide" href="' + s.href + '"><img referrerpolicy="no-referrer" src="' + s.image + '" alt="' + s.alt + '" /></a>';
+    }).join("");
+
+    dots.innerHTML = heroSlides.map((_, i) => '<button type="button" aria-label="Go to slide ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>").join("");
+
+    function show(i) {
+      index = (i + heroSlides.length) % heroSlides.length;
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+    }
+    function next() { show(index + 1); }
+    function prev() { show(index - 1); }
+    function start() {
+      stop();
+      if (!playing) return;
+      timer = setInterval(next, 5000);
+    }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+
+    document.getElementById("heroNext").onclick = () => { next(); start(); };
+    document.getElementById("heroPrev").onclick = () => { prev(); start(); };
+    document.getElementById("heroPause").onclick = () => {
+      playing = !playing;
+      document.getElementById("pauseIcon").innerHTML = playing
+        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
+        : '<path d="M8 5v14l11-7z"></path>';
+      document.getElementById("heroPause").setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+      start();
+    };
+    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
+    start();
+
+    /* Categories */
+    document.getElementById("cats").innerHTML = categories.map((c) =>
+      '<a href="#shop" data-cat="' + c.cat + '"><img referrerpolicy="no-referrer" src="' + c.img + '" alt="" /><span>' + c.label + "</span></a>"
+    ).join("");
+
+    /* Catalog */
     const PAGE = 48;
     const catalog = window.CATALOG;
     const meta = document.getElementById("meta");
     const grid = document.getElementById("grid");
-    const empty = document.getElementById("empty");
     const chips = document.getElementById("chips");
     const q = document.getElementById("q");
     const sort = document.getElementById("sort");
-    const prev = document.getElementById("prev");
-    const next = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
     const pageLabel = document.getElementById("pageLabel");
+    const names = Object.fromEntries((catalog?.categories || []).map((c) => [c.id, c.name]));
+    let category = "all";
+    let page = 1;
 
-    if (!catalog || !Array.isArray(catalog.products)) {
-      meta.textContent = "还没有商品数据。抓取完成后刷新此页。";
-      document.querySelector(".pager").hidden = true;
-    } else {
-      const names = Object.fromEntries((catalog.categories || []).map((c) => [c.id, c.name]));
-      let category = "all";
-      let page = 1;
-
-      const money = (n) => (n == null ? "" : Number(n).toFixed(2) + "€");
-
-      function filtered() {
-        const query = q.value.trim().toLowerCase();
-        let rows = catalog.products.filter((p) => {
-          if (category !== "all" && !(p.categories || []).includes(category)) return false;
-          if (!query) return true;
-          return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query);
-        });
-        const key = sort.value;
-        rows = rows.slice().sort((a, b) => {
-          if (key === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
-          if (key === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
-          if (key === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
-          return (a.name || "").localeCompare(b.name || "");
-        });
-        return rows;
-      }
-
-      function render() {
-        const rows = filtered();
-        const pages = Math.max(1, Math.ceil(rows.length / PAGE));
-        if (page > pages) page = pages;
-        const slice = rows.slice((page - 1) * PAGE, page * PAGE);
-        const when = catalog.fetchedAt ? catalog.fetchedAt.replace("T", " ").slice(0, 16) : "";
-        meta.textContent = rows.length + " 件商品 · 价格为欧元现价" + (when ? " · 抓取于 " + when : "");
-        grid.innerHTML = slice.map((p) => {
-          const img = p.image ? '<img alt="" referrerpolicy="no-referrer" src="' + p.image + '" loading="lazy" />' : "";
-          const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
-          const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
-          const stars = p.rating ? '<div class="stars">' + p.rating + " / 5" + (p.reviews ? " · " + p.reviews + " 条评价" : "") + "</div>" : "";
-          const brandName = (p.brand || "").replace(/^shop\s+/i, "");
-          const brand = brandName ? '<div class="stars">' + escapeHtml(brandName) + "</div>" : "";
-          const cats = (p.categories || []).map((id) => names[id] || id).join(" · ");
-          return '<article><a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + img + "</a>" +
-            badge + '<h2 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h2>" +
-            '<div class="price">' + rrp + '<span class="now">' + (p.price == null ? "暂无标价" : money(p.price)) + "</span></div>" +
-            brand + stars + (cats ? '<div class="stars">' + escapeHtml(cats) + "</div>" : "") + "</article>";
-        }).join("");
-        empty.hidden = rows.length !== 0;
-        prev.disabled = page <= 1;
-        next.disabled = page >= pages;
-        pageLabel.textContent = rows.length ? page + " / " + pages : "";
-      }
-
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      }
-
-      const allBtn = document.createElement("button");
-      allBtn.textContent = "全部";
-      allBtn.className = "on";
-      allBtn.onclick = () => { category = "all"; page = 1; [...chips.children].forEach((b) => b.classList.remove("on")); allBtn.classList.add("on"); render(); };
-      chips.appendChild(allBtn);
-      (catalog.categories || []).forEach((c) => {
-        const b = document.createElement("button");
-        b.textContent = c.name;
-        b.onclick = () => { category = c.id; page = 1; [...chips.children].forEach((x) => x.classList.remove("on")); b.classList.add("on"); render(); };
-        chips.appendChild(b);
+    function money(n) { return n == null ? "" : Number(n).toFixed(2) + "€"; }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function filtered() {
+      const query = q.value.trim().toLowerCase();
+      let rows = (catalog?.products || []).filter((p) => {
+        if (category !== "all" && !(p.categories || []).includes(category)) return false;
+        if (!query) return true;
+        return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query) || (p.brand || "").toLowerCase().includes(query);
       });
-      q.oninput = () => { page = 1; render(); };
-      sort.onchange = () => { page = 1; render(); };
-      prev.onclick = () => { page--; render(); };
-      next.onclick = () => { page++; render(); };
+      const key = sort.value;
+      rows = rows.slice().sort((a, b) => {
+        if (key === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
+        if (key === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
+        if (key === "rating") return (b.rating ?? 0) - (a.rating ?? 0);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+      return rows;
+    }
+    function setCategory(id) {
+      category = id;
+      page = 1;
+      [...chips.children].forEach((b) => b.classList.toggle("on", b.dataset.id === id));
       render();
     }
+    function render() {
+      if (!catalog?.products) {
+        meta.textContent = "Catalog unavailable.";
+        return;
+      }
+      const rows = filtered();
+      const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+      if (page > pages) page = pages;
+      const slice = rows.slice((page - 1) * PAGE, page * PAGE);
+      meta.textContent = rows.length.toLocaleString() + " products · EUR prices";
+      grid.innerHTML = slice.map((p) => {
+        const image = p.image ? '<img alt="" referrerpolicy="no-referrer" loading="lazy" src="' + p.image + '" />' : "";
+        const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
+        const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
+        const brand = (p.brand || "").replace(/^shop\s+/i, "");
+        const stars = p.rating ? '<div class="sub">' + p.rating + " / 5" + (p.reviews ? " · " + p.reviews : "") + "</div>" : "";
+        return '<article>' +
+          '<a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + image + "</a>" +
+          badge +
+          '<h3 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h3>" +
+          '<div class="price">' + rrp + '<span class="now">' + (p.price == null ? "—" : money(p.price)) + "</span></div>" +
+          (brand ? '<div class="sub">' + escapeHtml(brand) + "</div>" : "") +
+          stars +
+          '<button class="atb" type="button">ADD TO BAG</button>' +
+          "</article>";
+      }).join("");
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= pages;
+      pageLabel.textContent = rows.length ? page + " / " + pages : "";
+    }
+
+    const all = document.createElement("button");
+    all.textContent = "All";
+    all.dataset.id = "all";
+    all.className = "on";
+    all.onclick = () => setCategory("all");
+    chips.appendChild(all);
+    (catalog?.categories || []).forEach((c) => {
+      const b = document.createElement("button");
+      b.textContent = c.name;
+      b.dataset.id = c.id;
+      b.onclick = () => setCategory(c.id);
+      chips.appendChild(b);
+    });
+    q.oninput = () => { page = 1; render(); };
+    sort.onchange = () => { page = 1; render(); };
+    prevBtn.onclick = () => { page--; render(); window.scrollTo({ top: document.getElementById("shop").offsetTop - 80, behavior: "smooth" }); };
+    nextBtn.onclick = () => { page++; render(); window.scrollTo({ top: document.getElementById("shop").offsetTop - 80, behavior: "smooth" }); };
+    document.querySelectorAll("[data-cat]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const id = el.getAttribute("data-cat");
+        if (!id) return;
+        setCategory(id);
+      });
+    });
+    window.goSearch = function (e) {
+      e.preventDefault();
+      q.value = document.getElementById("headerSearch").value;
+      page = 1;
+      render();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      return false;
+    };
+    render();
   </script>
 </body>
 </html>
