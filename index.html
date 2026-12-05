@@ -1216,9 +1216,21 @@
     all.className = "on";
     all.onclick = () => setCategory("all");
     chips.appendChild(all);
+    const categoryLabels = {
+      skincare: "Skincare",
+      makeup: "Makeup",
+      fragrance: "Fragrance",
+      haircare: "Haircare",
+      body: "Body",
+      new: "New",
+      sale: "Sale",
+      conscious: "Clean Beauty",
+      christmas: "Gifting",
+      other: "Other"
+    };
     (catalog?.categories || []).forEach((c) => {
       const b = document.createElement("button");
-      b.textContent = c.name;
+      b.textContent = categoryLabels[c.id] || c.name;
       b.dataset.id = c.id;
       b.onclick = () => setCategory(c.id);
       chips.appendChild(b);
