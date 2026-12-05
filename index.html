@@ -562,36 +562,39 @@
     }
     .hero-track {
       display: flex;
-      width: 100%;
-      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+      flex-wrap: nowrap;
+      width: max-content;
+      transition: transform 0.4s cubic-bezier(.22,.61,.36,1);
       will-change: transform;
+      backface-visibility: hidden;
     }
+    .hero-track.no-anim { transition: none !important; }
     .hero-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 100%;
-      max-width: 100%;
+      flex: 0 0 auto;
       position: relative;
       background: #fff;
       display: grid;
-      grid-template-rows: 1fr auto;
-      min-height: 0;
+      grid-template-rows: 168px auto;
+      box-sizing: border-box;
     }
     .hero-slide .shot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 34px 4px;
-      min-height: 0;
+      position: relative;
+      height: 168px;
+      padding: 0;
+      overflow: hidden;
       background: #fff;
     }
     .hero-slide .shot img {
-      width: min(100%, 240px);
-      height: 168px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: calc(100% - 56px);
+      max-height: 156px;
+      width: auto;
+      height: auto;
       object-fit: contain;
-      object-position: center center;
       display: block;
-      margin: 0 auto;
       background: transparent;
     }
     .hero-slide .meta-card {
@@ -677,7 +680,7 @@
 
     .hero-btn {
       position: absolute;
-      top: 78px;
+      top: 84px;
       transform: translateY(-50%);
       width: 28px;
       height: 28px;
@@ -1627,23 +1630,23 @@
     /* Hero — featured catalog products, 3s rotation */
     const track = document.getElementById("heroTrack");
     const dots = document.getElementById("heroDots");
+    const heroEl = track.parentElement;
     function pickHeroProducts() {
       const all = (catalog?.products || []).filter((p) => p.image && p.price != null);
       const festive = all.filter((p) => (p.categories || []).some((c) => c === "christmas" || c === "new" || c === "sale"));
       const pool = (festive.length >= 8 ? festive : all).slice();
-      // Prefer variety: take every Nth item for a nicer mix
       const step = Math.max(1, Math.floor(pool.length / 12));
       const picked = [];
       for (let i = 0; i < pool.length && picked.length < 12; i += step) picked.push(pool[i]);
       return picked.length ? picked : all.slice(0, 12);
     }
     const heroProducts = pickHeroProducts();
-    let index = 0, playing = true, timer = null;
+    let index = 0, playing = true, timer = null, moving = false, slideW = 0;
     track.innerHTML = heroProducts.map((p) => {
       const brand = (p.brand || "").replace(/^shop\s+/i, "");
       const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
       return '<article class="hero-slide" data-sku="' + escapeHtml(String(p.sku)) + '">' +
-        '<div class="shot"><img referrerpolicy="no-referrer" src="' + p.image + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
+        '<div class="shot"><img referrerpolicy="no-referrer" decoding="async" src="' + p.image + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
         '<div class="meta-card">' +
         '<span class="tag">Velvet Christmas</span>' +
         (brand ? '<p class="brand">' + escapeHtml(brand) + "</p>" : "") +
@@ -1655,18 +1658,65 @@
     dots.innerHTML = heroProducts.map((_, i) =>
       '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
     ).join("");
-    function show(i) {
-      if (!heroProducts.length) return;
-      index = (i + heroProducts.length) % heroProducts.length;
-      const slideW = track.parentElement ? track.parentElement.clientWidth : 0;
-      track.style.transform = "translateX(-" + (index * slideW) + "px)";
-      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+    const slides = [...track.querySelectorAll(".hero-slide")];
+    function measure() {
+      slideW = Math.round(heroEl.getBoundingClientRect().width);
+      if (!slideW) return;
+      slides.forEach((slide) => {
+        slide.style.width = slideW + "px";
+        slide.style.flex = "0 0 " + slideW + "px";
+      });
     }
-    window.addEventListener("resize", () => show(index));
-    function next() { show(index + 1); }
-    function prev() { show(index - 1); }
-    function start() { stop(); if (!playing || heroProducts.length < 2) return; timer = setInterval(next, 3000); }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function paint(animate) {
+      if (!heroProducts.length || !slideW) return;
+      track.classList.toggle("no-anim", !animate);
+      track.style.transform = "translate3d(" + (-index * slideW) + "px,0,0)";
+      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
+      if (!animate) {
+        // force reflow then restore animation for next swipe
+        void track.offsetWidth;
+        track.classList.remove("no-anim");
+      }
+    }
+    function show(i, animate) {
+      if (!heroProducts.length) return;
+      if (!slideW) measure();
+      if (!slideW) return;
+      index = ((i % heroProducts.length) + heroProducts.length) % heroProducts.length;
+      paint(animate !== false);
+    }
+    function next() {
+      if (moving) return;
+      moving = true;
+      show(index + 1, true);
+      window.setTimeout(() => { moving = false; }, 420);
+    }
+    function prev() {
+      if (moving) return;
+      moving = true;
+      show(index - 1, true);
+      window.setTimeout(() => { moving = false; }, 420);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (!playing || heroProducts.length < 2) return;
+      timer = setInterval(() => { if (!moving) next(); }, 3000);
+    }
+    function relayout() {
+      measure();
+      show(index, false);
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => relayout()).observe(heroEl);
+    } else {
+      window.addEventListener("resize", relayout);
+    }
+    track.querySelectorAll("img").forEach((img) => {
+      if (img.complete) return;
+      img.addEventListener("load", () => relayout(), { once: true });
+      img.addEventListener("error", () => relayout(), { once: true });
+    });
     document.getElementById("heroNext").onclick = () => { next(); start(); };
     document.getElementById("heroPrev").onclick = () => { prev(); start(); };
     document.getElementById("heroPause").onclick = () => {
@@ -1676,7 +1726,11 @@
         : '<path d="M8 5v14l11-7z"></path>';
       start();
     };
-    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
+    [...dots.children].forEach((d, i) => d.onclick = () => {
+      if (moving) return;
+      show(i, true);
+      start();
+    });
     track.querySelectorAll("[data-add]").forEach((btn) => {
       btn.onclick = (e) => {
         e.preventDefault();
@@ -1684,7 +1738,8 @@
         addToBag(btn.getAttribute("data-add"), btn);
       };
     });
-    show(0);
+    measure();
+    show(0, false);
     start();
 
     document.getElementById("cats").innerHTML = categories.map((c) =>
