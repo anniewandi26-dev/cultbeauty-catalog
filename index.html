@@ -2493,10 +2493,7 @@
         max(14px, env(safe-area-inset-bottom));
       overflow: hidden;
       box-sizing: border-box;
-      background:
-        radial-gradient(420px 240px at 12% 0%, rgba(198,40,55,.55), transparent 60%),
-        radial-gradient(400px 260px at 90% 100%, rgba(20,120,70,.5), transparent 58%),
-        linear-gradient(168deg, #1a0a0e 0%, #0a2a1c 45%, #1c0c12 100%);
+      background: #1a0c10;
     }
     body.safari-gate-on .safari-gate { display: flex; }
     .sg-bg {
@@ -2510,11 +2507,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center center;
       opacity: 0;
       transition: opacity .7s ease;
-      -webkit-filter: brightness(.5) saturate(1.08);
-      filter: brightness(.5) saturate(1.08);
+      -webkit-filter: brightness(.92) contrast(1.05) saturate(1.12);
+      filter: brightness(.92) contrast(1.05) saturate(1.12);
     }
     .sg-bg img.on { opacity: 1; }
     .sg-veil {
@@ -2523,9 +2520,9 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(280px 200px at 50% 38%, rgba(198,40,55,.3), transparent 65%),
-        radial-gradient(260px 180px at 15% 85%, rgba(27,122,74,.32), transparent 62%),
-        linear-gradient(180deg, rgba(12,8,10,.25) 0%, rgba(8,20,14,.45) 55%, rgba(8,12,14,.62) 100%);
+        radial-gradient(260px 180px at 50% 42%, rgba(198,40,55,.18), transparent 70%),
+        radial-gradient(240px 160px at 12% 88%, rgba(27,122,74,.16), transparent 65%),
+        linear-gradient(180deg, rgba(10,8,12,.12) 0%, rgba(10,8,12,.08) 45%, rgba(10,8,12,.28) 100%);
     }
     .sg-deco {
       position: absolute;
@@ -2540,24 +2537,25 @@
     .sg-frame {
       position: relative;
       z-index: 3;
-      width: min(300px, calc(100% - 28px));
-      max-height: min(72dvh, 520px);
+      width: min(288px, calc(100% - 36px));
+      max-height: min(62dvh, 440px);
       overflow: auto;
       -webkit-overflow-scrolling: touch;
       margin: 0 auto;
-      padding: 16px 14px 14px;
+      padding: 14px 12px 12px;
       text-align: center;
       color: #fffdf9;
-      border: 1.5px solid rgba(212,175,55,.65);
+      border: 1.5px solid rgba(212,175,55,.7);
       border-radius: 16px;
-      background: rgba(18, 12, 14, .48);
-      -webkit-backdrop-filter: blur(8px) saturate(1.05);
-      backdrop-filter: blur(8px) saturate(1.05);
+      background: rgba(16, 10, 12, .32);
+      -webkit-backdrop-filter: blur(4px) saturate(1.05);
+      backdrop-filter: blur(4px) saturate(1.05);
       box-shadow:
-        0 0 0 1px rgba(27,122,74,.25) inset,
-        0 14px 32px rgba(0,0,0,.4);
+        0 0 0 1px rgba(46,196,160,.2) inset,
+        0 12px 28px rgba(0,0,0,.28);
       -webkit-transform: translateZ(0);
       transform: translateZ(0);
+      text-shadow: 0 1px 8px rgba(0,0,0,.45);
     }
     .sg-frame::before {
       content: "";
@@ -2616,13 +2614,21 @@
     .sg-note {
       margin: 0 0 12px !important;
       padding: 9px 10px;
-      border: 1px solid rgba(46,196,160,.4);
-      background: rgba(15,90,54,.28);
-      color: rgba(255,255,255,.92) !important;
+      border: 1px solid rgba(46,196,160,.45);
+      background: rgba(8,40,28,.35);
+      color: #fff !important;
       font-size: 11.5px !important;
       line-height: 1.4 !important;
       text-align: left;
       border-radius: 8px;
+      text-shadow: 0 1px 6px rgba(0,0,0,.55);
+    }
+    .sg-browser,
+    .sg-kicker,
+    .sg-frame h2,
+    .sg-frame p,
+    .sg-hint {
+      text-shadow: 0 1px 8px rgba(0,0,0,.55);
     }
     .sg-open {
       width: 100%;
@@ -2739,13 +2745,13 @@
       <path d="M28 86h24v6H28z" fill="#1e1520"/>
     </svg>
     <div class="sg-frame" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
-      <div class="sg-browser"><i aria-hidden="true"></i><span id="sgBrowserLabel">Safari</span></div>
+      <div class="sg-browser"><i aria-hidden="true"></i><span id="sgBrowserLabel">Safari required</span></div>
       <p class="sg-kicker" id="sgKicker">VelvetAura Beauty</p>
       <h2 id="sgTitle">Open in Safari</h2>
-      <p id="sgLead">Please open this page in Safari for smoother controls and a richer festive colour experience.</p>
+      <p id="sgLead">Please open this page in Safari for smoother controls and a richer festive colour experience — red, cyan-green glow and Christmas details look their best there.</p>
       <p class="sg-note" id="sgNote">Once this page is opened in Safari, the boutique runs normally and this notice stays hidden.</p>
       <button class="sg-open" type="button" id="sgOpenBtn">Open with Safari</button>
-      <p class="sg-hint" id="sgHint">Tip: if the button cannot switch apps, copy the link and paste it into Safari.</p>
+      <p class="sg-hint" id="sgHint">Tip: if the button cannot switch browsers, copy the link and paste it into Safari.</p>
       <p class="sg-copied" id="sgCopied" aria-live="polite"></p>
     </div>
   </div>
@@ -3304,21 +3310,8 @@
         gate.dataset.copied = t.copied;
       }
 
-      // Language: IP country first, fallback navigator.language (matches locale-aware site)
-      let lang = (/^zh\b/i.test(navigator.language || "") || (navigator.languages || []).some((l) => /^zh\b/i.test(l))) ? "zh" : "en";
-      applyLang(lang);
-      fetch("https://ipapi.co/json/", { cache: "no-store" })
-        .then((r) => r.ok ? r.json() : null)
-        .then((geo) => {
-          if (!geo) return;
-          const cc = String(geo.country_code || geo.country || "").toUpperCase();
-          const next = /^(CN|TW|HK|MO|SG|MY)$/.test(cc) ? "zh" : "en";
-          if (next !== lang) {
-            lang = next;
-            applyLang(lang);
-          }
-        })
-        .catch(() => {});
+      // Gate copy locked to English for this boutique version
+      applyLang("en");
 
       // Product background: 20 images, 2s each
       const fallbackImgs = [
