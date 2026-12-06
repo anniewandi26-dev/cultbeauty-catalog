@@ -525,20 +525,74 @@
     }
     .nav {
       display: none;
-      padding: 0 8px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 2px;
+      flex-direction: column;
+      gap: 0;
+      margin: 0 10px 12px;
+      padding: 10px 0 8px;
+      max-height: min(70vh, 520px);
+      overflow-y: auto;
+      background: #fffdf9;
+      border: 1px solid rgba(198,161,91,.35);
+      box-shadow: 0 12px 28px rgba(16,38,28,.12);
+      -webkit-overflow-scrolling: touch;
     }
     .nav.open { display: flex; }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav a {
-      font-size: 12px;
-      padding: 8px 10px;
-      white-space: nowrap;
-      flex: none;
+    .nav-group {
+      padding: 4px 12px 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .nav a:hover { text-decoration: underline; }
+    .nav-group:last-child { border-bottom: 0; }
+    .nav-label {
+      margin: 6px 2px 8px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .nav a,
+    .nav button.nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      padding: 11px 10px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .nav a:hover,
+    .nav button.nav-link:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
+    .nav .nav-link strong {
+      font-weight: 600;
+      color: var(--pine);
+    }
+    .nav .nav-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .nav-cats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .nav-cats a,
+    .nav-cats button {
+      justify-content: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
     .mobile-search {
       display: none;
       padding: 0 14px 12px;
@@ -550,6 +604,10 @@
       padding: 11px 12px;
       font: inherit;
       background: var(--surface);
+    }
+    .icon-btn.on {
+      background: var(--surface);
+      border-radius: 8px;
     }
 
     /* Product hero carousel — compact mobile */
@@ -1276,19 +1334,6 @@
       line-height: 1;
     }
     .bag-count:empty, .bag-count[data-count="0"] { display: none; }
-    .nav button {
-      flex: none;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 6px 10px;
-      font: inherit;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      margin: 4px 8px;
-    }
     .toast {
       position: fixed;
       left: 50%;
@@ -1679,22 +1724,56 @@
         <input id="headerSearch" type="search" placeholder="Search for a product or brand" />
       </form>
     </div>
-    <nav class="nav" id="mobileNav">
-      <a href="#shop">Christmas</a>
-      <a href="#shop">New &amp; Trending</a>
-      <a href="#shop">Brands</a>
-      <a href="#shop" data-cat="skincare">Skincare</a>
-      <a href="#shop" data-cat="skincare">Korean Skincare</a>
-      <a href="#shop" data-cat="makeup">Makeup</a>
-      <a href="#shop" data-cat="fragrance">Fragrance</a>
-      <a href="#shop" data-cat="haircare">Haircare</a>
-      <a href="#shop" data-cat="body">Bodycare &amp; Wellness</a>
-      <a href="#shop" data-cat="sale">Offers</a>
-      <a href="#shop" data-cat="conscious">VelvetAura Conscious</a>
-      <button type="button" data-open="vouchers">My Vouchers</button>
-      <a href="#luckySpin">Lucky Spin</a>
-      <a href="#shop">Culture</a>
-      <button type="button" data-open="locale" id="localeBtn" aria-label="Currency"><span class="flag" id="flagLabel">€</span> <span id="currencyLabel">EUR</span></button>
+    <nav class="nav" id="mobileNav" aria-label="Main menu">
+      <div class="nav-group">
+        <div class="nav-label">Account</div>
+        <button class="nav-link" type="button" data-open="account" id="menuAccountBtn">
+          <strong id="menuAccountLabel">Sign in / Register</strong>
+          <span class="nav-meta" id="menuAccountMeta">Holiday exclusives</span>
+        </button>
+        <button class="nav-link" type="button" data-open="vouchers">
+          <strong>My Vouchers</strong>
+          <span class="nav-meta">Spin prizes</span>
+        </button>
+        <button class="nav-link" type="button" data-open="bag">
+          <strong>My Bag</strong>
+          <span class="nav-meta" id="menuBagMeta">0 items</span>
+        </button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Festive</div>
+        <a href="#luckySpin"><strong>Lucky Spin</strong><span class="nav-meta">One chance</span></a>
+        <a href="#shop" data-cat="christmas"><strong>Christmas edit</strong><span class="nav-meta">Gifting</span></a>
+        <a href="#shop" data-cat="sale"><strong>Offers</strong><span class="nav-meta">FESTIVE20</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Shop</div>
+        <div class="nav-cats">
+          <a href="#shop" data-cat="skincare">Skincare</a>
+          <a href="#shop" data-cat="makeup">Makeup</a>
+          <a href="#shop" data-cat="fragrance">Fragrance</a>
+          <a href="#shop" data-cat="haircare">Haircare</a>
+          <a href="#shop" data-cat="body">Body</a>
+          <a href="#shop" data-cat="new">New</a>
+          <a href="#shop" data-cat="conscious">Conscious</a>
+          <a href="#shop" data-cat="all">Shop all</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">More</div>
+        <button class="nav-link" type="button" data-open="locale" id="localeBtn">
+          <strong>Currency</strong>
+          <span class="nav-meta"><span class="flag" id="flagLabel">€</span> <span id="currencyLabel">EUR</span></span>
+        </button>
+        <button class="nav-link" type="button" data-open="help">
+          <strong>Help Centre</strong>
+          <span class="nav-meta">FAQs</span>
+        </button>
+        <button class="nav-link" type="button" data-open="shipping">
+          <strong>Shipping</strong>
+          <span class="nav-meta">Free over €500</span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -2177,13 +2256,30 @@
       }
       return 0;
     }
+    function updateMenuAccount() {
+      const label = document.getElementById("menuAccountLabel");
+      const meta = document.getElementById("menuAccountMeta");
+      if (!label || !meta) return;
+      if (account?.email) {
+        label.textContent = "My Account";
+        meta.textContent = account.email;
+      } else {
+        label.textContent = "Sign in / Register";
+        meta.textContent = "Holiday exclusives";
+      }
+    }
     function updateBagCount() {
       const n = cartCount();
       bagCount.textContent = n ? String(n) : "";
       bagCount.dataset.count = String(n);
       document.querySelectorAll(".uspShip").forEach((el) => { el.textContent = locale.ship; });
-      document.getElementById("flagLabel").textContent = locale.flag;
-      document.getElementById("currencyLabel").textContent = locale.currency;
+      const flag = document.getElementById("flagLabel");
+      const cur = document.getElementById("currencyLabel");
+      if (flag) flag.textContent = locale.flag;
+      if (cur) cur.textContent = locale.currency;
+      const bagMeta = document.getElementById("menuBagMeta");
+      if (bagMeta) bagMeta.textContent = n === 1 ? "1 item" : n + " items";
+      updateMenuAccount();
     }
     function addToBag(sku, btn) {
       const p = productMap[String(sku)];
@@ -3110,9 +3206,9 @@
       el.addEventListener("click", (e) => {
         const id = el.getAttribute("data-cat");
         if (!id) return;
-        if (el.tagName === "BUTTON") e.preventDefault();
+        e.preventDefault();
         closePanel();
-        setCategory(id);
+        setCategory(id === "all" ? "all" : id);
         document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -3130,16 +3226,42 @@
 
     const mobileNav = document.getElementById("mobileNav");
     const mobileSearch = document.getElementById("mobileSearch");
-    document.getElementById("menuToggle").onclick = () => {
-      mobileNav.classList.toggle("open");
+    const menuToggle = document.getElementById("menuToggle");
+    function closeMobileMenu() {
+      mobileNav.classList.remove("open");
+      menuToggle.classList.remove("on");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+    function openMobileMenu() {
+      mobileNav.classList.add("open");
+      menuToggle.classList.add("on");
+      menuToggle.setAttribute("aria-expanded", "true");
       mobileSearch.classList.remove("open");
+      updateMenuAccount();
+    }
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-controls", "mobileNav");
+    menuToggle.onclick = () => {
+      if (mobileNav.classList.contains("open")) closeMobileMenu();
+      else openMobileMenu();
     };
     document.getElementById("searchToggle").onclick = () => {
       mobileSearch.classList.toggle("open");
-      mobileNav.classList.remove("open");
+      closeMobileMenu();
       if (mobileSearch.classList.contains("open")) document.getElementById("headerSearch").focus();
     };
-    mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileNav.classList.remove("open")));
+    mobileNav.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        window.setTimeout(closeMobileMenu, 0);
+      });
+    });
+    const luckyLink = mobileNav.querySelector('a[href="#luckySpin"]');
+    if (luckyLink) {
+      luckyLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("luckySpin").scrollIntoView({ behavior: "smooth" });
+      });
+    }
 
     window.goSearch = function (e) {
       e.preventDefault();
@@ -3147,23 +3269,10 @@
       page = 1;
       render();
       mobileSearch.classList.remove("open");
+      closeMobileMenu();
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
       return false;
     };
-
-    // Nav labels without data-cat still jump to matching chips when possible
-    document.querySelectorAll(".nav a").forEach((a) => {
-      if (a.hasAttribute("data-cat")) return;
-      a.addEventListener("click", (e) => {
-        const label = a.textContent.trim().toLowerCase();
-        const map = { christmas: "christmas", "new & trending": "new", brands: "all", offers: "sale", culture: "all" };
-        const id = map[label];
-        if (!id) return;
-        e.preventDefault();
-        setCategory(id);
-        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
-      });
-    });
 
     updateBagCount();
     render();
