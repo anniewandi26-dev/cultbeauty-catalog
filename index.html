@@ -1495,6 +1495,114 @@
       transform: translateX(0);
       pointer-events: auto;
     }
+    .drawer.is-product {
+      background:
+        radial-gradient(280px 180px at 100% 0%, rgba(198,40,55,.16), transparent 60%),
+        radial-gradient(260px 160px at 0% 30%, rgba(27,122,74,.14), transparent 58%),
+        linear-gradient(180deg, #fff1eb 0%, #f7faf5 45%, #fff8f4 100%);
+    }
+    .drawer.is-product .drawer-head {
+      background: linear-gradient(90deg, rgba(139,26,26,.95), rgba(15,90,54,.95));
+      border-bottom: 1px solid rgba(212,175,55,.4);
+      color: #fff;
+    }
+    .drawer.is-product .drawer-head h2 { color: #fff; }
+    .drawer.is-product .drawer-close {
+      background: rgba(255,255,255,.18);
+      color: #fff;
+    }
+    .drawer.is-product .drawer-body {
+      background: transparent;
+    }
+    .drawer.is-product .drawer-foot {
+      background: linear-gradient(180deg, rgba(255,248,244,.92), #fff1eb);
+      border-top: 1px solid rgba(198,40,55,.18);
+    }
+    .pd-brandbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(212,175,55,.45);
+      background: linear-gradient(135deg, rgba(198,40,55,.1), rgba(27,122,74,.1));
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--berry);
+    }
+    .pd-brandbar span { color: var(--holly); letter-spacing: .08em; }
+    .pd-shot {
+      margin: 0 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(198,40,55,.18);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(80,20,30,.08);
+      position: relative;
+    }
+    .pd-shot::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #c62828, #d4af37, #1b7a4a);
+    }
+    .pd-shot img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      background: #f7f3ef;
+    }
+    .pd-eyebrow {
+      margin: 0 0 4px;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--holly);
+      font-weight: 700;
+    }
+    .pd-title {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pd-price {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--berry);
+    }
+    .pd-price .rrp {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .pd-meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .pd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 16px;
+    }
+    .pd-tags span {
+      font-size: 11px;
+      padding: 5px 8px;
+      border: 1px solid rgba(27,122,74,.25);
+      background: rgba(27,122,74,.08);
+      color: var(--holly);
+      font-weight: 600;
+    }
     .drawer-head {
       display: flex;
       align-items: center;
@@ -1579,8 +1687,12 @@
       font-weight: 700;
       letter-spacing: .06em;
     }
-    .primary-btn { width: 100%; background: var(--ink); color: #fff; }
-    .primary-btn:hover { background: #3a2b36; }
+    .primary-btn { width: 100%; background: linear-gradient(135deg, #c62828, #0f5a36); color: #fff; }
+    .primary-btn:hover { filter: brightness(1.05); }
+    .drawer.is-product .primary-btn {
+      background: linear-gradient(135deg, #c62828 0%, #9b1c1c 45%, #0f5a36 100%);
+      letter-spacing: .08em;
+    }
     .secondary-btn { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--ink); margin-top: 8px; }
     .field { margin: 0 0 12px; }
     .field label { display: block; font-size: 12px; margin-bottom: 6px; }
@@ -2660,10 +2772,14 @@
     const productMap = Object.create(null);
     function ingestCatalog(data) {
       catalog = data || { products: [] };
+      catalog.source = "https://anniewandi26-dev.github.io/cultbeauty-catalog/";
+      catalog.note = "VelvetAura Beauty festive catalog.";
       allProducts = catalog.products || [];
       for (const key of Object.keys(productMap)) delete productMap[key];
       for (let i = 0; i < allProducts.length; i++) {
         const p = allProducts[i];
+        // Never send shoppers to Cult Beauty — keep images only
+        if (p && p.url) p.url = "#product-" + String(p.sku);
         productMap[String(p.sku)] = p;
       }
     }
@@ -3101,17 +3217,20 @@
       if (typeof clearPaymentTimers === "function") clearPaymentTimers();
       if (checkoutStep === 4 || checkoutStep === 5) checkoutStep = 3;
       activePanel = null;
-      drawer.classList.remove("open");
+      activeProductSku = null;
+      drawer.classList.remove("open", "is-product");
       drawer.setAttribute("aria-hidden", "true");
       unlockPageScroll();
       window.scrollTo(0, lockScrollY || 0);
     }
+    let activeProductSku = null;
     function openPanel(name) {
       activePanel = name;
       lockScrollY = window.scrollY || window.pageYOffset || 0;
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("open"));
       drawer.classList.add("open");
+      drawer.classList.toggle("is-product", name === "product");
       drawer.setAttribute("aria-hidden", "false");
       appShell.classList.add("locked");
       document.body.style.overflow = "hidden";
@@ -3124,7 +3243,48 @@
       else if (name === "vouchers") renderVouchers();
       else if (name === "ask") renderAsk();
       else if (name === "locale") renderLocale();
+      else if (name === "product") renderProductDetail();
       else renderInfo(name);
+    }
+    function openProduct(sku) {
+      activeProductSku = String(sku || "");
+      openPanel("product");
+    }
+    function renderProductDetail() {
+      const p = productMap[activeProductSku];
+      if (!p) {
+        drawerTitle.textContent = "Product";
+        drawerBody.innerHTML = '<div class="cart-empty"><p>Product unavailable</p><button class="primary-btn" type="button" id="pdBack">BACK TO SHOP</button></div>';
+        document.getElementById("pdBack").onclick = closePanel;
+        return;
+      }
+      const brand = (p.brand || "").replace(/^shop\s+/i, "") || "VelvetAura Edit";
+      const labelMap = {
+        skincare: "Skincare", makeup: "Makeup", fragrance: "Fragrance", haircare: "Haircare",
+        body: "Body", new: "New", sale: "Sale", conscious: "Clean Beauty", christmas: "Gifting", other: "Other"
+      };
+      const cats = (p.categories || []).map((c) => '<span>' + escapeHtml(labelMap[c] || c) + "</span>").join("");
+      drawerTitle.textContent = "VelvetAura Beauty";
+      drawerBody.innerHTML =
+        '<div class="pd-brandbar">VelvetAura Beauty <span>Merry Christmas</span></div>' +
+        '<div class="pd-shot"><img referrerpolicy="no-referrer" decoding="async" src="' + (p.image || "") + '" alt="' + escapeHtml(p.name || "") + '" /></div>' +
+        '<p class="pd-eyebrow">' + escapeHtml(brand) + "</p>" +
+        '<h3 class="pd-title">' + escapeHtml(p.name || p.sku) + "</h3>" +
+        '<div class="pd-price">' +
+          (p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "") +
+          '<span class="now">' + money(p.price) + "</span>" +
+        "</div>" +
+        '<p class="pd-meta">Festive boutique exclusive · curated by VelvetAura Beauty. Enjoy 20% off when you spend €500+ with code FESTIVE20.</p>' +
+        (cats ? '<div class="pd-tags">' + cats + "</div>" : "") +
+        '<p class="pd-meta">SKU ' + escapeHtml(String(p.sku)) + "</p>";
+      drawerFoot.hidden = false;
+      drawerFoot.innerHTML =
+        '<button class="primary-btn" type="button" id="pdAdd">ADD TO BAG</button>' +
+        '<button class="secondary-btn" type="button" id="pdBack" style="width:100%;margin-top:8px">CONTINUE SHOPPING</button>';
+      document.getElementById("pdAdd").onclick = () => {
+        addToBag(String(p.sku), document.getElementById("pdAdd"));
+      };
+      document.getElementById("pdBack").onclick = closePanel;
     }
 
     function hasFreeDeliveryPromo() {
@@ -3929,13 +4089,14 @@
         const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
         const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
         const brand = (p.brand || "").replace(/^shop\s+/i, "");
+        const sku = escapeHtml(String(p.sku));
         return '<article>' +
-          '<a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + image + badge + "</a>" +
+          '<a class="shot" href="#product-' + sku + '" data-product="' + sku + '">' + image + badge + "</a>" +
           '<div class="card-body">' +
-          '<h3 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h3>" +
+          '<h3 class="name"><a href="#product-' + sku + '" data-product="' + sku + '">' + escapeHtml(p.name || p.sku) + "</a></h3>" +
           '<div class="price">' + rrp + '<span class="now">' + money(p.price) + "</span></div>" +
           '<div class="sub">' + escapeHtml(brand || "\u00a0") + "</div>" +
-          '<button class="atb" type="button" data-add="' + p.sku + '">ADD TO BAG</button>' +
+          '<button class="atb" type="button" data-add="' + sku + '">ADD TO BAG</button>' +
           "</div></article>";
       }).join("");
       prevBtn.disabled = page <= 1;
@@ -3943,6 +4104,12 @@
       pageLabel.textContent = rows.length ? page + " / " + pages : "";
     }
     grid.addEventListener("click", (e) => {
+      const prod = e.target.closest("[data-product]");
+      if (prod && grid.contains(prod)) {
+        e.preventDefault();
+        openProduct(prod.getAttribute("data-product"));
+        return;
+      }
       const btn = e.target.closest("[data-add]");
       if (!btn || !grid.contains(btn)) return;
       addToBag(btn.getAttribute("data-add"), btn);
