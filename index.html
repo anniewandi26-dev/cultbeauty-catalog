@@ -41,12 +41,36 @@
       max-width: 390px;
       width: 100%;
       margin: 0 auto;
-      background: var(--bg);
+      background:
+        radial-gradient(520px 220px at 50% -40px, rgba(198,161,91,.18), transparent 60%),
+        radial-gradient(280px 180px at 0% 12%, rgba(155,45,60,.08), transparent 55%),
+        radial-gradient(280px 180px at 100% 18%, rgba(31,77,56,.1), transparent 55%),
+        linear-gradient(180deg, #fff8ef 0%, #fffdf9 28%, #f7faf7 100%);
       min-height: 100vh;
       min-height: 100dvh;
       position: relative;
       overflow-x: hidden;
       border-radius: 0;
+    }
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,255,255,.75), transparent),
+        radial-gradient(2px 2px at 46% 12%, rgba(232,197,106,.85), transparent),
+        radial-gradient(1.5px 1.5px at 63% 36%, rgba(255,255,255,.7), transparent),
+        radial-gradient(2px 2px at 78% 22%, rgba(255,255,255,.85), transparent),
+        radial-gradient(1.5px 1.5px at 88% 48%, rgba(232,197,106,.7), transparent);
+      animation: snow-drift 14s linear infinite;
+      opacity: .55;
+    }
+    @keyframes snow-drift {
+      from { transform: translateY(-8px); }
+      to { transform: translateY(28px); }
     }
     .app.locked {
       position: fixed;
@@ -113,10 +137,12 @@
       position: relative;
       z-index: 2;
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(198,161,91,.35);
       background:
-        radial-gradient(420px 160px at 50% 0%, rgba(198,161,91,.16), transparent 70%),
-        linear-gradient(180deg, #fffdf9 0%, #f3f7f4 100%);
+        radial-gradient(320px 140px at 18% 80%, rgba(155,45,60,.14), transparent 65%),
+        radial-gradient(320px 140px at 82% 80%, rgba(31,77,56,.16), transparent 65%),
+        radial-gradient(420px 160px at 50% 0%, rgba(198,161,91,.24), transparent 70%),
+        linear-gradient(180deg, #1a3328 0%, #243f32 38%, #fff8ef 38.2%, #fffdf9 100%);
     }
     .festive-offer .fx {
       position: absolute;
@@ -134,9 +160,10 @@
         linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat,
         linear-gradient(45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%),
         linear-gradient(-45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%);
-      color: rgba(255,255,255,.9);
+      color: rgba(255,255,255,.95);
       animation: flake-fall linear infinite;
-      filter: drop-shadow(0 0 4px rgba(255,255,255,.35));
+      filter: drop-shadow(0 0 5px rgba(255,255,255,.45));
+      z-index: 3;
     }
     .festive-offer .flake:nth-child(1) { left: 8%; animation-duration: 7s; animation-delay: 0s; width: 11px; height: 11px; }
     .festive-offer .flake:nth-child(2) { left: 22%; animation-duration: 9s; animation-delay: -2s; width: 7px; height: 7px; }
@@ -176,11 +203,8 @@
       border-radius: 2px;
       background: var(--gold);
     }
-    .festive-offer .ornament { display: none; }
-    .festive-offer .gift { display: none; }
-    .festive-offer .sparkle { display: none; }
-    .festive-offer .ornament.red { left: 10%; background: radial-gradient(circle at 35% 30%, #ff7a86, #9b2d3c); }
-    .festive-offer .ornament.gold { right: 10%; left: auto; background: radial-gradient(circle at 35% 30%, #f0d58a, #c6a15b); animation-delay: -.8s; }
+    .festive-offer .ornament.red { left: 10%; top: 46%; background: radial-gradient(circle at 35% 30%, #ff7a86, #9b2d3c); }
+    .festive-offer .ornament.gold { right: 10%; left: auto; top: 48%; background: radial-gradient(circle at 35% 30%, #f0d58a, #c6a15b); animation-delay: -.8s; }
     .festive-offer .ornament.green { left: 78%; top: 64%; background: radial-gradient(circle at 35% 30%, #7dcea0, #1f4d38); animation-delay: -1.4s; width: 14px; height: 17px; }
     @keyframes ornament-sway {
       0%, 100% { transform: rotate(-8deg) translateY(0); }
@@ -233,20 +257,26 @@
     .promo {
       position: relative;
       z-index: 1;
-      background: linear-gradient(90deg, #7f1f2d 0%, #9b2d3c 40%, #c6a15b 100%);
-      background-size: 200% 100%;
+      background: linear-gradient(90deg, #7f1f2d 0%, #9b2d3c 35%, #c6a15b 55%, #9b2d3c 75%, #7f1f2d 100%);
+      background-size: 220% 100%;
       color: #fff;
       text-align: center;
-      padding: 8px 10px;
+      padding: 9px 10px;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       display: block;
       width: 100%;
       border: 0;
       cursor: pointer;
-      text-shadow: 0 1px 0 rgba(0,0,0,.2);
+      text-shadow: 0 1px 0 rgba(0,0,0,.25);
+      animation: promo-shine 5.5s ease-in-out infinite;
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,.15);
+    }
+    @keyframes promo-shine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
     .xmas-tree, .santa {
@@ -254,70 +284,97 @@
       z-index: 2;
       pointer-events: none;
       overflow: visible;
+      filter: drop-shadow(0 4px 8px rgba(16,38,28,.18));
     }
     .xmas-tree {
       left: 4px;
       bottom: 6px;
-      width: 44px;
-      height: 58px;
+      width: 48px;
+      height: 62px;
       transform-origin: 50% 100%;
+      animation: tree-sway 3.6s ease-in-out infinite;
     }
     .santa {
       right: 2px;
       bottom: 4px;
-      width: 48px;
-      height: 60px;
+      width: 52px;
+      height: 64px;
+      animation: santa-bob 2.8s ease-in-out infinite;
+    }
+    .xmas-tree .bulb { animation: bulb-twinkle 1.6s ease-in-out infinite; }
+    .xmas-tree .bulb.b2 { animation-delay: .4s; }
+    .xmas-tree .bulb.b3 { animation-delay: .8s; }
+    .xmas-tree .bulb.b4 { animation-delay: 1.1s; }
+    .xmas-tree .star { animation: star-glow 2s ease-in-out infinite; transform-origin: 36px 15px; }
+    @keyframes tree-sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes santa-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes bulb-twinkle {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+    @keyframes star-glow {
+      0%, 100% { filter: drop-shadow(0 0 1px rgba(232,197,106,.4)); }
+      50% { filter: drop-shadow(0 0 6px rgba(232,197,106,.95)); }
     }
 
     .festive-banner {
       position: relative;
       z-index: 1;
       display: grid;
-      gap: 2px;
-      padding: 8px 54px 10px;
+      gap: 3px;
+      padding: 14px 56px 16px;
       text-align: center;
       align-content: center;
       background: transparent;
     }
     .festive-banner .eyebrow {
       margin: 0;
-      font-size: 9px;
-      letter-spacing: .14em;
+      font-size: 10px;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
+      color: #e8c56a;
+      font-weight: 700;
       background: none;
       border: 0;
       padding: 0;
+      text-shadow: 0 1px 0 rgba(0,0,0,.25);
     }
     .festive-banner h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--pine);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fffdf9;
       position: relative;
       z-index: 2;
+      text-shadow: 0 2px 10px rgba(0,0,0,.22);
     }
     .festive-banner p {
       margin: 0;
-      font-size: 11px;
-      line-height: 1.3;
-      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(255,253,249,.86);
     }
     .festive-banner .deal {
-      margin: 2px auto 0;
+      margin: 6px auto 0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 9px;
-      border: 1px solid rgba(198,161,91,.55);
-      background: rgba(255,253,249,.85);
+      padding: 6px 11px;
+      border: 1px solid rgba(232,197,106,.7);
+      background: rgba(255,253,249,.95);
       color: var(--promo);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: .04em;
+      box-shadow: 0 6px 14px rgba(16,38,28,.16);
     }
     .festive-banner .deal span {
       color: var(--pine);
@@ -329,25 +386,43 @@
       z-index: 3;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: #10261c;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 10px 10px 7px;
+      background: linear-gradient(180deg, #0c1f17 0%, #143024 100%);
       overflow: hidden;
       border-radius: 0;
+      box-shadow: inset 0 -1px 0 rgba(232,197,106,.2);
     }
     .lights span {
-      width: 6px;
-      height: 6px;
+      position: relative;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex: 1;
-      max-width: 8px;
-      opacity: .9;
+      max-width: 10px;
+      opacity: .95;
+      animation: light-twinkle 1.8s ease-in-out infinite;
+      box-shadow: 0 0 6px currentColor;
     }
-    .lights span:nth-child(4n+1) { background: #e8c56a; }
-    .lights span:nth-child(4n+2) { background: #ff6b6b; }
-    .lights span:nth-child(4n+3) { background: #7dcea0; }
-    .lights span:nth-child(4n+4) { background: #85c1e9; }
+    .lights span::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 1.5px;
+      height: 7px;
+      margin-left: -.75px;
+      background: rgba(232,197,106,.55);
+    }
+    .lights span:nth-child(4n+1) { background: #e8c56a; color: #e8c56a; animation-delay: 0s; }
+    .lights span:nth-child(4n+2) { background: #ff6b6b; color: #ff6b6b; animation-delay: .25s; }
+    .lights span:nth-child(4n+3) { background: #7dcea0; color: #7dcea0; animation-delay: .5s; }
+    .lights span:nth-child(4n+4) { background: #85c1e9; color: #85c1e9; animation-delay: .75s; }
+    @keyframes light-twinkle {
+      0%, 100% { opacity: .45; transform: scale(.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
 
     /* Header - mobile first */
     .header {
@@ -675,6 +750,10 @@
       box-sizing: border-box;
       overflow-x: hidden;
     }
+    .section {
+      position: relative;
+      z-index: 2;
+    }
     .section h2 {
       margin: 0 0 10px;
       font-size: 11px;
@@ -686,6 +765,34 @@
     .section h2::before {
       content: "✦ ";
       color: var(--gold);
+    }
+    .spin-section {
+      background:
+        radial-gradient(220px 120px at 50% 0%, rgba(155,45,60,.1), transparent 70%),
+        linear-gradient(180deg, rgba(31,77,56,.06), transparent 55%);
+      border-block: 1px solid rgba(198,161,91,.28);
+      margin-inline: -16px;
+      padding-inline: 16px;
+      padding-block: 6px 14px;
+    }
+    .xmas-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 10px;
+      color: var(--promo);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .xmas-ribbon::before,
+    .xmas-ribbon::after {
+      content: "";
+      height: 1px;
+      width: 42px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
     .section-head {
       display: flex;
@@ -797,7 +904,6 @@
     }
 
     /* Lucky spin wheel */
-    .spin-section { padding-bottom: 8px; }
     .spin-stage {
       position: relative;
       width: min(300px, 86vw);
@@ -1410,14 +1516,40 @@
 
     footer {
       margin-top: 48px;
-      background: linear-gradient(180deg, #1f4d38 0%, #10261c 100%);
+      background:
+        radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,.55), transparent),
+        radial-gradient(2px 2px at 72% 30%, rgba(232,197,106,.55), transparent),
+        radial-gradient(1.5px 1.5px at 40% 58%, rgba(255,255,255,.4), transparent),
+        linear-gradient(180deg, #1f4d38 0%, #10261c 100%);
       color: #fff;
       padding: 40px 24px 28px;
       position: relative;
       z-index: 2;
+      border-top: 3px solid rgba(232,197,106,.45);
+    }
+    footer::before {
+      content: "✦ Season's greetings from VelvetAura ✦";
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: #e8c56a;
+      margin-bottom: 18px;
+      font-weight: 600;
     }
     @media (prefers-reduced-motion: reduce) {
-      .usp-track { animation: none !important; }
+      .usp-track,
+      .promo,
+      .lights span,
+      .app::before,
+      .festive-offer .flake,
+      .festive-offer .ornament,
+      .festive-offer .gift,
+      .festive-offer .sparkle,
+      .xmas-tree,
+      .santa,
+      .xmas-tree .bulb,
+      .xmas-tree .star { animation: none !important; }
     }
     .foot {
       margin: 0 auto;
@@ -1463,6 +1595,7 @@
   <div class="app">
   <div class="lights" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
   <div class="usp" aria-label="Promotions">
     <div class="usp-track" id="uspTrack">
@@ -1480,6 +1613,13 @@
   </div>
   <div class="festive-offer">
     <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €200+</button>
+    <div class="fx" aria-hidden="true">
+      <span class="flake"></span><span class="flake"></span><span class="flake"></span><span class="flake"></span>
+      <span class="flake"></span><span class="flake"></span><span class="flake"></span>
+      <span class="ornament red"></span><span class="ornament gold"></span><span class="ornament green"></span>
+      <span class="gift left"></span><span class="gift right"></span>
+      <span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span>
+    </div>
     <div class="festive-banner">
       <svg class="xmas-tree" viewBox="0 0 72 96" aria-hidden="true">
         <polygon class="star" points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#e8c56a"/>
@@ -1575,6 +1715,7 @@
   </div>
 
   <section class="section spin-section" id="luckySpin">
+    <div class="xmas-ribbon">Merry &amp; bright</div>
     <div class="section-head">
       <h2>Festive lucky spin</h2>
       <button class="linkish" type="button" data-open="vouchers">My vouchers</button>
@@ -1593,6 +1734,7 @@
   </section>
 
   <section class="section">
+    <div class="xmas-ribbon">Under the tree</div>
     <div class="section-head">
       <h2>Luxury picks</h2>
       <button class="linkish" type="button" id="luxHigh" data-jump-shop>€150+</button>
@@ -1610,6 +1752,7 @@
   </section>
 
   <section class="section" id="shop">
+    <div class="xmas-ribbon">Holiday edit</div>
     <div class="catalog-head">
       <div>
         <h2 style="margin-bottom:6px">Shop all festive finds</h2>
