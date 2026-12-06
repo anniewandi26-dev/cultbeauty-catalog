@@ -705,34 +705,60 @@
       padding: 0;
       white-space: nowrap;
     }
+    .pick-wrap {
+      position: relative;
+      margin: 0 -4px;
+    }
     .pick-rail {
       display: flex;
+      align-items: stretch;
       gap: 10px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 2px 2px 6px;
-      margin: 0 -12px;
-      padding-left: 12px;
-      padding-right: 12px;
+      scroll-behavior: smooth;
+      padding: 2px 8px 8px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .pick-rail::-webkit-scrollbar { display: none; }
+    .pick-nav {
+      position: absolute;
+      top: 38%;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255,253,249,.94);
+      color: var(--pine);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16,38,28,.12);
+      padding: 0;
+    }
+    .pick-nav svg { width: 14px; height: 14px; }
+    .pick-nav.prev { left: 0; }
+    .pick-nav.next { right: 0; }
     .pick-card {
-      flex: 0 0 46%;
-      max-width: 180px;
+      flex: 0 0 calc(50% - 5px);
+      max-width: none;
       scroll-snap-align: start;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 12px;
       overflow: hidden;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 278px;
     }
     .pick-card .shot {
       aspect-ratio: 1;
       background: var(--surface);
       display: block;
       overflow: hidden;
+      flex: none;
     }
     .pick-card img {
       width: 100%;
@@ -742,11 +768,16 @@
     }
     .pick-card .body {
       padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
     }
     .pick-card .name {
-      margin: 0 0 4px;
+      margin: 0;
       font-size: 12px;
       line-height: 1.3;
+      height: 2.6em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -756,10 +787,11 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--pine);
-      margin-bottom: 8px;
+      margin: 6px 0 8px;
+      min-height: 1.2em;
     }
     .pick-card .atb {
-      margin-top: 0;
+      margin-top: auto;
       padding: 8px 6px;
       font-size: 10px;
     }
@@ -957,58 +989,109 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 10px;
+      gap: 14px 10px;
       width: 100%;
       max-width: 100%;
       box-sizing: border-box;
+      align-items: stretch;
     }
     .grid > article {
       min-width: 0;
       max-width: 100%;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      height: 100%;
     }
-    article .shot {
-      aspect-ratio: 1;
+    .grid > article .shot {
+      position: relative;
+      aspect-ratio: 1 / 1;
       background: var(--surface);
       display: block;
       width: 100%;
       overflow: hidden;
+      flex: none;
     }
-    article img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .grid > article img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .grid > article .card-body {
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
     .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
       display: inline-block;
-      margin-top: 8px;
+      margin: 0;
       font-size: 10px;
       border: 1px solid var(--gold);
+      background: rgba(255,253,249,.92);
       color: var(--usp);
       padding: 2px 6px;
       letter-spacing: 0.04em;
-      max-width: 100%;
-    }
-    .name {
-      margin: 8px 0 6px;
-      font-size: 13px;
-      line-height: 1.35;
-      font-weight: 500;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-    .name a {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .price { font-size: 13px; }
-    .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
-    .now { font-weight: 600; }
-    .sub {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 4px;
+      max-width: calc(100% - 16px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .grid > article .name {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 500;
+      height: 2.6em;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .grid > article .name a {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 100%;
+    }
+    .grid > article .price {
+      font-size: 13px;
+      margin-top: 6px;
+      min-height: 1.25em;
+    }
+    .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+    .now { font-weight: 600; }
+    .grid > article .sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+      min-height: 1.2em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .grid > article .atb {
+      margin-top: auto;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
     }
     .atb {
       margin-top: 10px;
@@ -1471,7 +1554,15 @@
       <button class="linkish" type="button" id="luxHigh" data-jump-shop>€150+</button>
     </div>
     <p class="meta" style="margin:-4px 0 10px">Clear, larger gifts worth opening first.</p>
-    <div class="pick-rail" id="pickRail"></div>
+    <div class="pick-wrap">
+      <button class="pick-nav prev" type="button" id="pickPrev" aria-label="Previous luxury picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="pick-rail" id="pickRail"></div>
+      <button class="pick-nav next" type="button" id="pickNext" aria-label="Next luxury picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
   </section>
 
   <section class="section" id="shop">
@@ -2708,6 +2799,13 @@
       ).join("") || '<p class="meta">Luxury picks loading…</p>';
     }
     renderPickRail();
+    function scrollPickRail(dir) {
+      const card = pickRail.querySelector(".pick-card");
+      const step = card ? card.getBoundingClientRect().width + 10 : pickRail.clientWidth * 0.5;
+      pickRail.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+    document.getElementById("pickPrev").onclick = () => scrollPickRail(-1);
+    document.getElementById("pickNext").onclick = () => scrollPickRail(1);
     pickRail.addEventListener("click", (e) => {
       const addBtn = e.target.closest("[data-add]");
       if (addBtn && pickRail.contains(addBtn)) {
@@ -2770,16 +2868,14 @@
         const badge = p.badge ? '<div class="badge">' + escapeHtml(p.badge) + "</div>" : "";
         const rrp = p.rrp && p.rrp !== p.price ? '<span class="rrp">' + money(p.rrp) + "</span>" : "";
         const brand = (p.brand || "").replace(/^shop\s+/i, "");
-        const stars = p.rating ? '<div class="sub">' + p.rating + " / 5" + (p.reviews ? " · " + p.reviews : "") + "</div>" : "";
         return '<article>' +
-          '<a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + image + "</a>" +
-          badge +
+          '<a class="shot" href="' + p.url + '" target="_blank" rel="noreferrer">' + image + badge + "</a>" +
+          '<div class="card-body">' +
           '<h3 class="name"><a href="' + p.url + '" target="_blank" rel="noreferrer">' + escapeHtml(p.name || p.sku) + "</a></h3>" +
           '<div class="price">' + rrp + '<span class="now">' + money(p.price) + "</span></div>" +
-          (brand ? '<div class="sub">' + escapeHtml(brand) + "</div>" : "") +
-          stars +
+          '<div class="sub">' + escapeHtml(brand || "\u00a0") + "</div>" +
           '<button class="atb" type="button" data-add="' + p.sku + '">ADD TO BAG</button>' +
-          "</article>";
+          "</div></article>";
       }).join("");
       prevBtn.disabled = page <= 1;
       nextBtn.disabled = page >= pages;
