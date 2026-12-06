@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1a2e24" />
+  <meta name="theme-color" content="#8b1a1a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>VelvetAura Beauty | A Velvet Christmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,15 +13,17 @@
     :root {
       --ink: #1a241f;
       --muted: #5f6b64;
-      --line: #e4ebe6;
+      --line: #e8ddd8;
       --usp: #143024;
-      --promo: #9b2d3c;
-      --bg: #fffdf9;
-      --surface: #f3f7f4;
-      --accent: #9b2d3c;
-      --gold: #c6a15b;
-      --pine: #1f4d38;
+      --promo: #c62828;
+      --bg: #fff8f4;
+      --surface: #f6f3ee;
+      --accent: #c62828;
+      --gold: #d4af37;
+      --pine: #1b7a4a;
       --success: #2f6b4f;
+      --berry: #9b1c1c;
+      --holly: #0f5a36;
       --max: 1440px;
     }
     * { box-sizing: border-box; }
@@ -31,9 +33,10 @@
       font-family: Outfit, "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(900px 480px at 8% -8%, rgba(198,161,91,.28), transparent 55%),
-        radial-gradient(800px 520px at 100% 0%, rgba(155,45,60,.22), transparent 52%),
-        linear-gradient(165deg, #1f3a2e 0%, #2a4a3a 40%, #1a2e24 100%);
+        radial-gradient(780px 420px at 0% 0%, rgba(198,40,55,.45), transparent 55%),
+        radial-gradient(720px 480px at 100% 8%, rgba(20,120,70,.42), transparent 52%),
+        radial-gradient(640px 420px at 50% 100%, rgba(160,30,45,.28), transparent 55%),
+        linear-gradient(168deg, #1a0c10 0%, #0d2a1c 42%, #1c0e12 100%);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -42,10 +45,12 @@
       width: 100%;
       margin: 0 auto;
       background:
-        radial-gradient(520px 220px at 50% -40px, rgba(198,161,91,.18), transparent 60%),
-        radial-gradient(280px 180px at 0% 12%, rgba(155,45,60,.08), transparent 55%),
-        radial-gradient(280px 180px at 100% 18%, rgba(31,77,56,.1), transparent 55%),
-        linear-gradient(180deg, #fff8ef 0%, #fffdf9 28%, #f7faf7 100%);
+        radial-gradient(420px 260px at 100% 8%, rgba(198,40,55,.16), transparent 58%),
+        radial-gradient(380px 240px at 0% 22%, rgba(20,120,70,.14), transparent 55%),
+        radial-gradient(460px 280px at 80% 48%, rgba(198,40,55,.1), transparent 60%),
+        radial-gradient(420px 260px at 10% 72%, rgba(20,120,70,.12), transparent 58%),
+        radial-gradient(500px 300px at 50% 100%, rgba(198,40,55,.08), transparent 60%),
+        linear-gradient(180deg, #fff1eb 0%, #f7faf5 32%, #fff6f2 58%, #f3f8f3 78%, #fff8f4 100%);
       min-height: 100vh;
       min-height: 100dvh;
       position: relative;
@@ -60,12 +65,105 @@
       z-index: 1;
       background-image:
         radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9), transparent),
-        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,255,255,.75), transparent),
-        radial-gradient(2px 2px at 46% 12%, rgba(232,197,106,.85), transparent),
-        radial-gradient(1.5px 1.5px at 63% 36%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,120,130,.55), transparent),
+        radial-gradient(2px 2px at 46% 12%, rgba(212,175,55,.85), transparent),
+        radial-gradient(1.5px 1.5px at 63% 36%, rgba(80,180,120,.55), transparent),
         radial-gradient(2px 2px at 78% 22%, rgba(255,255,255,.85), transparent),
-        radial-gradient(1.5px 1.5px at 88% 48%, rgba(232,197,106,.7), transparent);
-      opacity: .45;
+        radial-gradient(1.5px 1.5px at 88% 48%, rgba(212,175,55,.7), transparent),
+        radial-gradient(1.5px 1.5px at 18% 68%, rgba(255,255,255,.7), transparent),
+        radial-gradient(2px 2px at 72% 78%, rgba(198,40,55,.45), transparent);
+      opacity: .55;
+    }
+    .app::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: .22;
+      background:
+        repeating-linear-gradient(
+          -18deg,
+          transparent 0 14px,
+          rgba(198,40,55,.035) 14px 15px,
+          transparent 15px 28px,
+          rgba(27,122,74,.035) 28px 29px
+        );
+    }
+    .page-xmas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .page-xmas .flake {
+      position: absolute;
+      top: -8%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 0 6px rgba(255,255,255,.4);
+      animation: page-flake linear infinite;
+    }
+    .page-xmas .flake:nth-child(1) { left: 6%; animation-duration: 14s; animation-delay: 0s; }
+    .page-xmas .flake:nth-child(2) { left: 18%; animation-duration: 18s; animation-delay: -3s; width: 4px; height: 4px; }
+    .page-xmas .flake:nth-child(3) { left: 34%; animation-duration: 12s; animation-delay: -6s; }
+    .page-xmas .flake:nth-child(4) { left: 52%; animation-duration: 16s; animation-delay: -2s; width: 5px; height: 5px; }
+    .page-xmas .flake:nth-child(5) { left: 68%; animation-duration: 13s; animation-delay: -8s; }
+    .page-xmas .flake:nth-child(6) { left: 82%; animation-duration: 17s; animation-delay: -4s; width: 4px; height: 4px; }
+    .page-xmas .flake:nth-child(7) { left: 92%; animation-duration: 15s; animation-delay: -1s; }
+    .page-xmas .flake:nth-child(8) { left: 44%; animation-duration: 19s; animation-delay: -10s; width: 5px; height: 5px; }
+    @keyframes page-flake {
+      0% { transform: translate3d(0,-4%,0); opacity: 0; }
+      12% { opacity: .8; }
+      100% { transform: translate3d(12px, 110vh, 0); opacity: 0; }
+    }
+    .page-xmas .side-tree,
+    .page-xmas .side-santa {
+      position: absolute;
+      opacity: .55;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.12));
+    }
+    .page-xmas .side-tree {
+      width: 42px;
+      left: -2px;
+      top: 58%;
+      animation: page-sway 4s ease-in-out infinite;
+    }
+    .page-xmas .side-tree.t2 {
+      left: auto;
+      right: -4px;
+      top: 78%;
+      width: 36px;
+      animation-delay: -1.4s;
+    }
+    .page-xmas .side-santa {
+      width: 48px;
+      right: -6px;
+      top: 42%;
+      animation: page-bob 3.2s ease-in-out infinite;
+    }
+    .page-xmas .side-santa.s2 {
+      left: -8px;
+      right: auto;
+      top: 88%;
+      width: 40px;
+      transform: scaleX(-1);
+      animation-name: page-bob-flip;
+    }
+    @keyframes page-sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes page-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes page-bob-flip {
+      0%, 100% { transform: scaleX(-1) translateY(0); }
+      50% { transform: scaleX(-1) translateY(-8px); }
     }
     html, body {
       overscroll-behavior-y: contain;
@@ -92,7 +190,7 @@
 
     /* USP marquee */
     .usp {
-      background: linear-gradient(90deg, #10261c 0%, #1a3c2c 50%, #10261c 100%);
+      background: linear-gradient(90deg, #8b1a1a 0%, #0f5a36 35%, #c62828 65%, #0f5a36 100%);
       color: #fff;
       padding: 7px 0;
       font-size: 11px;
@@ -139,12 +237,12 @@
       position: relative;
       z-index: 2;
       overflow: hidden;
-      border-bottom: 1px solid rgba(198,161,91,.35);
+      border-bottom: 1px solid rgba(212,175,55,.4);
       background:
-        radial-gradient(320px 140px at 18% 80%, rgba(155,45,60,.14), transparent 65%),
-        radial-gradient(320px 140px at 82% 80%, rgba(31,77,56,.16), transparent 65%),
-        radial-gradient(420px 160px at 50% 0%, rgba(198,161,91,.24), transparent 70%),
-        linear-gradient(180deg, #1a3328 0%, #243f32 38%, #fff8ef 38.2%, #fffdf9 100%);
+        radial-gradient(320px 140px at 18% 80%, rgba(198,40,55,.22), transparent 65%),
+        radial-gradient(320px 140px at 82% 80%, rgba(27,122,74,.22), transparent 65%),
+        radial-gradient(420px 160px at 50% 0%, rgba(212,175,55,.28), transparent 70%),
+        linear-gradient(180deg, #1a0c10 0%, #0f3d28 36%, #fff1eb 36.2%, #fff8f4 100%);
     }
     .festive-offer .fx {
       position: absolute;
@@ -391,10 +489,10 @@
       align-items: flex-end;
       gap: 4px;
       padding: 10px 10px 7px;
-      background: linear-gradient(180deg, #0c1f17 0%, #143024 100%);
+      background: linear-gradient(90deg, #6e1218 0%, #0f3d28 50%, #6e1218 100%);
       overflow: hidden;
       border-radius: 0;
-      box-shadow: inset 0 -1px 0 rgba(232,197,106,.2);
+      box-shadow: inset 0 -1px 0 rgba(212,175,55,.28);
     }
     .lights span {
       position: relative;
@@ -428,8 +526,8 @@
 
     /* Header - mobile first */
     .header {
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,253,249,.94);
+      border-bottom: 1px solid rgba(198,40,55,.12);
+      background: linear-gradient(180deg, rgba(255,248,244,.96), rgba(247,250,245,.94));
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -439,7 +537,7 @@
       content: "";
       display: block;
       height: 3px;
-      background: linear-gradient(90deg, var(--pine), var(--gold), var(--promo), var(--gold), var(--pine));
+      background: linear-gradient(90deg, var(--berry), var(--gold), var(--pine), var(--gold), var(--berry));
     }
     .header-row {
       padding: 14px 10px;
@@ -619,7 +717,10 @@
       padding: 6px 10px 4px;
       display: flex;
       justify-content: center;
-      background: #fffdf9;
+      background:
+        radial-gradient(180px 80px at 0% 50%, rgba(198,40,55,.08), transparent 70%),
+        radial-gradient(180px 80px at 100% 50%, rgba(27,122,74,.08), transparent 70%),
+        transparent;
     }
     .hero {
       position: relative;
@@ -828,9 +929,10 @@
     }
     .spin-section {
       background:
-        radial-gradient(220px 120px at 50% 0%, rgba(155,45,60,.1), transparent 70%),
-        linear-gradient(180deg, rgba(31,77,56,.06), transparent 55%);
-      border-block: 1px solid rgba(198,161,91,.28);
+        radial-gradient(240px 140px at 20% 0%, rgba(198,40,55,.14), transparent 70%),
+        radial-gradient(240px 140px at 80% 100%, rgba(27,122,74,.14), transparent 70%),
+        linear-gradient(180deg, rgba(255,241,235,.7), rgba(243,248,243,.85));
+      border-block: 1px solid rgba(212,175,55,.35);
       margin-inline: -12px;
       padding-inline: 12px;
       padding-block: 6px 14px;
@@ -2259,6 +2361,57 @@
     </div>
   </div>
   <div class="app">
+  <div class="page-xmas" aria-hidden="true">
+    <span class="flake"></span><span class="flake"></span><span class="flake"></span><span class="flake"></span>
+    <span class="flake"></span><span class="flake"></span><span class="flake"></span><span class="flake"></span>
+    <svg class="side-tree" viewBox="0 0 72 96">
+      <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#d4af37"/>
+      <polygon points="36,18 58,42 14,42" fill="#1b7a4a"/>
+      <polygon points="36,32 62,58 10,58" fill="#0f5a36"/>
+      <polygon points="36,48 66,78 6,78" fill="#0a4028"/>
+      <rect x="32" y="78" width="8" height="12" rx="1" fill="#6b4a2f"/>
+      <circle cx="28" cy="38" r="2.4" fill="#e53935"/>
+      <circle cx="46" cy="48" r="2.4" fill="#d4af37"/>
+      <circle cx="24" cy="62" r="2.4" fill="#fff"/>
+      <circle cx="50" cy="68" r="2.4" fill="#e53935"/>
+    </svg>
+    <svg class="side-tree t2" viewBox="0 0 72 96">
+      <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#d4af37"/>
+      <polygon points="36,18 56,40 16,40" fill="#2e9d62"/>
+      <polygon points="36,30 60,56 12,56" fill="#1b7a4a"/>
+      <polygon points="36,46 64,76 8,76" fill="#0f5a36"/>
+      <rect x="32" y="76" width="8" height="12" rx="1" fill="#6b4a2f"/>
+      <circle cx="30" cy="36" r="2.2" fill="#e53935"/>
+      <circle cx="44" cy="50" r="2.2" fill="#d4af37"/>
+      <circle cx="26" cy="60" r="2.2" fill="#fff"/>
+    </svg>
+    <svg class="side-santa" viewBox="0 0 78 98">
+      <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+      <circle cx="62" cy="58" r="4" fill="#d4af37"/>
+      <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+      <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+      <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+      <circle cx="48" cy="24" r="5" fill="#fff"/>
+      <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+      <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+      <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+      <rect x="30" y="58" width="20" height="8" rx="2" fill="#d4af37"/>
+      <path d="M28 86h24v6H28z" fill="#1e1520"/>
+    </svg>
+    <svg class="side-santa s2" viewBox="0 0 78 98">
+      <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+      <circle cx="62" cy="58" r="4" fill="#d4af37"/>
+      <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+      <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+      <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+      <circle cx="48" cy="24" r="5" fill="#fff"/>
+      <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+      <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+      <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+      <rect x="30" y="58" width="20" height="8" rx="2" fill="#d4af37"/>
+      <path d="M28 86h24v6H28z" fill="#1e1520"/>
+    </svg>
+  </div>
   <div class="lights" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span><span></span>
