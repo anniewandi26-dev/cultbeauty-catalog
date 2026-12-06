@@ -1599,7 +1599,7 @@
   </div>
   <div class="usp" aria-label="Promotions">
     <div class="usp-track" id="uspTrack">
-      <button type="button" data-open="shipping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg><span class="uspShip">FREE Standard Delivery over €200</span></button>
+      <button type="button" data-open="shipping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 10H6L3 7z"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 7l-1-3"/></svg><span class="uspShip">FREE Standard Delivery over €500</span></button>
       <span class="usp-dot" aria-hidden="true"></span>
       <button type="button" data-cat="christmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>Shop the Christmas edit</button>
       <span class="usp-dot" aria-hidden="true"></span>
@@ -1839,10 +1839,11 @@
   <script src="data/products.js"></script>
   <script>
     const locales = [
-      { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €200" },
-      { id: "gbp", flag: "£", currency: "GBP", symbol: "£", rate: 0.86, language: "English", ship: "FREE Standard Delivery over £170" },
-      { id: "usd", flag: "$", currency: "USD", symbol: "$", rate: 1.08, language: "English", ship: "FREE Standard Delivery over $215" }
+      { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €500" },
+      { id: "gbp", flag: "£", currency: "GBP", symbol: "£", rate: 0.86, language: "English", ship: "FREE Standard Delivery over £430" },
+      { id: "usd", flag: "$", currency: "USD", symbol: "$", rate: 1.08, language: "English", ship: "FREE Standard Delivery over $540" }
     ];
+    const FREE_SHIP_MIN = 500;
 
     const catalog = window.CATALOG;
     const allProducts = catalog?.products || [];
@@ -2273,7 +2274,7 @@
       if (hasFreeDeliveryPromo()) return 0;
       if (checkoutDraft.delivery === "express") return 12;
       if (checkoutDraft.delivery === "next") return 18;
-      return subtotal >= 200 ? 0 : 5.95;
+      return subtotal >= FREE_SHIP_MIN ? 0 : 5.95;
     }
     function orderTotals() {
       const subtotal = cartSubtotal();
@@ -2399,7 +2400,7 @@
       if (checkoutStep === 2) {
         drawerBody.innerHTML = stepsHtml +
           '<div class="pay-list" id="deliveryList">' +
-          '<label class="' + (checkoutDraft.delivery === "standard" ? "on" : "") + '"><input type="radio" name="delivery" value="standard"' + (checkoutDraft.delivery === "standard" ? " checked" : "") + ' /><span><strong>Standard</strong><div class="sub">' + (totals.subtotal >= 200 ? "FREE over €200" : money(5.95) + " · 3–5 days") + "</div></span></label>" +
+          '<label class="' + (checkoutDraft.delivery === "standard" ? "on" : "") + '"><input type="radio" name="delivery" value="standard"' + (checkoutDraft.delivery === "standard" ? " checked" : "") + ' /><span><strong>Standard</strong><div class="sub">' + (totals.subtotal >= FREE_SHIP_MIN ? "FREE over " + money(FREE_SHIP_MIN) : money(5.95) + " · 3–5 days") + "</div></span></label>" +
           '<label class="' + (checkoutDraft.delivery === "express" ? "on" : "") + '"><input type="radio" name="delivery" value="express"' + (checkoutDraft.delivery === "express" ? " checked" : "") + ' /><span><strong>Express</strong><div class="sub">' + money(12) + " · 1–2 days</div></span></label>" +
           '<label class="' + (checkoutDraft.delivery === "next" ? "on" : "") + '"><input type="radio" name="delivery" value="next"' + (checkoutDraft.delivery === "next" ? " checked" : "") + ' /><span><strong>Next Day</strong><div class="sub">' + money(18) + " · order before 2pm</div></span></label>" +
           "</div>";
