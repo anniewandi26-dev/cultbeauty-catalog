@@ -1603,7 +1603,7 @@
       <span class="usp-dot" aria-hidden="true"></span>
       <button type="button" data-cat="christmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>Shop the Christmas edit</button>
       <span class="usp-dot" aria-hidden="true"></span>
-      <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Festive 20% off over €200</button>
+      <button type="button" data-action="apply-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>Festive 20% off over €500</button>
       <span class="usp-dot" aria-hidden="true"></span>
       <button type="button" data-open="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Sign up for holiday exclusives</button>
       <span class="usp-dot" aria-hidden="true"></span>
@@ -1612,7 +1612,7 @@
     </div>
   </div>
   <div class="festive-offer">
-    <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €200+</button>
+    <button class="promo" type="button" data-action="apply-promo">A Velvet Christmas — 20% OFF when you spend €500+</button>
     <div class="fx" aria-hidden="true">
       <span class="flake"></span><span class="flake"></span><span class="flake"></span><span class="flake"></span>
       <span class="flake"></span><span class="flake"></span><span class="flake"></span>
@@ -1650,7 +1650,7 @@
       <p class="eyebrow">Season of glow</p>
       <h1>A Velvet Christmas</h1>
       <p>Gifts, glow and fragrance for the festive season.</p>
-      <div class="deal">20% OFF <span>on orders €200+</span></div>
+      <div class="deal">20% OFF <span>on orders €500+</span></div>
     </div>
   </div>
 
@@ -2040,7 +2040,7 @@
         return sum + (p?.price || 0) * i.qty;
       }, 0);
     }
-    const FESTIVE_MIN = 200;
+    const FESTIVE_MIN = 500;
     const FESTIVE_RATE = 0.2;
     function normalizeEmail(email) {
       return String(email || "").trim().toLowerCase();
@@ -2213,7 +2213,7 @@
       if (code === "FESTIVE20" || code === "FIRST15" || code === "") {
         promo = "FESTIVE20";
         localStorage.setItem("velvetaura-promo", promo);
-        toast("Festive 20% off unlocked — spend €200+");
+        toast("Festive 20% off unlocked — spend €500+");
         if (activePanel === "bag") openPanel("bag");
         return true;
       }
@@ -2673,7 +2673,7 @@
         else if (/make ?up|lip|mascara|blush/.test(qLower)) { reply = "Makeup picks are in the Makeup category. Want glow or party glam?"; cat = "makeup"; }
         else if (/perfume|fragrance|scent/.test(qLower)) { reply = "Explore Fragrance for discovery sets and signature scents."; cat = "fragrance"; }
         else if (/gift|christmas|advent/.test(qLower)) { reply = "Gift sets and holiday edits live under Christmas / Gifting."; cat = "christmas"; }
-        else if (/discount|sale|first15|festive20|promo|christmas/.test(qLower)) { reply = "Use code FESTIVE20 for 20% off when your bag totals €200 or more."; }
+        else if (/discount|sale|first15|festive20|promo|christmas/.test(qLower)) { reply = "Use code FESTIVE20 for 20% off when your bag totals €500 or more."; }
         log.innerHTML += '<div class="bubble bot">' + escapeHtml(reply) + "</div>";
         log.scrollTop = log.scrollHeight;
         if (/first15|festive20|promo|discount/.test(qLower)) applyPromo("FESTIVE20");
@@ -2709,14 +2709,14 @@
     const infoCopy = {
       shipping: ["Shipping", "Orders over the free-delivery threshold ship for free with standard delivery. International timings vary by destination."],
       returns: ["Returns", "Most unused items can be returned within 30 days. Opened cosmetics may be excluded for hygiene reasons."],
-      help: ["Help Centre", "Search products above, use Ask VelvetAura for recommendations, or open your bag to apply promo code FESTIVE20 for 20% off over €200."],
+      help: ["Help Centre", "Search products above, use Ask VelvetAura for recommendations, or open your bag to apply promo code FESTIVE20 for 20% off over €500."],
       contact: ["Contact Us", "Email support@urbanchicbeauty.com and we will get back within 1–2 working days."],
       about: ["About Us", "VelvetAura Beauty curates the now, new and next in skincare, makeup, fragrance and more."],
       status: ["Status Points", "Earn points on every order when signed in. 120 welcome points are added to new accounts."],
       terms: ["Terms & Conditions", "Demo storefront for browsing and bagging products. No real payment is processed."],
       privacy: ["Privacy Policy", "Account email and bag contents are stored only in your browser (localStorage)."],
       cookies: ["Cookie Policy", "This demo uses localStorage for bag, account and locale preferences."],
-      student: ["Student Discounts", "Students can browse the Offers category. Promo FESTIVE20 gives 20% off when you spend €200 or more."],
+      student: ["Student Discounts", "Students can browse the Offers category. Promo FESTIVE20 gives 20% off when you spend €500 or more."],
       refer: ["Refer A Friend", "Share VelvetAura Beauty with a friend. Demo referral credit can be simulated after signup."],
       affiliates: ["Affiliates", "Affiliate programme coming soon. For now, explore the full catalog below."]
     };
