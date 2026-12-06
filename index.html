@@ -3314,27 +3314,28 @@
       applyLang("en");
 
       // Product background: 20 images, 2s each
+      // Curated cosmetics only (lipstick, perfume, cream, serum, makeup — no devices)
       const fallbackImgs = [
-        "https://static.thcdn.com/productimg/960/960/12585831-1054897188001833.jpg",
-        "https://static.thcdn.com/productimg/960/960/13921428-2064998511977448.jpg",
-        "https://static.thcdn.com/productimg/960/960/11307245-1394912054812788.jpg",
-        "https://static.thcdn.com/productimg/original/17900609-4275370014690634.jpg",
-        "https://static.thcdn.com/productimg/960/960/11289609-5844892774874727.jpg",
-        "https://static.thcdn.com/productimg/960/960/11647840-1484918614298756.jpg",
-        "https://static.thcdn.com/productimg/960/960/12015288-1154900122472774.jpg",
-        "https://static.thcdn.com/productimg/960/960/12664555-1834897188022788.jpg",
-        "https://static.thcdn.com/productimg/960/960/11289096-1474892774894651.jpg",
-        "https://static.thcdn.com/productimg/960/960/11370303-1074892774914814.jpg",
-        "https://static.thcdn.com/productimg/960/960/11841875-1414912054832921.jpg",
-        "https://static.thcdn.com/productimg/960/960/12407657-1834897187981922.jpg",
-        "https://static.thcdn.com/productimg/960/960/12905726-1054897188041655.jpg",
-        "https://static.thcdn.com/productimg/960/960/11289112-5844892774924988.jpg",
-        "https://static.thcdn.com/productimg/960/960/11647866-1484918614308821.jpg",
-        "https://static.thcdn.com/productimg/960/960/12015274-1154900122462711.jpg",
-        "https://static.thcdn.com/productimg/960/960/12664548-1834897188012722.jpg",
-        "https://static.thcdn.com/productimg/960/960/11289617-5844892774884799.jpg",
-        "https://static.thcdn.com/productimg/960/960/11841868-1414912054822855.jpg",
-        "https://static.thcdn.com/productimg/960/960/12407664-1834897187991988.jpg"
+        "https://static.thcdn.com/productimg/original/14989855-2205250509621793.jpg",
+        "https://static.thcdn.com/productimg/original/18007529-1475367371174415.jpg",
+        "https://static.thcdn.com/productimg/original/15764021-1365214219620727.jpg",
+        "https://static.thcdn.com/productimg/original/15555660-1815257497273558.jpg",
+        "https://static.thcdn.com/productimg/original/13657702-1565256172850574.jpg",
+        "https://static.thcdn.com/productimg/original/13148153-1725281037944677.jpg",
+        "https://static.thcdn.com/productimg/original/17789957-4515332343553594.jpg",
+        "https://static.thcdn.com/productimg/original/14889263-1715172948474243.jpg",
+        "https://static.thcdn.com/productimg/original/12546036-2005172942980973.jpg",
+        "https://static.thcdn.com/productimg/original/14703954-5265069527815954.jpg",
+        "https://static.thcdn.com/productimg/original/14897820-2005172948599508.jpg",
+        "https://static.thcdn.com/productimg/original/15925766-1295366598218667.jpg",
+        "https://static.thcdn.com/productimg/original/15449651-1835178653233611.jpg",
+        "https://static.thcdn.com/productimg/original/15925767-1535223008937957.jpg",
+        "https://static.thcdn.com/productimg/original/13753690-1924946480648337.jpg",
+        "https://static.thcdn.com/productimg/original/13941366-1254985835263520.jpg",
+        "https://static.thcdn.com/productimg/original/15897308-2105248951501902.jpg",
+        "https://static.thcdn.com/productimg/original/14292070-1075233131056208.jpg",
+        "https://static.thcdn.com/productimg/original/13903725-1145346357653505.jpg",
+        "https://static.thcdn.com/productimg/original/11286346-1355177913236835.jpg"
       ];
       const bg = document.getElementById("sgBg");
       let slides = fallbackImgs.slice(0, 20);
@@ -3357,14 +3358,9 @@
         imgs[idx].classList.add("on");
       }, 2000);
 
-      // When catalog loads later, refresh carousel with real boutique products
-      window.refreshSafariGateBg = function (products) {
-        const urls = (products || [])
-          .filter((p) => p && p.image && Number(p.price) >= 80)
-          .sort((a, b) => Number(b.price) - Number(a.price))
-          .slice(0, 20)
-          .map((p) => p.image);
-        if (urls.length >= 8) paintBg(urls);
+      // Keep the hand-picked cosmetics set (do not replace with lasers / LED devices)
+      window.refreshSafariGateBg = function () {
+        paintBg(fallbackImgs);
       };
 
       function copyLink() {
