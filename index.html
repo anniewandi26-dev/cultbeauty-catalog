@@ -1895,42 +1895,244 @@
     }
     .ad-loading {
       display: none;
-      margin-top: 16px;
+      margin-top: 4px;
       text-align: center;
     }
-    .ad-cover.is-loading .ad-enter { display: none; }
+    .ad-cover.is-loading .ad-enter,
+    .ad-cover.is-loading .ad-note,
+    .ad-cover.is-loading .ad-product,
+    .ad-cover.is-loading .ad-dots,
+    .ad-cover.is-loading .ad-deal,
+    .ad-cover.is-loading .ad-sub { display: none; }
     .ad-cover.is-loading .ad-loading { display: block; }
-    .ad-cover.is-loading .ad-note { display: none; }
-    .ad-spinner {
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 12px;
-      border: 3px solid rgba(255,255,255,.2);
-      border-top-color: #e53935;
-      border-right-color: #2e9d62;
-      border-radius: 50%;
-      animation: ad-spin .85s linear infinite;
+    .ad-cover.is-loading .ad-card {
+      border-color: rgba(255,213,106,.55);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)),
+        linear-gradient(160deg, rgba(160,25,40,.72), rgba(10,70,45,.72));
+      padding-top: 18px;
+      padding-bottom: 22px;
     }
-    @keyframes ad-spin { to { transform: rotate(360deg); } }
+    .ad-cover.is-loading .ad-card h1 {
+      font-size: clamp(28px, 8vw, 36px);
+      margin-bottom: 4px;
+    }
+    .ad-cover.is-loading {
+      background:
+        radial-gradient(520px 300px at 50% 20%, rgba(220,50,60,.55), transparent 60%),
+        radial-gradient(420px 320px at 15% 85%, rgba(25,130,80,.5), transparent 55%),
+        radial-gradient(420px 320px at 85% 80%, rgba(190,35,50,.45), transparent 55%),
+        linear-gradient(168deg, #220810 0%, #0a2e1c 40%, #1a0c12 100%);
+    }
+    .ad-cover.is-loading .ad-deco.santa {
+      top: 64px;
+      width: 86px;
+      animation: ad-sleigh 1.8s ease-in-out infinite;
+    }
+    .ad-cover.is-loading .ad-deco.santa-l {
+      top: 70px;
+      width: 70px;
+    }
+    .ad-cover.is-loading .ad-deco.tree-l,
+    .ad-cover.is-loading .ad-deco.tree-r {
+      bottom: 72px;
+      width: 72px;
+    }
+    .ad-cover.is-loading .ad-snow span {
+      animation-duration: 6s;
+    }
+    @keyframes ad-sleigh {
+      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+      50% { transform: translate(-6px, -10px) rotate(3deg); }
+    }
+    .ad-load-stage {
+      position: relative;
+      width: min(240px, 86%);
+      height: 150px;
+      margin: 10px auto 14px;
+    }
+    .ad-gift {
+      position: absolute;
+      left: 50%;
+      top: 42px;
+      width: 88px;
+      height: 78px;
+      margin-left: -44px;
+      transform-origin: 50% 100%;
+      animation: ad-gift-bounce 1.2s ease-in-out infinite;
+    }
+    .ad-gift .box {
+      position: absolute;
+      left: 8px;
+      bottom: 0;
+      width: 72px;
+      height: 48px;
+      border-radius: 4px 4px 6px 6px;
+      background: linear-gradient(145deg, #e53935, #9b1c1c);
+      box-shadow: 0 8px 18px rgba(0,0,0,.35);
+    }
+    .ad-gift .box::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      margin-left: -7px;
+      background: #ffd56a;
+    }
+    .ad-gift .lid {
+      position: absolute;
+      left: 2px;
+      top: 14px;
+      width: 84px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #ef5350, #c62828);
+      box-shadow: 0 4px 10px rgba(0,0,0,.25);
+      transform-origin: 12% 80%;
+      animation: ad-lid-open 2.4s ease-in-out infinite;
+    }
+    .ad-gift .lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      margin-left: -7px;
+      background: #ffd56a;
+    }
+    .ad-gift .bow {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      width: 28px;
+      height: 18px;
+      margin-left: -14px;
+      z-index: 2;
+    }
+    .ad-gift .bow::before,
+    .ad-gift .bow::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 16px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd56a;
+    }
+    .ad-gift .bow::before { left: -2px; }
+    .ad-gift .bow::after { right: -2px; }
+    .ad-gift .glow {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,213,106,.9), transparent 70%);
+      animation: ad-glow 1.4s ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes ad-gift-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes ad-lid-open {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      40%, 60% { transform: rotate(-28deg) translateY(-10px); }
+    }
+    @keyframes ad-glow {
+      0%, 100% { opacity: .35; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .ad-load-mini {
+      position: absolute;
+      bottom: 8px;
+      width: 46px;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
+    }
+    .ad-load-mini.tree {
+      left: 4px;
+      animation: ad-sway 2.8s ease-in-out infinite;
+    }
+    .ad-load-mini.santa {
+      right: 2px;
+      width: 42px;
+      animation: ad-bob 1.6s ease-in-out infinite;
+    }
+    .ad-lights {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin: 0 auto 12px;
+      height: 18px;
+    }
+    .ad-lights i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      box-shadow: none;
+      transition: background .2s, box-shadow .2s, transform .2s;
+    }
+    .ad-lights i.on:nth-child(3n+1) {
+      background: #e53935;
+      box-shadow: 0 0 10px #e53935;
+      transform: scale(1.15);
+    }
+    .ad-lights i.on:nth-child(3n+2) {
+      background: #ffd56a;
+      box-shadow: 0 0 10px #ffd56a;
+      transform: scale(1.15);
+    }
+    .ad-lights i.on:nth-child(3n) {
+      background: #2e9d62;
+      box-shadow: 0 0 10px #2e9d62;
+      transform: scale(1.15);
+    }
     .ad-loading p {
       margin: 0;
-      font-size: 13px;
-      color: rgba(255,253,249,.9);
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    .ad-loading .ad-countdown {
+      margin: 6px 0 0;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #ffd56a;
+      font-weight: 700;
     }
     .ad-loading .ad-bar {
-      margin: 12px auto 0;
+      margin: 14px auto 0;
       width: min(220px, 80%);
-      height: 4px;
-      background: rgba(255,255,255,.15);
+      height: 8px;
+      background: rgba(0,0,0,.28);
       overflow: hidden;
       border-radius: 99px;
+      border: 1px solid rgba(255,213,106,.35);
+      position: relative;
     }
     .ad-loading .ad-bar > i {
       display: block;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #e53935, #ffd56a, #2e9d62);
+      background: linear-gradient(90deg, #e53935 0%, #ffd56a 50%, #2e9d62 100%);
+      background-size: 200% 100%;
+      animation: ad-bar-shine 1.4s linear infinite;
       transition: width 10s linear;
+      border-radius: 99px;
+    }
+    @keyframes ad-bar-shine {
+      0% { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
     }
     .ad-cover.is-loading .ad-bar > i { width: 100%; }
     body.ad-locked {
@@ -2014,8 +2216,43 @@
       <div class="ad-deal">20% OFF · orders €500+</div>
       <button class="ad-enter" type="button" id="adEnter">Enter the boutique</button>
       <div class="ad-loading" id="adLoading" aria-live="polite">
-        <div class="ad-spinner" aria-hidden="true"></div>
+        <div class="ad-load-stage" aria-hidden="true">
+          <svg class="ad-load-mini tree" viewBox="0 0 72 96">
+            <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#ffd56a"/>
+            <polygon points="36,18 58,42 14,42" fill="#1f8a52"/>
+            <polygon points="36,32 62,58 10,58" fill="#187246"/>
+            <polygon points="36,48 66,78 6,78" fill="#0f5a36"/>
+            <rect x="32" y="78" width="8" height="12" rx="1" fill="#6b4a2f"/>
+            <circle cx="28" cy="38" r="2.4" fill="#e53935"/>
+            <circle cx="46" cy="48" r="2.4" fill="#ffd56a"/>
+            <circle cx="24" cy="62" r="2.4" fill="#fff"/>
+            <circle cx="50" cy="68" r="2.4" fill="#e53935"/>
+          </svg>
+          <div class="ad-gift">
+            <span class="glow"></span>
+            <span class="lid"></span>
+            <span class="bow"></span>
+            <span class="box"></span>
+          </div>
+          <svg class="ad-load-mini santa" viewBox="0 0 78 98">
+            <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+            <circle cx="62" cy="58" r="4" fill="#ffd56a"/>
+            <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+            <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+            <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+            <circle cx="48" cy="24" r="5" fill="#fff"/>
+            <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+            <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+            <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+            <rect x="30" y="58" width="20" height="8" rx="2" fill="#ffd56a"/>
+            <path d="M28 86h24v6H28z" fill="#1e1520"/>
+          </svg>
+        </div>
+        <div class="ad-lights" id="adLights" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
         <p id="adLoadText">Preparing your Velvet Christmas…</p>
+        <p class="ad-countdown" id="adCountdown">10s to the boutique</p>
         <div class="ad-bar" aria-hidden="true"><i id="adBarFill"></i></div>
       </div>
       <p class="ad-note">Tap to unwrap the festive edit</p>
@@ -3691,19 +3928,25 @@
       }
 
       const msgs = [
-        "Preparing your Velvet Christmas…",
-        "Warming the festive lights…",
-        "Unwrapping luxury edits…",
-        "Almost ready…"
+        "Santa is packing your glow edit…",
+        "Lighting the Christmas tree…",
+        "Unwrapping festive luxury…",
+        "Almost at the boutique…"
       ];
+      const lights = [...(document.getElementById("adLights")?.children || [])];
+      const countdownEl = document.getElementById("adCountdown");
       let msgTimer = null;
+      let tickTimer = null;
       enterBtn.onclick = () => {
         if (cover.classList.contains("is-loading")) return;
         clearInterval(rotateTimer);
         cover.classList.add("is-loading");
         enterBtn.disabled = true;
         let i = 0;
+        let left = 10;
         loadText.textContent = msgs[0];
+        if (countdownEl) countdownEl.textContent = left + "s to the boutique";
+        lights.forEach((bulb) => bulb.classList.remove("on"));
         const bar = document.getElementById("adBarFill");
         if (bar) {
           bar.style.transition = "none";
@@ -3716,9 +3959,20 @@
           i = Math.min(i + 1, msgs.length - 1);
           loadText.textContent = msgs[i];
         }, 2500);
+        tickTimer = setInterval(() => {
+          left = Math.max(0, left - 1);
+          if (countdownEl) countdownEl.textContent = left + "s to the boutique";
+          const lit = Math.min(lights.length, Math.ceil(((10 - left) / 10) * lights.length));
+          lights.forEach((bulb, idx) => bulb.classList.toggle("on", idx < lit));
+        }, 1000);
+        // light first bulb immediately
+        if (lights[0]) lights[0].classList.add("on");
         setTimeout(() => {
           clearInterval(msgTimer);
-          loadText.textContent = "Welcome in";
+          clearInterval(tickTimer);
+          lights.forEach((bulb) => bulb.classList.add("on"));
+          if (countdownEl) countdownEl.textContent = "Welcome in";
+          loadText.textContent = "Merry Christmas — doors open";
           cover.classList.add("is-leaving");
           document.body.classList.remove("ad-locked");
           unlockPageScroll();
