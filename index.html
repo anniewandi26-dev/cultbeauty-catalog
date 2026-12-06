@@ -2146,7 +2146,7 @@
       }
       drawerTitle.textContent = "Checkout";
       const totals = orderTotals();
-      const steps = ["Shipping", "Delivery", "Payment", "Review"];
+      const steps = ["Shipping", "Delivery", "Payment", "Done"];
       const stepsHtml = '<div class="checkout-steps">' + steps.map((s, i) =>
         '<span class="' + (checkoutStep === i + 1 ? "on" : "") + '">' + (i + 1) + ". " + s + "</span>"
       ).join("") + "</div>";
@@ -2239,13 +2239,12 @@
             '<div class="field"><label>Name on card</label><input id="cardName" required value="' + escapeHtml(checkoutDraft.cardName) + '" /></div>' +
             '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
             '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
-            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>' +
-            '<p class="sub">Demo checkout only — no real charge is made.</p>'
-            : '<p class="sub">You will confirm ' + pays.find((p) => p.id === checkoutDraft.payment).label + " on the next step. Demo only — no real charge.</p>");
+            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>'
+            : '<p class="sub">Tap PAY below to complete with ' + pays.find((p) => p.id === checkoutDraft.payment).label + ".</p>");
         drawerFoot.hidden = false;
         drawerFoot.innerHTML =
           '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
-          '<button class="primary-btn" type="button" id="coNext">REVIEW ORDER</button>';
+          '<button class="primary-btn" type="button" id="placeOrder">PAY ' + money(totals.total) + "</button>";
         drawerBody.querySelectorAll("input[name=payment]").forEach((input) => {
           input.onchange = () => {
             checkoutDraft.payment = input.value;
@@ -2254,7 +2253,7 @@
           };
         });
         document.getElementById("coBack").onclick = () => { checkoutStep = 2; openPanel("checkout"); };
-        document.getElementById("coNext").onclick = () => {
+        document.getElementById("placeOrder").onclick = () => {
           if (checkoutDraft.payment === "card") {
             const name = document.getElementById("cardName");
             const num = document.getElementById("cardNumber");
@@ -2270,13 +2269,12 @@
             checkoutDraft.cardCvc = cvc.value.trim();
             saveCheckoutDraft();
           }
-          checkoutStep = 4;
-          openPanel("checkout");
+          completeCheckoutPayment(totals);
         };
         return;
       }
 
-      // step 4 review
+      // step 4 review (optional summary before pay)
       const payLabel = ({ card: "Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
       const shipLabel = ({ standard: "Standard", express: "Express", next: "Next Day" })[checkoutDraft.delivery] || "Standard";
       drawerBody.innerHTML = stepsHtml +
@@ -2297,47 +2295,49 @@
         '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
         '<button class="primary-btn" type="button" id="placeOrder">PAY ' + money(totals.total) + "</button>";
       document.getElementById("coBack").onclick = () => { checkoutStep = 3; openPanel("checkout"); };
-      document.getElementById("placeOrder").onclick = () => {
-        const orderId = "VA" + Date.now().toString().slice(-8);
-        const order = {
-          id: orderId,
-          at: new Date().toISOString(),
-          email: checkoutDraft.email,
-          items: cart.map((i) => ({ sku: i.sku, qty: i.qty, price: productMap[i.sku]?.price || 0, name: productMap[i.sku]?.name || i.sku })),
-          totals: totals,
-          delivery: checkoutDraft.delivery,
-          payment: checkoutDraft.payment,
-          address: {
-            fullName: displayShipName(checkoutDraft),
-            firstName: checkoutDraft.firstName,
-            lastName: checkoutDraft.lastName,
-            address1: checkoutDraft.address1,
-            address2: checkoutDraft.address2,
-            city: checkoutDraft.city,
-            state: checkoutDraft.state,
-            postcode: checkoutDraft.postcode,
-            country: checkoutDraft.country,
-            dialCode: checkoutDraft.dialCode,
-            phone: checkoutDraft.phone,
-            email: checkoutDraft.email
-          }
-        };
-        saveOrder(order);
-        cart = [];
-        saveCart();
-        checkoutStep = 5;
-        drawerTitle.textContent = "Order confirmed";
-        drawerBody.innerHTML =
-          '<div class="order-box"><strong>Thank you!</strong><br>Order <strong>' + orderId + "</strong> is confirmed.<br>" +
-          "A receipt will be sent to " + escapeHtml(checkoutDraft.email) + ".<br>" +
-          "Paid with " + payLabel + " · " + money(totals.total) + ".</div>" +
-          '<p class="sub">This is a demo checkout. No real payment was taken.</p>';
-        drawerFoot.hidden = false;
-        drawerFoot.innerHTML = '<button class="primary-btn" type="button" id="coDone">CONTINUE SHOPPING</button>';
-        document.getElementById("coDone").onclick = () => { checkoutStep = 1; closePanel(); };
-        toast("Payment successful · " + orderId);
-        updateBagCount();
+      document.getElementById("placeOrder").onclick = () => completeCheckoutPayment(totals);
+    }
+
+    function completeCheckoutPayment(totals) {
+      const payLabel = ({ card: "Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
+      const orderId = "VA" + Date.now().toString().slice(-8);
+      const order = {
+        id: orderId,
+        at: new Date().toISOString(),
+        email: checkoutDraft.email,
+        items: cart.map((i) => ({ sku: i.sku, qty: i.qty, price: productMap[i.sku]?.price || 0, name: productMap[i.sku]?.name || i.sku })),
+        totals: totals,
+        delivery: checkoutDraft.delivery,
+        payment: checkoutDraft.payment,
+        address: {
+          fullName: displayShipName(checkoutDraft),
+          firstName: checkoutDraft.firstName,
+          lastName: checkoutDraft.lastName,
+          address1: checkoutDraft.address1,
+          address2: checkoutDraft.address2,
+          city: checkoutDraft.city,
+          state: checkoutDraft.state,
+          postcode: checkoutDraft.postcode,
+          country: checkoutDraft.country,
+          dialCode: checkoutDraft.dialCode,
+          phone: checkoutDraft.phone,
+          email: checkoutDraft.email
+        }
       };
+      saveOrder(order);
+      cart = [];
+      saveCart();
+      checkoutStep = 5;
+      drawerTitle.textContent = "Order confirmed";
+      drawerBody.innerHTML =
+        '<div class="order-box"><strong>Thank you!</strong><br>Order <strong>' + orderId + "</strong> is confirmed.<br>" +
+        "A receipt will be sent to " + escapeHtml(checkoutDraft.email) + ".<br>" +
+        "Paid with " + payLabel + " · " + money(totals.total) + ".</div>";
+      drawerFoot.hidden = false;
+      drawerFoot.innerHTML = '<button class="primary-btn" type="button" id="coDone">CONTINUE SHOPPING</button>';
+      document.getElementById("coDone").onclick = () => { checkoutStep = 1; closePanel(); };
+      toast("Payment successful · " + orderId);
+      updateBagCount();
     }
 
     function renderAccount() {
