@@ -27,7 +27,7 @@
       --max: 1440px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
     body {
       margin: 0;
       font-family: Outfit, "Segoe UI", sans-serif;
@@ -38,6 +38,8 @@
         radial-gradient(640px 420px at 50% 100%, rgba(160,30,45,.28), transparent 55%),
         linear-gradient(168deg, #1a0c10 0%, #0d2a1c 42%, #1c0e12 100%);
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       overflow-x: hidden;
     }
     .app {
@@ -45,50 +47,16 @@
       width: 100%;
       margin: 0 auto;
       background:
-        radial-gradient(420px 260px at 100% 8%, rgba(198,40,55,.16), transparent 58%),
-        radial-gradient(380px 240px at 0% 22%, rgba(20,120,70,.14), transparent 55%),
-        radial-gradient(460px 280px at 80% 48%, rgba(198,40,55,.1), transparent 60%),
-        radial-gradient(420px 260px at 10% 72%, rgba(20,120,70,.12), transparent 58%),
-        radial-gradient(500px 300px at 50% 100%, rgba(198,40,55,.08), transparent 60%),
-        linear-gradient(180deg, #fff1eb 0%, #f7faf5 32%, #fff6f2 58%, #f3f8f3 78%, #fff8f4 100%);
+        radial-gradient(320px 200px at 100% 0%, rgba(198,40,55,.14), transparent 60%),
+        radial-gradient(300px 180px at 0% 40%, rgba(20,120,70,.12), transparent 58%),
+        linear-gradient(180deg, #fff1eb 0%, #f7faf5 40%, #fff8f4 100%);
       min-height: 100vh;
+      min-height: -webkit-fill-available;
       min-height: 100dvh;
       position: relative;
       overflow-x: hidden;
       border-radius: 0;
-    }
-    .app::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9), transparent),
-        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,120,130,.55), transparent),
-        radial-gradient(2px 2px at 46% 12%, rgba(212,175,55,.85), transparent),
-        radial-gradient(1.5px 1.5px at 63% 36%, rgba(80,180,120,.55), transparent),
-        radial-gradient(2px 2px at 78% 22%, rgba(255,255,255,.85), transparent),
-        radial-gradient(1.5px 1.5px at 88% 48%, rgba(212,175,55,.7), transparent),
-        radial-gradient(1.5px 1.5px at 18% 68%, rgba(255,255,255,.7), transparent),
-        radial-gradient(2px 2px at 72% 78%, rgba(198,40,55,.45), transparent);
-      opacity: .55;
-    }
-    .app::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: .22;
-      background:
-        repeating-linear-gradient(
-          -18deg,
-          transparent 0 14px,
-          rgba(198,40,55,.035) 14px 15px,
-          transparent 15px 28px,
-          rgba(27,122,74,.035) 28px 29px
-        );
+      -webkit-transform: translateZ(0);
     }
     .page-xmas {
       position: absolute;
@@ -96,6 +64,7 @@
       pointer-events: none;
       z-index: 1;
       overflow: hidden;
+      contain: strict;
     }
     .page-xmas .flake {
       position: absolute;
@@ -142,7 +111,8 @@
       transform: scaleX(-1);
     }
     html, body {
-      overscroll-behavior-y: contain;
+      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
       touch-action: manipulation;
     }
     .pick-rail, .usp {
@@ -181,8 +151,8 @@
       gap: 36px;
       width: max-content;
       animation: usp-scroll 36s linear infinite;
-      will-change: transform;
     }
+    .usp-track.is-paused { animation-play-state: paused; }
     .usp:hover .usp-track { animation-play-state: paused; }
     @keyframes usp-scroll {
       from { transform: translateX(0); }
@@ -868,10 +838,18 @@
         radial-gradient(240px 140px at 80% 100%, rgba(27,122,74,.14), transparent 70%),
         linear-gradient(180deg, rgba(255,241,235,.7), rgba(243,248,243,.85));
       border-block: 1px solid rgba(212,175,55,.35);
-      margin-inline: -12px;
-      padding-inline: 12px;
+      margin-inline: 0;
+      padding-inline: 0;
       padding-block: 6px 14px;
-      overflow: visible;
+      overflow: hidden;
+    }
+    .spin-stage-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 10px 0 4px;
+      overflow: hidden;
     }
     .xmas-ribbon {
       display: flex;
@@ -1004,14 +982,13 @@
     /* Lucky spin wheel */
     .spin-stage {
       position: relative;
-      width: min(280px, 100%);
-      max-width: 280px;
-      margin-left: auto;
-      margin-right: auto;
-      margin-top: 8px;
-      margin-bottom: 14px;
-      aspect-ratio: 1;
+      width: 260px;
+      height: 260px;
+      flex: 0 0 auto;
+      margin: 0;
       display: block;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
     .spin-pointer {
       position: absolute;
@@ -1023,8 +1000,8 @@
       border-left: 10px solid transparent;
       border-right: 10px solid transparent;
       border-top: 18px solid var(--gold);
+      -webkit-transform: translateX(-50%);
       transform: translateX(-50%);
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
     }
     .spin-wheel {
       width: 100%;
@@ -1045,17 +1022,24 @@
         #e8c56a 320deg 360deg
       );
       position: relative;
+      -webkit-transition: -webkit-transform 7s cubic-bezier(0.12, 0.75, 0.12, 1);
       transition: transform 7s cubic-bezier(0.12, 0.75, 0.12, 1);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
     .spin-wheel.is-spinning {
       will-change: transform;
     }
-    .spin-wheel.no-anim { transition: none; }
+    .spin-wheel.no-anim {
+      -webkit-transition: none;
+      transition: none;
+    }
     .spin-label {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 68px;
+      width: 64px;
+      margin: 0;
       text-align: center;
       font-size: 9px;
       font-weight: 700;
@@ -1064,17 +1048,18 @@
       color: #fff;
       text-shadow: 0 1px 2px rgba(0,0,0,.45);
       transform-origin: center center;
+      -webkit-transform-origin: center center;
       pointer-events: none;
       line-height: 1.1;
     }
     .spin-label.dark { color: #163528; text-shadow: none; }
     .spin-hub {
       position: absolute;
-      inset: 50% auto auto 50%;
+      left: 50%;
+      top: 50%;
       z-index: 4;
       width: 72px;
       height: 72px;
-      margin: -36px 0 0 -36px;
       border-radius: 50%;
       border: 3px solid #fff;
       background: radial-gradient(circle at 35% 30%, #f0d78a, #c6a15b 55%, #8a6a2e);
@@ -1084,6 +1069,10 @@
       letter-spacing: .08em;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0,0,0,.28);
+      -webkit-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+      -webkit-appearance: none;
+      appearance: none;
     }
     .spin-hub:disabled {
       opacity: .7;
@@ -2315,6 +2304,18 @@
       .ad-deco.santa { width: 56px; top: 70px; }
       .ad-deco.santa-l { width: 46px; top: 84px; }
       .ad-cover { padding: 64px 14px 80px; }
+      .spin-stage { width: 230px; height: 230px; }
+    }
+    @supports (-webkit-touch-callout: none) {
+      /* Safari / iOS paint containment */
+      .grid > article,
+      .pick-card,
+      .hero {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+      }
+      .page-xmas .side-tree,
+      .page-xmas .side-santa { opacity: .28; }
     }
   </style>
 </head>
@@ -2643,10 +2644,12 @@
       <button class="linkish" type="button" data-open="vouchers">My vouchers</button>
     </div>
     <p class="meta" style="margin:-4px 0 8px">Members only · one spin per account · 7 seconds of suspense. Wins land in My Vouchers.</p>
-    <div class="spin-stage">
-      <div class="spin-pointer" aria-hidden="true"></div>
-      <div class="spin-wheel" id="luckyWheel" aria-hidden="true"></div>
-      <button class="spin-hub" type="button" id="spinBtn">SPIN</button>
+    <div class="spin-stage-wrap">
+      <div class="spin-stage">
+        <div class="spin-pointer" aria-hidden="true"></div>
+        <div class="spin-wheel" id="luckyWheel" aria-hidden="true"></div>
+        <button class="spin-hub" type="button" id="spinBtn">SPIN</button>
+      </div>
     </div>
     <div class="spin-cta" id="spinCta">
       <p class="spin-hint" id="spinHint">Tap <strong>SPIN</strong> to play — members only.</p>
@@ -3214,14 +3217,29 @@
         overlay.hidden = true;
         return;
       }
+      const y = lockScrollY || 0;
       document.body.style.overflow = "";
       document.body.style.position = "";
       document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
       document.body.style.width = "";
       document.documentElement.style.overflow = "";
       appShell.classList.remove("locked");
       overlay.classList.remove("open");
       overlay.hidden = true;
+      window.scrollTo(0, y);
+    }
+    function lockPageScroll() {
+      lockScrollY = window.scrollY || window.pageYOffset || 0;
+      // iOS Safari needs position:fixed lock, overflow:hidden alone sticks/janks
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + lockScrollY + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     }
     function closePanel() {
       if (typeof clearPaymentTimers === "function") clearPaymentTimers();
@@ -3231,20 +3249,17 @@
       drawer.classList.remove("open", "is-product");
       drawer.setAttribute("aria-hidden", "true");
       unlockPageScroll();
-      window.scrollTo(0, lockScrollY || 0);
     }
     let activeProductSku = null;
     function openPanel(name) {
       activePanel = name;
-      lockScrollY = window.scrollY || window.pageYOffset || 0;
+      lockPageScroll();
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("open"));
       drawer.classList.add("open");
       drawer.classList.toggle("is-product", name === "product");
       drawer.setAttribute("aria-hidden", "false");
       appShell.classList.add("locked");
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
       drawerFoot.hidden = true;
       drawerFoot.innerHTML = "";
       if (name === "bag") renderBag();
@@ -3879,11 +3894,20 @@
     const spinBtn = document.getElementById("spinBtn");
     const spinResult = document.getElementById("spinResult");
     const spinRegister = document.getElementById("spinRegister");
-    luckyWheel.innerHTML = SPIN_SEGMENTS.map((seg, i) => {
-      const rot = i * SPIN_SEG_DEG;
-      return '<div class="spin-label' + (seg.dark ? " dark" : "") + '" style="transform: translate(-50%, -50%) rotate(' + rot + "deg) translateY(-112px)\">" +
-        escapeHtml(seg.label) + "</div>";
-    }).join("");
+    function paintSpinLabels() {
+      const size = (luckyWheel.getBoundingClientRect().width || 260);
+      const lift = Math.round(size * 0.377);
+      luckyWheel.innerHTML = SPIN_SEGMENTS.map((seg, i) => {
+        const rot = i * SPIN_SEG_DEG;
+        const t = "translate(-50%,-50%) rotate(" + rot + "deg) translateY(-" + lift + "px)";
+        return '<div class="spin-label' + (seg.dark ? " dark" : "") + '" style="-webkit-transform:' + t + ";transform:" + t + '">' +
+          escapeHtml(seg.label) + "</div>";
+      }).join("");
+    }
+    paintSpinLabels();
+    window.addEventListener("resize", () => {
+      if (!spinning) paintSpinLabels();
+    }, { passive: true });
     const spinAlert = document.getElementById("spinAlert");
     const spinAlertTitle = document.getElementById("spinAlertTitle");
     const spinAlertCopy = document.getElementById("spinAlertCopy");
@@ -3923,6 +3947,7 @@
       const key = String(seg.key).startsWith("thanks") ? "thanks" : seg.key;
       spinning = false;
       luckyWheel.classList.remove("is-spinning");
+      luckyWheel.style.willChange = "auto";
 
       if (key === "extra") {
         consumeSpin(accountId, true);
@@ -3990,13 +4015,16 @@
       spinBtn.textContent = "...";
       spinResult.textContent = "Spinning… hang tight for 7 seconds";
       luckyWheel.classList.add("is-spinning");
+      luckyWheel.style.willChange = "transform";
       const turns = 5 + Math.floor(Math.random() * 2);
       const mod = ((wheelRotation % 360) + 360) % 360;
       const targetMod = (360 - index * SPIN_SEG_DEG) % 360;
       let delta = (targetMod - mod + 360) % 360;
       if (delta < 20) delta += 360;
       wheelRotation += turns * 360 + delta;
-      luckyWheel.style.transform = "rotate(" + wheelRotation + "deg)";
+      const rot = "rotate(" + wheelRotation + "deg)";
+      luckyWheel.style.webkitTransform = rot;
+      luckyWheel.style.transform = rot;
       window.setTimeout(() => finishSpin(gate.key, index), 7000);
     };
 
@@ -4205,9 +4233,17 @@
     closePanel();
     unlockPageScroll();
     // Safety: if a drawer/overlay somehow leaves scroll locked, free it on next user scroll attempt
+    // Pause marquee while scrolling — helps Safari jank
+    let scrollPauseTimer = null;
+    window.addEventListener("scroll", () => {
+      if (!uspTrack) return;
+      uspTrack.classList.add("is-paused");
+      clearTimeout(scrollPauseTimer);
+      scrollPauseTimer = setTimeout(() => uspTrack.classList.remove("is-paused"), 180);
+    }, { passive: true });
     window.addEventListener("touchstart", () => {
-      if (document.body.classList.contains("ad-locked")) return;
-      if (!activePanel && (appShell.classList.contains("locked") || document.body.style.overflow === "hidden")) {
+      if (document.body.classList.contains("ad-locked") || activePanel) return;
+      if (appShell.classList.contains("locked") && !drawer.classList.contains("open")) {
         unlockPageScroll();
       }
     }, { passive: true });
