@@ -99,51 +99,40 @@
     }
     .page-xmas .flake {
       position: absolute;
-      top: -8%;
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: rgba(255,255,255,.85);
-      box-shadow: 0 0 6px rgba(255,255,255,.4);
-      animation: page-flake linear infinite;
+      background: rgba(255,255,255,.7);
+      opacity: .55;
     }
-    .page-xmas .flake:nth-child(1) { left: 6%; animation-duration: 14s; animation-delay: 0s; }
-    .page-xmas .flake:nth-child(2) { left: 18%; animation-duration: 18s; animation-delay: -3s; width: 4px; height: 4px; }
-    .page-xmas .flake:nth-child(3) { left: 34%; animation-duration: 12s; animation-delay: -6s; }
-    .page-xmas .flake:nth-child(4) { left: 52%; animation-duration: 16s; animation-delay: -2s; width: 5px; height: 5px; }
-    .page-xmas .flake:nth-child(5) { left: 68%; animation-duration: 13s; animation-delay: -8s; }
-    .page-xmas .flake:nth-child(6) { left: 82%; animation-duration: 17s; animation-delay: -4s; width: 4px; height: 4px; }
-    .page-xmas .flake:nth-child(7) { left: 92%; animation-duration: 15s; animation-delay: -1s; }
-    .page-xmas .flake:nth-child(8) { left: 44%; animation-duration: 19s; animation-delay: -10s; width: 5px; height: 5px; }
-    @keyframes page-flake {
-      0% { transform: translate3d(0,-4%,0); opacity: 0; }
-      12% { opacity: .8; }
-      100% { transform: translate3d(12px, 110vh, 0); opacity: 0; }
-    }
+    .page-xmas .flake:nth-child(1) { left: 8%; top: 22%; }
+    .page-xmas .flake:nth-child(2) { left: 28%; top: 48%; width: 4px; height: 4px; }
+    .page-xmas .flake:nth-child(3) { left: 62%; top: 18%; }
+    .page-xmas .flake:nth-child(4) { left: 84%; top: 56%; width: 4px; height: 4px; }
+    .page-xmas .flake:nth-child(5),
+    .page-xmas .flake:nth-child(6),
+    .page-xmas .flake:nth-child(7),
+    .page-xmas .flake:nth-child(8) { display: none; }
     .page-xmas .side-tree,
     .page-xmas .side-santa {
       position: absolute;
-      opacity: .55;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,.12));
+      opacity: .45;
     }
     .page-xmas .side-tree {
       width: 42px;
       left: -2px;
       top: 58%;
-      animation: page-sway 4s ease-in-out infinite;
     }
     .page-xmas .side-tree.t2 {
       left: auto;
       right: -4px;
       top: 78%;
       width: 36px;
-      animation-delay: -1.4s;
     }
     .page-xmas .side-santa {
       width: 48px;
       right: -6px;
       top: 42%;
-      animation: page-bob 3.2s ease-in-out infinite;
     }
     .page-xmas .side-santa.s2 {
       left: -8px;
@@ -151,19 +140,6 @@
       top: 88%;
       width: 40px;
       transform: scaleX(-1);
-      animation-name: page-bob-flip;
-    }
-    @keyframes page-sway {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-    }
-    @keyframes page-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    @keyframes page-bob-flip {
-      0%, 100% { transform: scaleX(-1) translateY(0); }
-      50% { transform: scaleX(-1) translateY(-8px); }
     }
     html, body {
       overscroll-behavior-y: contain;
@@ -204,7 +180,8 @@
       align-items: center;
       gap: 36px;
       width: max-content;
-      animation: usp-scroll 28s linear infinite;
+      animation: usp-scroll 36s linear infinite;
+      will-change: transform;
     }
     .usp:hover .usp-track { animation-play-state: paused; }
     @keyframes usp-scroll {
@@ -261,22 +238,16 @@
         linear-gradient(45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%),
         linear-gradient(-45deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%);
       color: rgba(255,255,255,.95);
-      animation: flake-fall linear infinite;
-      filter: drop-shadow(0 0 5px rgba(255,255,255,.45));
       z-index: 3;
+      opacity: .75;
     }
-    .festive-offer .flake:nth-child(1) { left: 8%; animation-duration: 7s; animation-delay: 0s; width: 11px; height: 11px; }
-    .festive-offer .flake:nth-child(2) { left: 22%; animation-duration: 9s; animation-delay: -2s; width: 7px; height: 7px; }
-    .festive-offer .flake:nth-child(3) { left: 38%; animation-duration: 6.5s; animation-delay: -1s; width: 10px; height: 10px; }
-    .festive-offer .flake:nth-child(4) { left: 55%; animation-duration: 8s; animation-delay: -3.5s; width: 8px; height: 8px; }
-    .festive-offer .flake:nth-child(5) { left: 68%; animation-duration: 7.5s; animation-delay: -1.8s; width: 12px; height: 12px; }
-    .festive-offer .flake:nth-child(6) { left: 82%; animation-duration: 10s; animation-delay: -4s; width: 7px; height: 7px; }
-    .festive-offer .flake:nth-child(7) { left: 92%; animation-duration: 6.8s; animation-delay: -0.6s; width: 9px; height: 9px; }
-    @keyframes flake-fall {
-      0% { transform: translate3d(0,-10%,0) rotate(0deg); opacity: 0; }
-      12% { opacity: .9; }
-      100% { transform: translate3d(18px, 118%, 0) rotate(220deg); opacity: 0; }
-    }
+    .festive-offer .flake:nth-child(1) { left: 8%; top: 42%; width: 9px; height: 9px; }
+    .festive-offer .flake:nth-child(2) { left: 28%; top: 58%; width: 7px; height: 7px; }
+    .festive-offer .flake:nth-child(3) { left: 52%; top: 40%; width: 8px; height: 8px; }
+    .festive-offer .flake:nth-child(4) { left: 74%; top: 56%; width: 7px; height: 7px; }
+    .festive-offer .flake:nth-child(5),
+    .festive-offer .flake:nth-child(6),
+    .festive-offer .flake:nth-child(7) { display: none; }
     .festive-offer .ornament {
       position: absolute;
       width: 18px;
@@ -284,7 +255,6 @@
       border-radius: 50% 50% 48% 48%;
       top: 58%;
       box-shadow: inset -3px -4px 0 rgba(0,0,0,.12);
-      animation: ornament-sway 3.2s ease-in-out infinite;
     }
     .festive-offer .ornament::before {
       content: "";
@@ -318,7 +288,6 @@
       border-radius: 3px;
       background: linear-gradient(180deg, #c0394a, #9b2d3c);
       box-shadow: 0 4px 10px rgba(20,48,36,.18);
-      animation: gift-bounce 2.8s ease-in-out infinite;
     }
     .festive-offer .gift::before {
       content: "";
@@ -344,7 +313,7 @@
       width: 6px; height: 6px;
       background: var(--gold);
       clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
-      animation: sparkle-pop 2.4s ease-in-out infinite;
+      opacity: .7;
     }
     .festive-offer .sparkle.s1 { top: 52%; left: 22%; }
     .festive-offer .sparkle.s2 { top: 70%; right: 24%; animation-delay: -.7s; }
@@ -371,12 +340,7 @@
       border: 0;
       cursor: pointer;
       text-shadow: 0 1px 0 rgba(0,0,0,.25);
-      animation: promo-shine 5.5s ease-in-out infinite;
       box-shadow: inset 0 -1px 0 rgba(255,255,255,.15);
-    }
-    @keyframes promo-shine {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
     }
 
     .xmas-tree, .santa {
@@ -384,7 +348,6 @@
       z-index: 2;
       pointer-events: none;
       overflow: visible;
-      filter: drop-shadow(0 4px 8px rgba(16,38,28,.18));
     }
     .xmas-tree {
       left: 4px;
@@ -392,35 +355,12 @@
       width: 48px;
       height: 62px;
       transform-origin: 50% 100%;
-      animation: tree-sway 3.6s ease-in-out infinite;
     }
     .santa {
       right: 2px;
       bottom: 4px;
       width: 52px;
       height: 64px;
-      animation: santa-bob 2.8s ease-in-out infinite;
-    }
-    .xmas-tree .bulb { animation: bulb-twinkle 1.6s ease-in-out infinite; }
-    .xmas-tree .bulb.b2 { animation-delay: .4s; }
-    .xmas-tree .bulb.b3 { animation-delay: .8s; }
-    .xmas-tree .bulb.b4 { animation-delay: 1.1s; }
-    .xmas-tree .star { animation: star-glow 2s ease-in-out infinite; transform-origin: 36px 15px; }
-    @keyframes tree-sway {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2.5deg); }
-    }
-    @keyframes santa-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes bulb-twinkle {
-      0%, 100% { opacity: .55; }
-      50% { opacity: 1; }
-    }
-    @keyframes star-glow {
-      0%, 100% { filter: drop-shadow(0 0 1px rgba(232,197,106,.4)); }
-      50% { filter: drop-shadow(0 0 6px rgba(232,197,106,.95)); }
     }
 
     .festive-banner {
@@ -502,8 +442,7 @@
       flex: 1;
       max-width: 10px;
       opacity: .95;
-      animation: light-twinkle 1.8s ease-in-out infinite;
-      box-shadow: 0 0 6px currentColor;
+      box-shadow: 0 0 4px currentColor;
     }
     .lights span::before {
       content: "";
@@ -515,20 +454,16 @@
       margin-left: -.75px;
       background: rgba(232,197,106,.55);
     }
-    .lights span:nth-child(4n+1) { background: #e8c56a; color: #e8c56a; animation-delay: 0s; }
-    .lights span:nth-child(4n+2) { background: #ff6b6b; color: #ff6b6b; animation-delay: .25s; }
-    .lights span:nth-child(4n+3) { background: #7dcea0; color: #7dcea0; animation-delay: .5s; }
-    .lights span:nth-child(4n+4) { background: #85c1e9; color: #85c1e9; animation-delay: .75s; }
-    @keyframes light-twinkle {
-      0%, 100% { opacity: .45; transform: scale(.92); }
-      50% { opacity: 1; transform: scale(1.08); }
-    }
+    .lights span:nth-child(4n+1) { background: #e8c56a; color: #e8c56a; }
+    .lights span:nth-child(4n+2) { background: #ff6b6b; color: #ff6b6b; }
+    .lights span:nth-child(4n+3) { background: #7dcea0; color: #7dcea0; }
+    .lights span:nth-child(4n+4) { background: #85c1e9; color: #85c1e9; }
+    .lights span:nth-child(n+9) { display: none; }
 
     /* Header - mobile first */
     .header {
       border-bottom: 1px solid rgba(198,40,55,.12);
       background: linear-gradient(180deg, rgba(255,248,244,.96), rgba(247,250,245,.94));
-      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -1315,6 +1250,8 @@
     #shop {
       margin-inline: 0;
       padding: 18px 12px 20px;
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 1200px;
       background:
         radial-gradient(220px 160px at 0% 8%, rgba(198,40,55,.22), transparent 62%),
         radial-gradient(240px 170px at 100% 18%, rgba(27,122,74,.2), transparent 60%),
@@ -1852,9 +1789,8 @@
         radial-gradient(2px 2px at 86% 58%, rgba(120,220,160,.7), transparent),
         radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.65), transparent);
       opacity: .75;
-      animation: ad-twinkle 3.2s ease-in-out infinite alternate;
+      opacity: .65;
     }
-    @keyframes ad-twinkle { from { opacity: .45; } to { opacity: .85; } }
     .ad-snow {
       position: absolute;
       inset: 0;
@@ -1869,69 +1805,43 @@
       height: 6px;
       border-radius: 50%;
       background: rgba(255,255,255,.85);
-      box-shadow: 0 0 6px rgba(255,255,255,.5);
-      animation: ad-fall linear infinite;
+      opacity: .75;
     }
-    .ad-snow span:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; width: 5px; height: 5px; }
-    .ad-snow span:nth-child(2) { left: 22%; animation-duration: 11s; animation-delay: 1.2s; width: 7px; height: 7px; }
-    .ad-snow span:nth-child(3) { left: 38%; animation-duration: 8s; animation-delay: .4s; }
-    .ad-snow span:nth-child(4) { left: 54%; animation-duration: 12s; animation-delay: 2s; width: 4px; height: 4px; }
-    .ad-snow span:nth-child(5) { left: 68%; animation-duration: 10s; animation-delay: .8s; }
-    .ad-snow span:nth-child(6) { left: 82%; animation-duration: 9.5s; animation-delay: 1.6s; width: 7px; height: 7px; }
-    .ad-snow span:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 2.8s; width: 5px; height: 5px; }
-    .ad-snow span:nth-child(8) { left: 90%; animation-duration: 8.5s; animation-delay: .2s; }
-    @keyframes ad-fall {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      10% { opacity: 1; }
-      100% { transform: translateY(110vh) translateX(18px); opacity: .15; }
-    }
+    .ad-snow span:nth-child(1) { left: 10%; top: 18%; width: 5px; height: 5px; }
+    .ad-snow span:nth-child(2) { left: 28%; top: 36%; width: 6px; height: 6px; }
+    .ad-snow span:nth-child(3) { left: 48%; top: 14%; }
+    .ad-snow span:nth-child(4) { left: 68%; top: 30%; width: 4px; height: 4px; }
+    .ad-snow span:nth-child(5) { left: 84%; top: 48%; }
+    .ad-snow span:nth-child(6),
+    .ad-snow span:nth-child(7),
+    .ad-snow span:nth-child(8) { display: none; }
     .ad-deco {
       position: absolute;
       z-index: 1;
       pointer-events: none;
       width: 78px;
       height: auto;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
     }
     .ad-deco.tree-l {
       left: max(4px, calc(50% - 190px));
       bottom: 96px;
       width: 64px;
-      animation: ad-sway 3.6s ease-in-out infinite;
     }
     .ad-deco.tree-r {
       right: max(4px, calc(50% - 190px));
       bottom: 102px;
       width: 58px;
-      animation: ad-sway 4.2s ease-in-out infinite reverse;
     }
     .ad-deco.santa {
       right: max(8px, calc(50% - 175px));
       top: 78px;
       width: 72px;
-      animation: ad-bob 2.8s ease-in-out infinite;
     }
     .ad-deco.santa-l {
       left: max(6px, calc(50% - 178px));
       top: 92px;
       width: 58px;
-      animation: ad-bob 3.1s ease-in-out infinite .4s;
       transform: scaleX(-1);
-    }
-    @keyframes ad-sway {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3deg); }
-    }
-    @keyframes ad-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .ad-deco.santa-l {
-      animation-name: ad-bob-flip;
-    }
-    @keyframes ad-bob-flip {
-      0%, 100% { transform: scaleX(-1) translateY(0); }
-      50% { transform: scaleX(-1) translateY(-8px); }
     }
     .ad-card {
       position: relative;
@@ -1946,7 +1856,6 @@
       box-shadow:
         0 0 0 1px rgba(40,140,90,.35) inset,
         0 22px 50px rgba(0,0,0,.4);
-      backdrop-filter: blur(8px);
     }
     .ad-kicker {
       margin: 0 0 6px;
@@ -2095,7 +2004,6 @@
     .ad-cover.is-loading .ad-deco.santa {
       top: 64px;
       width: 86px;
-      animation: ad-sleigh 1.8s ease-in-out infinite;
     }
     .ad-cover.is-loading .ad-deco.santa-l {
       top: 70px;
@@ -2105,13 +2013,6 @@
     .ad-cover.is-loading .ad-deco.tree-r {
       bottom: 72px;
       width: 72px;
-    }
-    .ad-cover.is-loading .ad-snow span {
-      animation-duration: 6s;
-    }
-    @keyframes ad-sleigh {
-      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
-      50% { transform: translate(-6px, -10px) rotate(3deg); }
     }
     .ad-load-stage {
       position: relative;
@@ -2127,7 +2028,6 @@
       height: 78px;
       margin-left: -44px;
       transform-origin: 50% 100%;
-      animation: ad-gift-bounce 1.2s ease-in-out infinite;
     }
     .ad-gift .box {
       position: absolute;
@@ -2159,7 +2059,7 @@
       background: linear-gradient(145deg, #ef5350, #c62828);
       box-shadow: 0 4px 10px rgba(0,0,0,.25);
       transform-origin: 12% 80%;
-      animation: ad-lid-open 2.4s ease-in-out infinite;
+      transform: rotate(-18deg) translateY(-6px);
     }
     .ad-gift .lid::before {
       content: "";
@@ -2200,37 +2100,22 @@
       height: 40px;
       margin-left: -20px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,213,106,.9), transparent 70%);
-      animation: ad-glow 1.4s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255,213,106,.75), transparent 70%);
+      opacity: .8;
       z-index: 0;
-    }
-    @keyframes ad-gift-bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    @keyframes ad-lid-open {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      40%, 60% { transform: rotate(-28deg) translateY(-10px); }
-    }
-    @keyframes ad-glow {
-      0%, 100% { opacity: .35; transform: scale(.85); }
-      50% { opacity: 1; transform: scale(1.15); }
     }
     .ad-load-mini {
       position: absolute;
       bottom: 8px;
       width: 46px;
       height: auto;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
     }
     .ad-load-mini.tree {
       left: 4px;
-      animation: ad-sway 2.8s ease-in-out infinite;
     }
     .ad-load-mini.santa {
       right: 2px;
       width: 42px;
-      animation: ad-bob 1.6s ease-in-out infinite;
     }
     .ad-lights {
       display: flex;
@@ -2293,19 +2178,25 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #e53935 0%, #ffd56a 50%, #2e9d62 100%);
-      background-size: 200% 100%;
-      animation: ad-bar-shine 1.4s linear infinite;
       transition: width 10s linear;
       border-radius: 99px;
-    }
-    @keyframes ad-bar-shine {
-      0% { background-position: 0% 0; }
-      100% { background-position: 200% 0; }
     }
     .ad-cover.is-loading .ad-bar > i { width: 100%; }
     body.ad-locked {
       overflow: hidden;
       height: 100%;
+    }
+    /* Perf: do not paint/animate the shop while splash is up */
+    body.ad-locked .app {
+      content-visibility: hidden;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    body.ad-locked .page-xmas,
+    body.ad-locked .lights span,
+    body.ad-locked .usp-track,
+    body.ad-locked .festive-offer .fx {
+      animation: none !important;
     }
     @media (max-width: 380px) {
       .ad-deco.tree-l, .ad-deco.tree-r { width: 48px; bottom: 88px; }
@@ -2755,7 +2646,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/products.js"></script>
   <script>
     const locales = [
       { id: "eur", flag: "€", currency: "EUR", symbol: "€", rate: 1, language: "English", ship: "FREE Standard Delivery over €500" },
@@ -2764,14 +2654,36 @@
     ];
     const FREE_SHIP_MIN = 500;
 
-    const catalog = window.CATALOG;
-    const allProducts = catalog?.products || [];
+    // Async catalog load — 3.8MB products.js must not block first paint
+    let catalog = { products: [] };
+    let allProducts = [];
     const productMap = Object.create(null);
-    for (let i = 0; i < allProducts.length; i++) {
-      const p = allProducts[i];
-      productMap[String(p.sku)] = p;
+    function ingestCatalog(data) {
+      catalog = data || { products: [] };
+      allProducts = catalog.products || [];
+      for (const key of Object.keys(productMap)) delete productMap[key];
+      for (let i = 0; i < allProducts.length; i++) {
+        const p = allProducts[i];
+        productMap[String(p.sku)] = p;
+      }
     }
-    const PAGE = 24;
+    const catalogReady = new Promise((resolve) => {
+      const finish = () => {
+        ingestCatalog(window.CATALOG);
+        resolve(allProducts.length);
+      };
+      if (window.CATALOG) {
+        finish();
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = "data/products.js";
+      s.async = true;
+      s.onload = finish;
+      s.onerror = () => resolve(0);
+      document.head.appendChild(s);
+    });
+    const PAGE = 12;
     const meta = document.getElementById("meta");
     const grid = document.getElementById("grid");
     const chips = document.getElementById("chips");
@@ -3711,7 +3623,7 @@
       }
       return picked.length ? picked : pool.slice(0, 8);
     }
-    const heroProducts = pickHeroProducts();
+    let heroProducts = [];
     let index = 0, playing = true, timer = null;
     track.innerHTML =
       '<article class="hero-slide on" id="heroSlide">' +
@@ -3723,9 +3635,6 @@
       '<div class="price-row" id="heroPrice"></div>' +
       '<button class="atb-hero" type="button" id="heroAdd">ADD TO BAG</button>' +
       "</div></article>";
-    dots.innerHTML = heroProducts.map((_, i) =>
-      '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
-    ).join("");
     const heroImg = document.getElementById("heroImg");
     const heroBrand = document.getElementById("heroBrand");
     const heroName = document.getElementById("heroName");
@@ -3753,7 +3662,6 @@
         [...dots.children].forEach((d, n) => d.classList.toggle("on", n === index));
         heroSlide.style.opacity = "1";
       });
-      // preload next image only
       const nextP = heroProducts[(index + 1) % heroProducts.length];
       if (nextP?.image) {
         const pre = new Image();
@@ -3766,8 +3674,17 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
+      if (document.body.classList.contains("ad-locked")) return;
       if (!playing || heroProducts.length < 2 || document.hidden) return;
       timer = setInterval(next, 3000);
+    }
+    function refreshHeroProducts() {
+      heroProducts = pickHeroProducts();
+      dots.innerHTML = heroProducts.map((_, i) =>
+        '<button type="button" aria-label="Go to product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
+      ).join("");
+      [...dots.children].forEach((d, i) => { d.onclick = () => { show(i); start(); }; });
+      if (heroProducts.length) show(0);
     }
     document.getElementById("heroNext").onclick = () => { next(); start(); };
     document.getElementById("heroPrev").onclick = () => { prev(); start(); };
@@ -3778,7 +3695,6 @@
         : '<path d="M8 5v14l11-7z"></path>';
       start();
     };
-    [...dots.children].forEach((d, i) => d.onclick = () => { show(i); start(); });
     heroAdd.onclick = (e) => {
       e.preventDefault();
       addToBag(heroAdd.getAttribute("data-add"), heroAdd);
@@ -3787,8 +3703,6 @@
       if (document.hidden) stop();
       else start();
     });
-    show(0);
-    start();
 
     // Festive lucky wheel
     const luckyWheel = document.getElementById("luckyWheel");
@@ -3917,10 +3831,14 @@
     };
 
     const pickRail = document.getElementById("pickRail");
-    const luxuryPicks = allProducts
-      .filter((p) => p.image && Number(p.price) >= 150)
-      .sort((a, b) => Number(b.price) - Number(a.price))
-      .slice(0, 10);
+    let luxuryPicks = [];
+    function refreshLuxuryPicks() {
+      luxuryPicks = allProducts
+        .filter((p) => p.image && Number(p.price) >= 150)
+        .sort((a, b) => Number(b.price) - Number(a.price))
+        .slice(0, 8);
+      renderPickRail();
+    }
     function renderPickRail() {
       pickRail.innerHTML = luxuryPicks.map((p) =>
         '<article class="pick-card">' +
@@ -3931,7 +3849,6 @@
         '<button class="atb" type="button" data-add="' + escapeHtml(String(p.sku)) + '">ADD TO BAG</button></div></article>'
       ).join("") || '<p class="meta">Luxury picks loading…</p>';
     }
-    renderPickRail();
     function scrollPickRail(dir) {
       const card = pickRail.querySelector(".pick-card");
       const step = card ? card.getBoundingClientRect().width + 10 : pickRail.clientWidth * 0.5;
@@ -3968,11 +3885,22 @@
       const sortKey = sort.value;
       const cacheKey = category + "|" + sortKey + "|" + query;
       if (cacheKey === filterCacheKey && filterCacheRows) return filterCacheRows;
-      let rows = allProducts.filter((p) => {
-        if (category !== "all" && !(p.categories || []).includes(category)) return false;
-        if (!query) return true;
-        return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query) || (p.brand || "").toLowerCase().includes(query);
-      });
+      let rows;
+      if (category === "all" && !query) {
+        rows = allProducts;
+      } else {
+        rows = allProducts.filter((p) => {
+          if (category !== "all" && !(p.categories || []).includes(category)) return false;
+          if (!query) return true;
+          return (p.name || "").toLowerCase().includes(query) || String(p.sku).includes(query) || (p.brand || "").toLowerCase().includes(query);
+        });
+      }
+      if (sortKey === "name" && category === "all" && !query) {
+        // keep catalog order — avoid sorting ~10k items on every first paint
+        filterCacheKey = cacheKey;
+        filterCacheRows = rows;
+        return rows;
+      }
       rows = rows.slice().sort((a, b) => {
         if (sortKey === "price-asc") return (a.price ?? Infinity) - (b.price ?? Infinity);
         if (sortKey === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
@@ -3990,7 +3918,7 @@
       render();
     }
     function render() {
-      if (!catalog?.products) { meta.textContent = "Catalog unavailable."; return; }
+      if (!allProducts.length) { meta.textContent = "Loading festive catalog…"; grid.innerHTML = ""; return; }
       const rows = filtered();
       const pages = Math.max(1, Math.ceil(rows.length / PAGE));
       if (page > pages) page = pages;
@@ -4020,12 +3948,6 @@
       addToBag(btn.getAttribute("data-add"), btn);
     });
 
-    const all = document.createElement("button");
-    all.textContent = "All";
-    all.dataset.id = "all";
-    all.className = "on";
-    all.onclick = () => setCategory("all");
-    chips.appendChild(all);
     const categoryLabels = {
       skincare: "Skincare",
       makeup: "Makeup",
@@ -4038,13 +3960,24 @@
       christmas: "Gifting",
       other: "Other"
     };
-    (catalog?.categories || []).forEach((c) => {
-      const b = document.createElement("button");
-      b.textContent = categoryLabels[c.id] || c.name;
-      b.dataset.id = c.id;
-      b.onclick = () => setCategory(c.id);
-      chips.appendChild(b);
-    });
+    function rebuildChips() {
+      chips.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.textContent = "All";
+      allBtn.dataset.id = "all";
+      allBtn.className = category === "all" ? "on" : "";
+      allBtn.onclick = () => setCategory("all");
+      chips.appendChild(allBtn);
+      (catalog?.categories || []).forEach((c) => {
+        const b = document.createElement("button");
+        b.textContent = categoryLabels[c.id] || c.name;
+        b.dataset.id = c.id;
+        if (c.id === category) b.className = "on";
+        b.onclick = () => setCategory(c.id);
+        chips.appendChild(b);
+      });
+    }
+    rebuildChips();
     let searchTimer = null;
     q.oninput = () => {
       clearTimeout(searchTimer);
@@ -4102,10 +4035,12 @@
       const dotsWrap = document.getElementById("adDots");
       if (!cover || !enterBtn) return;
 
-      const slides = (allProducts || [])
-        .filter((p) => p.image && Number(p.price) >= 80)
-        .sort((a, b) => Number(b.price) - Number(a.price))
-        .slice(0, 6);
+      const fallbackSlides = [
+        { name: "LYMA Laser Pro", image: "https://static.thcdn.com/productimg/960/960/12585831-1054897188001833.jpg" },
+        { name: "MZ Skin LED Mask", image: "https://static.thcdn.com/productimg/960/960/13921428-2064998511977448.jpg" },
+        { name: "111SKIN Black Diamond", image: "https://static.thcdn.com/productimg/960/960/11307245-1394912054812788.jpg" }
+      ];
+      let slides = fallbackSlides.slice();
       let slideIdx = 0;
       let rotateTimer = null;
 
@@ -4123,28 +4058,47 @@
         };
         if (animate) {
           productImg.classList.add("is-swap");
-          setTimeout(apply, 220);
+          setTimeout(apply, 180);
         } else {
           apply();
         }
       }
 
-      if (dotsWrap && slides.length) {
+      function bindDots() {
+        if (!dotsWrap) return;
         dotsWrap.innerHTML = slides.map((_, i) =>
-          `<button type="button" aria-label="Product ${i + 1}"${i === 0 ? ' class="on"' : ""}></button>`
+          '<button type="button" aria-label="Product ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"
         ).join("");
         [...dotsWrap.children].forEach((btn, i) => {
           btn.onclick = () => {
             showSlide(i, true);
             clearInterval(rotateTimer);
-            rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
+            if (slides.length > 1 && !cover.classList.contains("is-loading")) {
+              rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
+            }
           };
         });
       }
-      showSlide(0, false);
-      if (slides.length > 1) {
-        rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
+
+      function refreshAdSlides() {
+        const next = (allProducts || [])
+          .filter((p) => p.image && Number(p.price) >= 80)
+          .sort((a, b) => Number(b.price) - Number(a.price))
+          .slice(0, 6);
+        if (!next.length) return;
+        slides = next;
+        bindDots();
+        showSlide(0, false);
       }
+
+      bindDots();
+      showSlide(0, false);
+      rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
+      catalogReady.then(() => {
+        if (!cover.classList.contains("is-loading") && !cover.classList.contains("is-gone")) {
+          refreshAdSlides();
+        }
+      });
 
       const msgs = [
         "Santa is packing your glow edit…",
@@ -4184,7 +4138,6 @@
           const lit = Math.min(lights.length, Math.ceil(((10 - left) / 10) * lights.length));
           lights.forEach((bulb, idx) => bulb.classList.toggle("on", idx < lit));
         }, 1000);
-        // light first bulb immediately
         if (lights[0]) lights[0].classList.add("on");
         setTimeout(() => {
           clearInterval(msgTimer);
@@ -4195,6 +4148,7 @@
           cover.classList.add("is-leaving");
           document.body.classList.remove("ad-locked");
           unlockPageScroll();
+          start();
           setTimeout(() => cover.classList.add("is-gone"), 560);
         }, 10000);
       };
@@ -4251,7 +4205,16 @@
     };
 
     updateBagCount();
-    render();
+    meta.textContent = "Loading festive catalog…";
+    catalogReady.then(() => {
+      filterCacheKey = "";
+      filterCacheRows = null;
+      rebuildChips();
+      refreshHeroProducts();
+      refreshLuxuryPicks();
+      render();
+      if (!document.body.classList.contains("ad-locked")) start();
+    });
   </script>
 </body>
 </html>
