@@ -938,6 +938,50 @@
     .spin-alert-card .primary-btn { margin-top: 0; }
     .spin-hub:disabled { opacity: .7; cursor: not-allowed; }
     .spin-hub:not(:disabled) { cursor: pointer; }
+    .pay-loading {
+      text-align: center;
+      padding: 36px 16px 24px;
+    }
+    .pay-spinner {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      border: 3px solid var(--line);
+      border-top-color: var(--pine);
+      border-radius: 50%;
+      animation: pay-spin 0.85s linear infinite;
+    }
+    @keyframes pay-spin {
+      to { transform: rotate(360deg); }
+    }
+    .pay-loading h3 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      color: var(--pine);
+    }
+    .pay-loading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .pay-fail {
+      text-align: center;
+      padding: 28px 14px 12px;
+    }
+    .pay-fail h3 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      color: var(--promo);
+    }
+    .pay-fail p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
     .voucher-list { display: grid; gap: 10px; margin: 12px 0; }
     .voucher-card {
       border: 1px dashed var(--gold);
@@ -2045,6 +2089,8 @@
     const appShell = document.querySelector(".app");
     let lockScrollY = 0;
     function closePanel() {
+      if (typeof clearPaymentTimers === "function") clearPaymentTimers();
+      if (checkoutStep === 4 || checkoutStep === 5) checkoutStep = 3;
       activePanel = null;
       drawer.classList.remove("open");
       drawer.setAttribute("aria-hidden", "true");
@@ -2276,74 +2322,78 @@
             checkoutDraft.cardCvc = cvc.value.trim();
             saveCheckoutDraft();
           }
-          completeCheckoutPayment(totals);
+          startPaymentProcessing(totals);
         };
         return;
       }
 
-      // step 4 review (optional summary before pay)
-      const payLabel = ({ card: "Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
-      const shipLabel = ({ standard: "Standard", express: "Express", next: "Next Day" })[checkoutDraft.delivery] || "Standard";
-      drawerBody.innerHTML = stepsHtml +
-        '<div class="order-box"><strong>Ship to</strong><br>' +
-        displayShipAddress(checkoutDraft).map((line) => escapeHtml(line)).join("<br>") +
-        "</div>" +
-        '<div class="order-box"><strong>Delivery:</strong> ' + shipLabel + "<br><strong>Payment:</strong> " + payLabel + "</div>" +
-        '<div class="order-box">' + cart.map((item) => {
-          const p = productMap[item.sku] || { name: item.sku, price: 0 };
-          return '<div class="summary-row"><span>' + escapeHtml(p.name || item.sku) + " × " + item.qty + "</span><span>" + money((p.price || 0) * item.qty) + "</span></div>";
-        }).join("") +
-        '<div class="summary-row"><span>Subtotal</span><span>' + money(totals.subtotal) + "</span></div>" +
-        (totals.discount ? '<div class="summary-row"><span>Discount</span><span>-' + money(totals.discount) + "</span></div>" : "") +
-        '<div class="summary-row"><span>Shipping</span><span>' + (totals.ship ? money(totals.ship) : "FREE") + "</span></div>" +
-        '<div class="summary-row total"><span>Total</span><span>' + money(totals.total) + "</span></div></div>";
-      drawerFoot.hidden = false;
-      drawerFoot.innerHTML =
-        '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
-        '<button class="primary-btn" type="button" id="placeOrder">PAY ' + money(totals.total) + "</button>";
-      document.getElementById("coBack").onclick = () => { checkoutStep = 3; openPanel("checkout"); };
-      document.getElementById("placeOrder").onclick = () => completeCheckoutPayment(totals);
+      // step 4 = processing / result screen handled by startPaymentProcessing
+      if (checkoutStep === 4) {
+        startPaymentProcessing(totals);
+        return;
+      }
     }
 
-    function completeCheckoutPayment(totals) {
-      const payLabel = ({ card: "Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
-      const orderId = "VA" + Date.now().toString().slice(-8);
-      const order = {
-        id: orderId,
-        at: new Date().toISOString(),
-        email: checkoutDraft.email,
-        items: cart.map((i) => ({ sku: i.sku, qty: i.qty, price: productMap[i.sku]?.price || 0, name: productMap[i.sku]?.name || i.sku })),
-        totals: totals,
-        delivery: checkoutDraft.delivery,
-        payment: checkoutDraft.payment,
-        address: {
-          fullName: displayShipName(checkoutDraft),
-          firstName: checkoutDraft.firstName,
-          lastName: checkoutDraft.lastName,
-          address1: checkoutDraft.address1,
-          address2: checkoutDraft.address2,
-          city: checkoutDraft.city,
-          state: checkoutDraft.state,
-          postcode: checkoutDraft.postcode,
-          country: checkoutDraft.country,
-          dialCode: checkoutDraft.dialCode,
-          phone: checkoutDraft.phone,
-          email: checkoutDraft.email
-        }
-      };
-      saveOrder(order);
-      cart = [];
-      saveCart();
-      checkoutStep = 5;
-      drawerTitle.textContent = "Order confirmed";
+    let payTimer = null;
+    let payMsgTimer = null;
+    function clearPaymentTimers() {
+      if (payTimer) { clearTimeout(payTimer); payTimer = null; }
+      if (payMsgTimer) { clearInterval(payMsgTimer); payMsgTimer = null; }
+    }
+    function startPaymentProcessing(totals) {
+      clearPaymentTimers();
+      checkoutStep = 4;
+      const payLabel = ({ card: "Credit / Debit Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
+      const msgs = [
+        "Connecting to " + payLabel + "…",
+        "Verifying payment details…",
+        "Authorising " + money(totals.total) + "…",
+        "Waiting for bank confirmation…",
+        "Finalising secure payment…"
+      ];
+      let msgI = 0;
+      drawerTitle.textContent = "Processing payment";
       drawerBody.innerHTML =
-        '<div class="order-box"><strong>Thank you!</strong><br>Order <strong>' + orderId + "</strong> is confirmed.<br>" +
-        "A receipt will be sent to " + escapeHtml(checkoutDraft.email) + ".<br>" +
-        "Paid with " + payLabel + " · " + money(totals.total) + ".</div>";
+        '<div class="pay-loading">' +
+        '<div class="pay-spinner" aria-hidden="true"></div>' +
+        "<h3>Processing payment</h3>" +
+        '<p id="payLoadMsg">' + escapeHtml(msgs[0]) + "</p>" +
+        '<p class="sub" style="margin-top:12px">Please keep this window open.</p>' +
+        "</div>";
+      drawerFoot.hidden = true;
+      drawerFoot.innerHTML = "";
+      const msgEl = document.getElementById("payLoadMsg");
+      payMsgTimer = setInterval(() => {
+        msgI = (msgI + 1) % msgs.length;
+        if (msgEl) msgEl.textContent = msgs[msgI];
+      }, 2800);
+      payTimer = setTimeout(() => {
+        clearPaymentTimers();
+        showPaymentFailed(totals, payLabel);
+      }, 15000);
+    }
+    function showPaymentFailed(totals, payLabel) {
+      checkoutStep = 5;
+      drawerTitle.textContent = "Payment failed";
+      drawerBody.innerHTML =
+        '<div class="pay-fail">' +
+        "<h3>Payment failed</h3>" +
+        "<p>We could not complete your " + escapeHtml(payLabel) + " payment of <strong>" + money(totals.total) + "</strong>.</p>" +
+        '<p class="sub">Your bag is unchanged. Please try again or choose another payment method.</p>' +
+        "</div>";
       drawerFoot.hidden = false;
-      drawerFoot.innerHTML = '<button class="primary-btn" type="button" id="coDone">CONTINUE SHOPPING</button>';
-      document.getElementById("coDone").onclick = () => { checkoutStep = 1; closePanel(); };
-      toast("Payment successful · " + orderId);
+      drawerFoot.innerHTML =
+        '<button class="primary-btn" type="button" id="payRetry">TRY AGAIN</button>' +
+        '<button class="secondary-btn" type="button" id="payBackBag">BACK TO BAG</button>';
+      document.getElementById("payRetry").onclick = () => {
+        checkoutStep = 3;
+        openPanel("checkout");
+      };
+      document.getElementById("payBackBag").onclick = () => {
+        checkoutStep = 1;
+        openPanel("bag");
+      };
+      toast("Payment failed");
       updateBagCount();
     }
 
