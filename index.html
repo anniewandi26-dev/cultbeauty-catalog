@@ -2534,14 +2534,48 @@
     .sg-deco.tree-r { right: 4px; bottom: max(16px, env(safe-area-inset-bottom)); width: 40px; }
     .sg-deco.santa { right: 6px; top: max(10px, env(safe-area-inset-top)); width: 44px; }
     .sg-deco.santa-l { left: 4px; top: max(14px, env(safe-area-inset-top)); width: 38px; transform: scaleX(-1); }
+    .sg-brand {
+      position: absolute;
+      top: max(18px, calc(env(safe-area-inset-top) + 10px));
+      left: 50%;
+      z-index: 4;
+      width: min(260px, calc(100% - 96px));
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .sg-brand .mark {
+      display: block;
+      margin: 0 0 4px;
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffd56a;
+      text-shadow: 0 1px 8px rgba(0,0,0,.55);
+    }
+    .sg-brand .name {
+      display: block;
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(26px, 7.5vw, 34px);
+      line-height: 1;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .01em;
+      text-shadow:
+        0 2px 0 rgba(160,20,40,.35),
+        0 8px 22px rgba(0,0,0,.45);
+    }
     .sg-frame {
       position: relative;
       z-index: 3;
       width: min(288px, calc(100% - 36px));
-      max-height: min(62dvh, 440px);
+      max-height: min(58dvh, 420px);
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 0 auto;
+      margin: 72px auto 0;
       padding: 14px 12px 12px;
       text-align: center;
       color: #fffdf9;
@@ -2744,9 +2778,12 @@
       <rect x="30" y="58" width="20" height="8" rx="2" fill="#ffd56a"/>
       <path d="M28 86h24v6H28z" fill="#1e1520"/>
     </svg>
+    <div class="sg-brand" aria-hidden="true">
+      <span class="mark">Merry Christmas</span>
+      <span class="name">VelvetAura Beauty</span>
+    </div>
     <div class="sg-frame" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
       <div class="sg-browser"><i aria-hidden="true"></i><span id="sgBrowserLabel">Safari required</span></div>
-      <p class="sg-kicker" id="sgKicker">VelvetAura Beauty</p>
       <h2 id="sgTitle">Open in Safari</h2>
       <p id="sgLead">Please open this page in Safari for smoother controls and a richer festive colour experience — red, cyan-green glow and Christmas details look their best there.</p>
       <p class="sg-note" id="sgNote">Once this page is opened in Safari, the boutique runs normally and this notice stays hidden.</p>
@@ -3300,7 +3337,6 @@
         document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
         const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         set("sgBrowserLabel", t.browser);
-        set("sgKicker", t.kicker);
         set("sgTitle", t.title);
         set("sgLead", t.lead);
         set("sgNote", t.note);
