@@ -2816,8 +2816,18 @@
     const toastEl = document.getElementById("toast");
     const bagCount = document.getElementById("bagCount");
 
-    let category = "all";
+    const bootParams = new URLSearchParams(location.search);
+    const bootCat = (bootParams.get("cat") || "").trim().toLowerCase();
+    const bootProduct = (bootParams.get("product") || "").trim();
+    const isCategoryTab = !!(bootCat || bootProduct);
+    let category = bootCat || "all";
     let page = 1;
+    if (isCategoryTab) {
+      // Category / product deep-link tabs skip the splash cover
+      document.body.classList.remove("ad-locked");
+      const bootCover = document.getElementById("adCover");
+      if (bootCover) bootCover.classList.add("is-gone");
+    }
     let activePanel = null;
     let toastTimer = null;
     let account = JSON.parse(localStorage.getItem("velvetaura-account") || "null");
@@ -4077,6 +4087,13 @@
       [...chips.children].forEach((b) => b.classList.toggle("on", b.dataset.id === category));
       render();
     }
+    function categoryTabUrl(id) {
+      const path = location.pathname || "/";
+      return path + "?cat=" + encodeURIComponent(id || "all") + "#shop";
+    }
+    function openCategoryTab(id) {
+      window.open(categoryTabUrl(id), "_blank", "noopener,noreferrer");
+    }
     function render() {
       if (!allProducts.length) { meta.textContent = "Loading festive catalog…"; grid.innerHTML = ""; return; }
       const rows = filtered();
@@ -4133,14 +4150,16 @@
       allBtn.textContent = "All";
       allBtn.dataset.id = "all";
       allBtn.className = category === "all" ? "on" : "";
-      allBtn.onclick = () => setCategory("all");
+      allBtn.title = "Open All in a new tab";
+      allBtn.onclick = () => openCategoryTab("all");
       chips.appendChild(allBtn);
       (catalog?.categories || []).forEach((c) => {
         const b = document.createElement("button");
         b.textContent = categoryLabels[c.id] || c.name;
         b.dataset.id = c.id;
         if (c.id === category) b.className = "on";
-        b.onclick = () => setCategory(c.id);
+        b.title = "Open " + (categoryLabels[c.id] || c.name) + " in a new tab";
+        b.onclick = () => openCategoryTab(c.id);
         chips.appendChild(b);
       });
     }
@@ -4379,8 +4398,16 @@
       rebuildChips();
       refreshHeroProducts();
       refreshLuxuryPicks();
-      render();
+      if (bootCat) setCategory(bootCat);
+      else render();
       if (!document.body.classList.contains("ad-locked")) start();
+      if (isCategoryTab) {
+        requestAnimationFrame(() => {
+          const shopEl = document.getElementById("shop");
+          if (shopEl) shopEl.scrollIntoView({ behavior: "auto", block: "start" });
+          if (bootProduct && productMap[bootProduct]) openProduct(bootProduct);
+        });
+      }
     });
   </script>
 </body>
