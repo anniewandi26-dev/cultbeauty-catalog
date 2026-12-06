@@ -1814,7 +1814,7 @@
       { key: "v50", label: "€50 off", dark: false },
       { key: "p10", label: "10% off", dark: false },
       { key: "extra", label: "+1 spin", dark: false },
-      { key: "jackpot", label: "€1000", dark: true }
+      { key: "ship", label: "Free delivery", dark: true }
     ];
     const SPIN_WEIGHTS = [
       { index: 0, w: 24 },
@@ -1824,8 +1824,8 @@
       { index: 3, w: 8 },
       { index: 6, w: 7 },
       { index: 5, w: 5 },
-      { index: 7, w: 4 }
-      // jackpot index 8 intentionally omitted — never awarded
+      { index: 7, w: 4 },
+      { index: 8, w: 3 }
     ];
     let spinLog = JSON.parse(localStorage.getItem("velvetaura-spin-log") || "{}");
     let voucherWallet = JSON.parse(localStorage.getItem("velvetaura-vouchers") || "{}");
@@ -1961,12 +1961,13 @@
         v20: { type: "flat", amount: 20, label: "€20 voucher" },
         v50: { type: "flat", amount: 50, label: "€50 voucher" },
         p5: { type: "percent", amount: 5, label: "5% discount" },
-        p10: { type: "percent", amount: 10, label: "10% discount" }
+        p10: { type: "percent", amount: 10, label: "10% discount" },
+        ship: { type: "shipping", amount: 0, label: "Free delivery" }
       };
       const base = map[segment.key];
       if (!base) return null;
-      const code = (base.type === "flat" ? "VA" + base.amount : "VP" + base.amount) + "-" +
-        Math.random().toString(36).slice(2, 6).toUpperCase();
+      const prefix = base.type === "flat" ? "VA" + base.amount : (base.type === "shipping" ? "VSHIP" : "VP" + base.amount);
+      const code = prefix + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const voucher = {
         id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
         code,
@@ -2074,7 +2075,13 @@
       else renderInfo(name);
     }
 
+    function hasFreeDeliveryPromo() {
+      if (promo === "FESTIVE20") return false;
+      const v = findVoucherByCode(promo);
+      return !!(v && v.type === "shipping");
+    }
     function deliveryFee(subtotal) {
+      if (hasFreeDeliveryPromo()) return 0;
       if (checkoutDraft.delivery === "express") return 12;
       if (checkoutDraft.delivery === "next") return 18;
       return subtotal >= 200 ? 0 : 5.95;
@@ -2688,12 +2695,6 @@
       const key = String(seg.key).startsWith("thanks") ? "thanks" : seg.key;
       spinning = false;
 
-      if (key === "jackpot") {
-        spinResult.textContent = "So close — the €1000 jackpot stays on the board.";
-        consumeSpin(accountId, false);
-        updateSpinGateUI();
-        return;
-      }
       if (key === "extra") {
         consumeSpin(accountId, true);
         spinResult.textContent = "Bonus! Your account earned one extra spin.";
@@ -2755,20 +2756,18 @@
         return;
       }
       const index = pickSpinIndex();
-      const jackpotIndex = SPIN_SEGMENTS.findIndex((s) => s.key === "jackpot");
-      const safeIndex = index === jackpotIndex ? 0 : index;
       spinning = true;
       spinBtn.disabled = true;
       spinBtn.textContent = "...";
       spinResult.textContent = "Spinning… hang tight for 7 seconds";
       const turns = 5 + Math.floor(Math.random() * 2);
       const mod = ((wheelRotation % 360) + 360) % 360;
-      const targetMod = (360 - safeIndex * SPIN_SEG_DEG) % 360;
+      const targetMod = (360 - index * SPIN_SEG_DEG) % 360;
       let delta = (targetMod - mod + 360) % 360;
       if (delta < 20) delta += 360;
       wheelRotation += turns * 360 + delta;
       luckyWheel.style.transform = "rotate(" + wheelRotation + "deg)";
-      window.setTimeout(() => finishSpin(gate.key, safeIndex), 7000);
+      window.setTimeout(() => finishSpin(gate.key, index), 7000);
     };
 
     const pickRail = document.getElementById("pickRail");
