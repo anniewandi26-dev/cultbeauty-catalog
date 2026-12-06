@@ -1717,6 +1717,20 @@
       border-color: var(--gold);
       font-weight: 700;
     }
+    .pay-panel {
+      margin: 0 0 12px;
+      padding: 12px;
+      border: 1px solid rgba(198,40,55,.18);
+      background: linear-gradient(180deg, rgba(255,241,235,.7), rgba(243,248,243,.75));
+    }
+    .pay-panel h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--berry);
+    }
+    .pay-panel .sub { margin: 0 0 10px; }
     .pay-list { display: grid; gap: 8px; margin: 0 0 12px; }
     .pay-list label {
       display: flex;
@@ -2858,8 +2872,12 @@
       cardName: "",
       cardNumber: "",
       cardExpiry: "",
-      cardCvc: ""
+      cardCvc: "",
+      paypalEmail: "",
+      walletName: "",
+      walletPhone: ""
     }, JSON.parse(localStorage.getItem("velvetaura-checkout") || "null") || {});
+    if (checkoutDraft.payment === "klarna") checkoutDraft.payment = "card";
 
     const COUNTRY_CODE_NAMES = {
       IE: "Ireland", GB: "United Kingdom", US: "United States", CA: "Canada", AU: "Australia",
@@ -3472,19 +3490,51 @@
           { id: "card", label: "Credit / Debit Card", sub: "Visa, Mastercard, Amex" },
           { id: "paypal", label: "PayPal", sub: "Pay with your PayPal balance" },
           { id: "apple", label: "Apple Pay", sub: "Fast checkout on Apple devices" },
-          { id: "google", label: "Google Pay", sub: "Pay with saved Google cards" },
-          { id: "klarna", label: "Klarna", sub: "Pay in 3 interest-free instalments" }
+          { id: "google", label: "Google Pay", sub: "Pay with saved Google cards" }
         ];
+        const method = checkoutDraft.payment === "klarna" ? "card" : checkoutDraft.payment;
+        checkoutDraft.payment = method;
+        let detailHtml = "";
+        if (method === "card") {
+          detailHtml =
+            '<div class="pay-panel" id="payDetail">' +
+            "<h4>Card details</h4>" +
+            '<div class="field"><label>Name on card</label><input id="cardName" autocomplete="cc-name" required value="' + escapeHtml(checkoutDraft.cardName) + '" /></div>' +
+            '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" autocomplete="cc-number" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
+            '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" autocomplete="cc-exp" placeholder="MM/YY" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
+            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" autocomplete="cc-csc" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>' +
+            "</div>";
+        } else if (method === "paypal") {
+          detailHtml =
+            '<div class="pay-panel" id="payDetail">' +
+            "<h4>PayPal account</h4>" +
+            '<p class="sub">Enter the PayPal email linked to your wallet. We will redirect to PayPal after you tap PAY.</p>' +
+            '<div class="field"><label>PayPal email</label><input id="paypalEmail" type="email" inputmode="email" autocomplete="email" required value="' + escapeHtml(checkoutDraft.paypalEmail || checkoutDraft.email || "") + '" /></div>' +
+            '<div class="field"><label>Confirm email</label><input id="paypalEmail2" type="email" inputmode="email" required value="' + escapeHtml(checkoutDraft.paypalEmail || checkoutDraft.email || "") + '" /></div>' +
+            "</div>";
+        } else if (method === "apple") {
+          detailHtml =
+            '<div class="pay-panel" id="payDetail">' +
+            "<h4>Apple Pay</h4>" +
+            '<p class="sub">Confirm the Apple ID details used with Apple Pay / Wallet on this device.</p>' +
+            '<div class="field"><label>Name on Apple ID</label><input id="walletName" autocomplete="name" required value="' + escapeHtml(checkoutDraft.walletName || [checkoutDraft.firstName, checkoutDraft.lastName].filter(Boolean).join(" ")) + '" /></div>' +
+            '<div class="field"><label>Apple ID email</label><input id="walletEmail" type="email" inputmode="email" autocomplete="email" required value="' + escapeHtml(checkoutDraft.paypalEmail || checkoutDraft.email || "") + '" /></div>' +
+            '<div class="field"><label>Phone for Face ID / confirmation</label><input id="walletPhone" type="tel" inputmode="tel" autocomplete="tel" required value="' + escapeHtml(checkoutDraft.walletPhone || checkoutDraft.phone || "") + '" /></div>' +
+            "</div>";
+        } else {
+          detailHtml =
+            '<div class="pay-panel" id="payDetail">' +
+            "<h4>Google Pay</h4>" +
+            '<p class="sub">Confirm the Google account that holds your saved cards.</p>' +
+            '<div class="field"><label>Name on Google account</label><input id="walletName" autocomplete="name" required value="' + escapeHtml(checkoutDraft.walletName || [checkoutDraft.firstName, checkoutDraft.lastName].filter(Boolean).join(" ")) + '" /></div>' +
+            '<div class="field"><label>Google account email</label><input id="walletEmail" type="email" inputmode="email" autocomplete="email" required value="' + escapeHtml(checkoutDraft.paypalEmail || checkoutDraft.email || "") + '" /></div>' +
+            '<div class="field"><label>Phone for verification</label><input id="walletPhone" type="tel" inputmode="tel" autocomplete="tel" required value="' + escapeHtml(checkoutDraft.walletPhone || checkoutDraft.phone || "") + '" /></div>' +
+            "</div>";
+        }
         drawerBody.innerHTML = stepsHtml +
           '<div class="pay-list" id="payList">' + pays.map((p) =>
-            '<label class="' + (checkoutDraft.payment === p.id ? "on" : "") + '"><input type="radio" name="payment" value="' + p.id + '"' + (checkoutDraft.payment === p.id ? " checked" : "") + " /><span><strong>" + p.label + '</strong><div class="sub">' + p.sub + "</div></span></label>"
-          ).join("") + "</div>" +
-          (checkoutDraft.payment === "card" ?
-            '<div class="field"><label>Name on card</label><input id="cardName" required value="' + escapeHtml(checkoutDraft.cardName) + '" /></div>' +
-            '<div class="field"><label>Card number</label><input id="cardNumber" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardNumber) + '" /></div>' +
-            '<div class="field-row"><div class="field"><label>Expiry</label><input id="cardExpiry" required value="' + escapeHtml(checkoutDraft.cardExpiry) + '" /></div>' +
-            '<div class="field"><label>CVC</label><input id="cardCvc" inputmode="numeric" required value="' + escapeHtml(checkoutDraft.cardCvc) + '" /></div></div>'
-            : '<p class="sub">Tap PAY below to complete with ' + pays.find((p) => p.id === checkoutDraft.payment).label + ".</p>");
+            '<label class="' + (method === p.id ? "on" : "") + '"><input type="radio" name="payment" value="' + p.id + '"' + (method === p.id ? " checked" : "") + " /><span><strong>" + p.label + '</strong><div class="sub">' + p.sub + "</div></span></label>"
+          ).join("") + "</div>" + detailHtml;
         drawerFoot.hidden = false;
         drawerFoot.innerHTML =
           '<button class="secondary-btn" type="button" id="coBack">BACK</button>' +
@@ -3511,8 +3561,39 @@
             checkoutDraft.cardNumber = num.value.trim();
             checkoutDraft.cardExpiry = exp.value.trim();
             checkoutDraft.cardCvc = cvc.value.trim();
-            saveCheckoutDraft();
+          } else if (checkoutDraft.payment === "paypal") {
+            const email = document.getElementById("paypalEmail");
+            const email2 = document.getElementById("paypalEmail2");
+            if (!email || !email2 || !email.value.trim() || !email2.value.trim()) {
+              toast("Please enter your PayPal email");
+              return;
+            }
+            if (email.value.trim().toLowerCase() !== email2.value.trim().toLowerCase()) {
+              toast("PayPal emails do not match");
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+              toast("Enter a valid PayPal email");
+              return;
+            }
+            checkoutDraft.paypalEmail = email.value.trim();
+          } else if (checkoutDraft.payment === "apple" || checkoutDraft.payment === "google") {
+            const wName = document.getElementById("walletName");
+            const wEmail = document.getElementById("walletEmail");
+            const wPhone = document.getElementById("walletPhone");
+            if (![wName, wEmail, wPhone].every((el) => el && el.value.trim())) {
+              toast(checkoutDraft.payment === "apple" ? "Please complete Apple Pay details" : "Please complete Google Pay details");
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wEmail.value.trim())) {
+              toast("Enter a valid email");
+              return;
+            }
+            checkoutDraft.walletName = wName.value.trim();
+            checkoutDraft.paypalEmail = wEmail.value.trim();
+            checkoutDraft.walletPhone = wPhone.value.trim();
           }
+          saveCheckoutDraft();
           startPaymentProcessing(totals);
         };
         return;
@@ -3534,7 +3615,7 @@
     function startPaymentProcessing(totals) {
       clearPaymentTimers();
       checkoutStep = 4;
-      const payLabel = ({ card: "Credit / Debit Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay", klarna: "Klarna" })[checkoutDraft.payment] || "Card";
+      const payLabel = ({ card: "Credit / Debit Card", paypal: "PayPal", apple: "Apple Pay", google: "Google Pay" })[checkoutDraft.payment] || "Card";
       const msgs = [
         "Connecting to " + payLabel + "…",
         "Verifying payment details…",
