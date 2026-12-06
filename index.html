@@ -1298,15 +1298,52 @@
     }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
     .chips button {
-      border: 1px solid var(--line);
-      background: #fff;
+      border: 1px solid rgba(198,40,55,.22);
+      background: rgba(255,255,255,.88);
       padding: 7px 11px;
       font-size: 12px;
       cursor: pointer;
       color: var(--ink);
     }
-    .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chips button.on {
+      background: linear-gradient(135deg, #c62828, #0f5a36);
+      color: #fff;
+      border-color: transparent;
+    }
     .meta { color: var(--muted); font-size: 13px; margin: 0; }
+
+    #shop {
+      margin-inline: 0;
+      padding: 18px 12px 20px;
+      background:
+        radial-gradient(220px 160px at 0% 8%, rgba(198,40,55,.22), transparent 62%),
+        radial-gradient(240px 170px at 100% 18%, rgba(27,122,74,.2), transparent 60%),
+        radial-gradient(280px 180px at 15% 70%, rgba(198,40,55,.14), transparent 65%),
+        radial-gradient(260px 160px at 90% 88%, rgba(27,122,74,.16), transparent 62%),
+        linear-gradient(180deg, #fde8e4 0%, #eef7f0 42%, #fcece8 78%, #eef6ef 100%);
+      border-block: 1px solid rgba(212,175,55,.35);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+      overflow: hidden;
+    }
+    #shop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(198,40,55,.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 28% 48%, rgba(27,122,74,.3) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 55% 16%, rgba(212,175,55,.4) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 36%, rgba(198,40,55,.28) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 88% 72%, rgba(27,122,74,.32) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 82%, rgba(212,175,55,.35) 0 1.5px, transparent 2.5px);
+    }
+    #shop .xmas-ribbon { margin-top: 2px; }
+    #shop .catalog-head,
+    #shop .chips,
+    #shop .grid,
+    #shop .pager { position: relative; z-index: 1; }
 
     .grid {
       display: grid;
@@ -1323,15 +1360,33 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      background:
+        linear-gradient(180deg, #fff 0%, #fffaf7 100%);
+      border: 1px solid rgba(198,40,55,.18);
+      border-radius: 12px;
       height: 100%;
+      box-shadow:
+        0 8px 18px rgba(80,20,30,.08),
+        inset 0 0 0 1px rgba(27,122,74,.06);
+      position: relative;
+    }
+    .grid > article::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #c62828, #d4af37, #1b7a4a);
+      pointer-events: none;
     }
     .grid > article .shot {
       position: relative;
       aspect-ratio: 1 / 1;
-      background: var(--surface);
+      background:
+        radial-gradient(120px 80px at 100% 0%, rgba(198,40,55,.08), transparent 70%),
+        radial-gradient(120px 80px at 0% 100%, rgba(27,122,74,.08), transparent 70%),
+        #f7f3ef;
       display: block;
       width: 100%;
       overflow: hidden;
@@ -1350,6 +1405,7 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
+      background: linear-gradient(180deg, transparent, rgba(253,232,228,.35));
     }
     .badge {
       position: absolute;
@@ -1359,9 +1415,9 @@
       display: inline-block;
       margin: 0;
       font-size: 10px;
-      border: 1px solid var(--gold);
-      background: rgba(255,253,249,.92);
-      color: var(--usp);
+      border: 1px solid rgba(212,175,55,.65);
+      background: linear-gradient(135deg, rgba(198,40,55,.92), rgba(15,90,54,.92));
+      color: #fff;
       padding: 2px 6px;
       letter-spacing: 0.04em;
       max-width: calc(100% - 16px);
@@ -1389,17 +1445,19 @@
       font-size: 13px;
       margin-top: 6px;
       min-height: 1.25em;
+      color: var(--berry);
     }
     .rrp { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
-    .now { font-weight: 600; }
+    .now { font-weight: 700; color: var(--berry); }
     .grid > article .sub {
-      color: var(--muted);
+      color: var(--holly);
       font-size: 11px;
       margin-top: 4px;
       min-height: 1.2em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 600;
     }
     .grid > article .atb {
       margin-top: auto;
@@ -1407,13 +1465,19 @@
       max-width: 100%;
       box-sizing: border-box;
       border: 0;
-      background: var(--ink);
+      background: linear-gradient(135deg, #c62828 0%, #9b1c1c 48%, #0f5a36 100%);
       color: #fff;
       padding: 10px 6px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       cursor: pointer;
+    }
+    .grid > article .atb:hover {
+      filter: brightness(1.06);
+    }
+    .grid > article .atb.added {
+      background: linear-gradient(135deg, #1b7a4a, #0f5a36);
     }
     .atb {
       margin-top: 10px;
@@ -1666,25 +1730,27 @@
       margin: 28px 0 8px;
     }
     .pager button {
-      border: 1px solid var(--ink);
-      background: #fff;
+      border: 1px solid rgba(198,40,55,.35);
+      background: rgba(255,255,255,.9);
+      color: var(--berry);
+      font-weight: 600;
       padding: 8px 14px;
       cursor: pointer;
     }
     .pager button:disabled { opacity: .35; cursor: default; }
 
     footer {
-      margin-top: 48px;
+      margin-top: 24px;
       background:
         radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,.55), transparent),
-        radial-gradient(2px 2px at 72% 30%, rgba(232,197,106,.55), transparent),
+        radial-gradient(2px 2px at 72% 30%, rgba(212,175,55,.55), transparent),
         radial-gradient(1.5px 1.5px at 40% 58%, rgba(255,255,255,.4), transparent),
-        linear-gradient(180deg, #1f4d38 0%, #10261c 100%);
+        linear-gradient(180deg, #8b1a1a 0%, #0f5a36 48%, #1a0c10 100%);
       color: #fff;
       padding: 40px 24px 28px;
       position: relative;
       z-index: 2;
-      border-top: 3px solid rgba(232,197,106,.45);
+      border-top: 3px solid rgba(212,175,55,.45);
     }
     footer::before {
       content: "✦ Season's greetings from VelvetAura ✦";
