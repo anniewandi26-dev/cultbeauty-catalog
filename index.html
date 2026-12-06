@@ -2671,25 +2671,13 @@
     spinRegister.onclick = () => openAccountForSpin();
     spinAlertPrimary.onclick = () => {
       closeSpinAlert();
-      if (spinAlertMode === "vouchers") {
+      if (spinAlertMode === "vouchers" || spinAlertMode === "used") {
         openPanel("vouchers");
         return;
       }
-      // Starting a fresh register flow from spin
-      if (account?.email) {
-        saveCart();
-        account = null;
-        localStorage.removeItem("velvetaura-account");
-        saveCart();
-        updateSpinGateUI();
-      }
       openAccountForSpin();
     };
-    document.getElementById("spinAlertClose").onclick = () => {
-      const mode = spinAlertMode;
-      closeSpinAlert();
-      if (mode === "used") openPanel("vouchers");
-    };
+    document.getElementById("spinAlertClose").onclick = () => closeSpinAlert();
     spinAlert.addEventListener("click", (e) => {
       if (e.target === spinAlert) closeSpinAlert();
     });
@@ -2758,10 +2746,10 @@
         spinResult.textContent = gate.reason;
         updateSpinGateUI();
         openSpinAlert({
-          title: "Register to spin",
-          message: "This account already used its spin. Register another account to get one lucky chance, or check My Vouchers.",
-          primary: "REGISTER",
-          secondary: "MY VOUCHERS",
+          title: "Spin already used",
+          message: "This account already used its one lucky spin. Check My Vouchers for any prizes you won.",
+          primary: "MY VOUCHERS",
+          secondary: "CLOSE",
           mode: "used"
         });
         return;
