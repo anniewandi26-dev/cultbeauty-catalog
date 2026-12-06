@@ -1651,14 +1651,16 @@
       position: fixed;
       inset: 0;
       z-index: 400;
-      display: grid;
-      place-items: center;
-      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 18px 88px;
       background:
-        radial-gradient(520px 280px at 50% 0%, rgba(198,161,91,.35), transparent 60%),
-        radial-gradient(420px 320px at 10% 90%, rgba(155,45,60,.35), transparent 55%),
-        radial-gradient(420px 320px at 90% 80%, rgba(31,77,56,.4), transparent 55%),
-        linear-gradient(165deg, #0f241b 0%, #1a3328 42%, #10261c 100%);
+        radial-gradient(480px 260px at 50% 18%, rgba(200,40,55,.45), transparent 62%),
+        radial-gradient(380px 280px at 8% 78%, rgba(20,110,70,.4), transparent 58%),
+        radial-gradient(380px 280px at 92% 72%, rgba(180,30,45,.38), transparent 58%),
+        linear-gradient(168deg, #1a0a0e 0%, #0d2a1c 38%, #1c0c12 68%, #0a2418 100%);
       color: #fffdf9;
       overflow: hidden;
       transition: opacity .55s ease, visibility .55s ease;
@@ -1675,32 +1677,115 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(2px 2px at 14% 18%, rgba(255,255,255,.85), transparent),
-        radial-gradient(1.5px 1.5px at 32% 40%, rgba(232,197,106,.75), transparent),
-        radial-gradient(2px 2px at 58% 14%, rgba(255,255,255,.7), transparent),
-        radial-gradient(1.5px 1.5px at 78% 34%, rgba(255,255,255,.65), transparent),
-        radial-gradient(2px 2px at 88% 62%, rgba(232,197,106,.7), transparent);
-      opacity: .7;
+        radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1.5px 1.5px at 28% 48%, rgba(255,210,120,.8), transparent),
+        radial-gradient(2px 2px at 52% 16%, rgba(255,255,255,.75), transparent),
+        radial-gradient(1.5px 1.5px at 74% 38%, rgba(255,120,130,.7), transparent),
+        radial-gradient(2px 2px at 86% 58%, rgba(120,220,160,.7), transparent),
+        radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.65), transparent);
+      opacity: .75;
+      animation: ad-twinkle 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes ad-twinkle { from { opacity: .45; } to { opacity: .85; } }
+    .ad-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .ad-snow span {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 0 6px rgba(255,255,255,.5);
+      animation: ad-fall linear infinite;
+    }
+    .ad-snow span:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; width: 5px; height: 5px; }
+    .ad-snow span:nth-child(2) { left: 22%; animation-duration: 11s; animation-delay: 1.2s; width: 7px; height: 7px; }
+    .ad-snow span:nth-child(3) { left: 38%; animation-duration: 8s; animation-delay: .4s; }
+    .ad-snow span:nth-child(4) { left: 54%; animation-duration: 12s; animation-delay: 2s; width: 4px; height: 4px; }
+    .ad-snow span:nth-child(5) { left: 68%; animation-duration: 10s; animation-delay: .8s; }
+    .ad-snow span:nth-child(6) { left: 82%; animation-duration: 9.5s; animation-delay: 1.6s; width: 7px; height: 7px; }
+    .ad-snow span:nth-child(7) { left: 15%; animation-duration: 13s; animation-delay: 2.8s; width: 5px; height: 5px; }
+    .ad-snow span:nth-child(8) { left: 90%; animation-duration: 8.5s; animation-delay: .2s; }
+    @keyframes ad-fall {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh) translateX(18px); opacity: .15; }
+    }
+    .ad-deco {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      width: 78px;
+      height: auto;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+    }
+    .ad-deco.tree-l {
+      left: max(4px, calc(50% - 190px));
+      bottom: 96px;
+      width: 64px;
+      animation: ad-sway 3.6s ease-in-out infinite;
+    }
+    .ad-deco.tree-r {
+      right: max(4px, calc(50% - 190px));
+      bottom: 102px;
+      width: 58px;
+      animation: ad-sway 4.2s ease-in-out infinite reverse;
+    }
+    .ad-deco.santa {
+      right: max(8px, calc(50% - 175px));
+      top: 78px;
+      width: 72px;
+      animation: ad-bob 2.8s ease-in-out infinite;
+    }
+    .ad-deco.santa-l {
+      left: max(6px, calc(50% - 178px));
+      top: 92px;
+      width: 58px;
+      animation: ad-bob 3.1s ease-in-out infinite .4s;
+      transform: scaleX(-1);
+    }
+    @keyframes ad-sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes ad-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .ad-deco.santa-l {
+      animation-name: ad-bob-flip;
+    }
+    @keyframes ad-bob-flip {
+      0%, 100% { transform: scaleX(-1) translateY(0); }
+      50% { transform: scaleX(-1) translateY(-8px); }
     }
     .ad-card {
       position: relative;
-      z-index: 1;
-      width: min(360px, 100%);
+      z-index: 2;
+      width: min(340px, 100%);
       text-align: center;
-      padding: 22px 18px 20px;
-      border: 1px solid rgba(232,197,106,.45);
+      padding: 20px 16px 18px;
+      border: 1.5px solid rgba(220,60,70,.55);
       background:
-        linear-gradient(180deg, rgba(255,253,249,.08), rgba(255,253,249,.02)),
-        rgba(16,38,28,.55);
-      box-shadow: 0 22px 50px rgba(0,0,0,.35);
-      backdrop-filter: blur(6px);
+        linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03)),
+        linear-gradient(145deg, rgba(140,20,35,.55), rgba(12,70,48,.55));
+      box-shadow:
+        0 0 0 1px rgba(40,140,90,.35) inset,
+        0 22px 50px rgba(0,0,0,.4);
+      backdrop-filter: blur(8px);
     }
     .ad-kicker {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 11px;
       letter-spacing: .22em;
       text-transform: uppercase;
-      color: #e8c56a;
+      color: #ffd56a;
       font-weight: 700;
     }
     .ad-card h1 {
@@ -1709,55 +1794,82 @@
       font-size: clamp(34px, 9vw, 44px);
       line-height: 1;
       font-weight: 700;
-      color: #fffdf9;
+      color: #fff;
+      text-shadow: 0 2px 0 rgba(160,20,40,.45), 0 8px 24px rgba(0,0,0,.35);
     }
     .ad-card .ad-sub {
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       max-width: 28ch;
       font-size: 13px;
       line-height: 1.45;
-      color: rgba(255,253,249,.82);
+      color: rgba(255,253,249,.86);
     }
     .ad-product {
       position: relative;
-      margin: 0 auto 16px;
-      width: min(220px, 70%);
+      margin: 0 auto 12px;
+      width: min(210px, 68%);
       aspect-ratio: 1;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(232,197,106,.35);
+      border: 1.5px solid rgba(220,60,70,.4);
       background: #fffdf9;
-      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      box-shadow: 0 12px 28px rgba(0,0,0,.3), 0 0 0 2px rgba(30,120,70,.25);
     }
     .ad-product img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: opacity .45s ease, transform .6s ease;
+    }
+    .ad-product img.is-swap {
+      opacity: 0;
+      transform: scale(1.04);
     }
     .ad-product .tag {
       position: absolute;
       left: 10px;
       top: 10px;
-      background: rgba(26,51,40,.88);
-      color: #e8c56a;
+      z-index: 2;
+      background: linear-gradient(135deg, #c62828, #8b1a1a);
+      color: #fff;
       font-size: 10px;
       letter-spacing: .08em;
       text-transform: uppercase;
       padding: 5px 8px;
       font-weight: 700;
     }
+    .ad-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+    .ad-dots button {
+      width: 7px;
+      height: 7px;
+      border: 0;
+      border-radius: 50%;
+      padding: 0;
+      background: rgba(255,255,255,.35);
+      cursor: pointer;
+    }
+    .ad-dots button.on {
+      background: #e53935;
+      box-shadow: 0 0 0 3px rgba(229,57,53,.25);
+    }
     .ad-deal {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       padding: 7px 12px;
-      border: 1px solid rgba(232,197,106,.65);
-      color: #e8c56a;
+      border: 1px solid rgba(255,213,106,.7);
+      color: #ffd56a;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .04em;
+      background: rgba(120,20,35,.35);
     }
     .ad-enter {
       width: 100%;
@@ -1768,9 +1880,9 @@
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: #163528;
-      background: linear-gradient(135deg, #f0d78a, #c6a15b 55%, #a8873f);
-      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      color: #fff;
+      background: linear-gradient(135deg, #e53935, #b71c1c 55%, #1b7a4a);
+      box-shadow: 0 8px 20px rgba(120,20,30,.4);
     }
     .ad-enter:disabled {
       opacity: .75;
@@ -1788,12 +1900,14 @@
     }
     .ad-cover.is-loading .ad-enter { display: none; }
     .ad-cover.is-loading .ad-loading { display: block; }
+    .ad-cover.is-loading .ad-note { display: none; }
     .ad-spinner {
       width: 42px;
       height: 42px;
       margin: 0 auto 12px;
-      border: 3px solid rgba(255,253,249,.2);
-      border-top-color: #e8c56a;
+      border: 3px solid rgba(255,255,255,.2);
+      border-top-color: #e53935;
+      border-right-color: #2e9d62;
       border-radius: 50%;
       animation: ad-spin .85s linear infinite;
     }
@@ -1801,13 +1915,13 @@
     .ad-loading p {
       margin: 0;
       font-size: 13px;
-      color: rgba(255,253,249,.86);
+      color: rgba(255,253,249,.9);
     }
     .ad-loading .ad-bar {
       margin: 12px auto 0;
       width: min(220px, 80%);
       height: 4px;
-      background: rgba(255,253,249,.15);
+      background: rgba(255,255,255,.15);
       overflow: hidden;
       border-radius: 99px;
     }
@@ -1815,7 +1929,7 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #c6a15b, #e8c56a);
+      background: linear-gradient(90deg, #e53935, #ffd56a, #2e9d62);
       transition: width 10s linear;
     }
     .ad-cover.is-loading .ad-bar > i { width: 100%; }
@@ -1823,10 +1937,71 @@
       overflow: hidden;
       height: 100%;
     }
+    @media (max-width: 380px) {
+      .ad-deco.tree-l, .ad-deco.tree-r { width: 48px; bottom: 88px; }
+      .ad-deco.santa { width: 56px; top: 70px; }
+      .ad-deco.santa-l { width: 46px; top: 84px; }
+      .ad-cover { padding: 64px 14px 80px; }
+    }
   </style>
 </head>
 <body class="ad-locked">
   <div class="ad-cover" id="adCover" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="ad-snow" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <svg class="ad-deco tree-l" viewBox="0 0 72 96" aria-hidden="true">
+      <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#ffd56a"/>
+      <polygon points="36,18 58,42 14,42" fill="#1f8a52"/>
+      <polygon points="36,32 62,58 10,58" fill="#187246"/>
+      <polygon points="36,48 66,78 6,78" fill="#0f5a36"/>
+      <rect x="32" y="78" width="8" height="12" rx="1" fill="#6b4a2f"/>
+      <circle cx="28" cy="38" r="2.4" fill="#e53935"/>
+      <circle cx="46" cy="48" r="2.4" fill="#ffd56a"/>
+      <circle cx="24" cy="62" r="2.4" fill="#fff"/>
+      <circle cx="50" cy="68" r="2.4" fill="#e53935"/>
+      <circle cx="36" cy="54" r="2.2" fill="#7dcea0"/>
+    </svg>
+    <svg class="ad-deco tree-r" viewBox="0 0 72 96" aria-hidden="true">
+      <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#ffd56a"/>
+      <polygon points="36,18 56,40 16,40" fill="#2e9d62"/>
+      <polygon points="36,30 60,56 12,56" fill="#1f8a52"/>
+      <polygon points="36,46 64,76 8,76" fill="#0f5a36"/>
+      <rect x="32" y="76" width="8" height="12" rx="1" fill="#6b4a2f"/>
+      <circle cx="30" cy="36" r="2.2" fill="#e53935"/>
+      <circle cx="44" cy="50" r="2.2" fill="#ffd56a"/>
+      <circle cx="26" cy="60" r="2.2" fill="#fff"/>
+      <circle cx="48" cy="66" r="2.2" fill="#e53935"/>
+    </svg>
+    <svg class="ad-deco santa" viewBox="0 0 78 98" aria-hidden="true">
+      <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+      <circle cx="62" cy="58" r="4" fill="#ffd56a"/>
+      <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+      <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+      <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+      <circle cx="48" cy="24" r="5" fill="#fff"/>
+      <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+      <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+      <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+      <path d="M36 48c2 2 6 2 8 0" fill="none" stroke="#c0394a" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="30" y="58" width="20" height="8" rx="2" fill="#ffd56a"/>
+      <path d="M28 86h24v6H28z" fill="#1e1520"/>
+    </svg>
+    <svg class="ad-deco santa-l" viewBox="0 0 78 98" aria-hidden="true">
+      <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+      <circle cx="62" cy="58" r="4" fill="#ffd56a"/>
+      <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+      <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+      <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+      <circle cx="48" cy="24" r="5" fill="#fff"/>
+      <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+      <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+      <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+      <path d="M36 48c2 2 6 2 8 0" fill="none" stroke="#c0394a" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="30" y="58" width="20" height="8" rx="2" fill="#ffd56a"/>
+      <path d="M28 86h24v6H28z" fill="#1e1520"/>
+    </svg>
     <div class="ad-card">
       <p class="ad-kicker">VelvetAura Beauty</p>
       <h1 id="adTitle">Merry Christmas</h1>
@@ -1835,6 +2010,7 @@
         <span class="tag">Featured</span>
         <img id="adProductImg" alt="Featured festive product" referrerpolicy="no-referrer" src="https://static.thcdn.com/productimg/960/960/12585831-1054897188001833.jpg" />
       </div>
+      <div class="ad-dots" id="adDots" aria-label="Featured products"></div>
       <div class="ad-deal">20% OFF · orders €500+</div>
       <button class="ad-enter" type="button" id="adEnter">Enter the boutique</button>
       <div class="ad-loading" id="adLoading" aria-live="polite">
@@ -3467,14 +3643,51 @@
       const enterBtn = document.getElementById("adEnter");
       const loadText = document.getElementById("adLoadText");
       const productImg = document.getElementById("adProductImg");
+      const dotsWrap = document.getElementById("adDots");
       if (!cover || !enterBtn) return;
 
-      const featured = (allProducts || [])
-        .filter((p) => p.image && Number(p.price) >= 150)
-        .sort((a, b) => Number(b.price) - Number(a.price))[0];
-      if (featured?.image && productImg) {
-        productImg.src = featured.image;
-        productImg.alt = featured.name || "Featured festive product";
+      const slides = (allProducts || [])
+        .filter((p) => p.image && Number(p.price) >= 80)
+        .sort((a, b) => Number(b.price) - Number(a.price))
+        .slice(0, 6);
+      let slideIdx = 0;
+      let rotateTimer = null;
+
+      function showSlide(idx, animate) {
+        if (!slides.length || !productImg) return;
+        slideIdx = ((idx % slides.length) + slides.length) % slides.length;
+        const item = slides[slideIdx];
+        const apply = () => {
+          productImg.src = item.image;
+          productImg.alt = item.name || "Featured festive product";
+          productImg.classList.remove("is-swap");
+          if (dotsWrap) {
+            [...dotsWrap.children].forEach((d, i) => d.classList.toggle("on", i === slideIdx));
+          }
+        };
+        if (animate) {
+          productImg.classList.add("is-swap");
+          setTimeout(apply, 220);
+        } else {
+          apply();
+        }
+      }
+
+      if (dotsWrap && slides.length) {
+        dotsWrap.innerHTML = slides.map((_, i) =>
+          `<button type="button" aria-label="Product ${i + 1}"${i === 0 ? ' class="on"' : ""}></button>`
+        ).join("");
+        [...dotsWrap.children].forEach((btn, i) => {
+          btn.onclick = () => {
+            showSlide(i, true);
+            clearInterval(rotateTimer);
+            rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
+          };
+        });
+      }
+      showSlide(0, false);
+      if (slides.length > 1) {
+        rotateTimer = setInterval(() => showSlide(slideIdx + 1, true), 3000);
       }
 
       const msgs = [
@@ -3486,11 +3699,11 @@
       let msgTimer = null;
       enterBtn.onclick = () => {
         if (cover.classList.contains("is-loading")) return;
+        clearInterval(rotateTimer);
         cover.classList.add("is-loading");
         enterBtn.disabled = true;
         let i = 0;
         loadText.textContent = msgs[0];
-        // restart progress bar animation
         const bar = document.getElementById("adBarFill");
         if (bar) {
           bar.style.transition = "none";
