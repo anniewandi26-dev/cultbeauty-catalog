@@ -1140,6 +1140,145 @@
     .spin-alert-card .primary-btn { margin-top: 0; }
     .spin-hub:disabled { opacity: .7; cursor: not-allowed; }
     .spin-hub:not(:disabled) { cursor: pointer; }
+
+    /* Welcome promo popup — 10s after entering boutique */
+    .xmas-pop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: none;
+      place-items: center;
+      padding: 22px 16px;
+      background: rgba(18, 8, 10, .62);
+      pointer-events: none;
+    }
+    .xmas-pop.open {
+      display: grid;
+      pointer-events: auto;
+    }
+    .xmas-pop-card {
+      position: relative;
+      width: min(340px, 100%);
+      padding: 22px 18px 16px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      border: 2px solid rgba(212,175,55,.7);
+      background:
+        radial-gradient(220px 120px at 10% 0%, rgba(198,40,55,.45), transparent 60%),
+        radial-gradient(220px 120px at 90% 100%, rgba(27,122,74,.42), transparent 60%),
+        linear-gradient(165deg, #1a0c10 0%, #0f3d28 48%, #2a1014 100%);
+      box-shadow: 0 22px 50px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.08);
+      -webkit-transform: translateY(12px) scale(.96);
+      transform: translateY(12px) scale(.96);
+      opacity: 0;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .xmas-pop.open .xmas-pop-card {
+      opacity: 1;
+      -webkit-transform: translateY(0) scale(1);
+      transform: translateY(0) scale(1);
+    }
+    .xmas-pop-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #c62828, #d4af37, #1b7a4a, #d4af37, #c62828);
+    }
+    .xmas-pop-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: .85;
+    }
+    .xmas-pop-deco.tree {
+      left: 8px;
+      bottom: 10px;
+      width: 42px;
+    }
+    .xmas-pop-deco.santa {
+      right: 6px;
+      top: 36px;
+      width: 46px;
+    }
+    .xmas-pop-kicker {
+      margin: 0 0 6px;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #ffd56a;
+      font-weight: 700;
+    }
+    .xmas-pop-card h3 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px;
+      line-height: 1.05;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 0 rgba(160,20,40,.35);
+    }
+    .xmas-pop-card p {
+      margin: 0 auto 12px;
+      max-width: 30ch;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255,253,249,.88);
+    }
+    .xmas-pop-perks {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 14px;
+      text-align: left;
+    }
+    .xmas-pop-perks div {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 9px 10px;
+      border: 1px solid rgba(255,213,106,.35);
+      background: rgba(0,0,0,.18);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .xmas-pop-perks strong {
+      display: block;
+      color: #ffd56a;
+      font-size: 12px;
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+    .xmas-pop-perks span { color: rgba(255,255,255,.86); }
+    .xmas-pop-actions {
+      display: grid;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .xmas-pop-actions .primary-btn,
+    .xmas-pop-actions .secondary-btn {
+      width: 100%;
+    }
+    .xmas-pop-actions .secondary-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+    }
+    .xmas-pop-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
     .pay-loading {
       text-align: center;
       padding: 36px 16px 24px;
@@ -2773,6 +2912,57 @@
     </div>
   </div>
 
+  <div class="xmas-pop" id="xmasPop" aria-hidden="true">
+    <div class="xmas-pop-card" role="dialog" aria-modal="true" aria-labelledby="xmasPopTitle">
+      <button class="xmas-pop-close" type="button" id="xmasPopClose" aria-label="Close">×</button>
+      <svg class="xmas-pop-deco tree" viewBox="0 0 72 96" aria-hidden="true">
+        <polygon points="36,4 39,12 48,12 41,17 44,26 36,21 28,26 31,17 24,12 33,12" fill="#ffd56a"/>
+        <polygon points="36,18 58,42 14,42" fill="#1b7a4a"/>
+        <polygon points="36,32 62,58 10,58" fill="#0f5a36"/>
+        <polygon points="36,48 66,78 6,78" fill="#0a4028"/>
+        <rect x="32" y="78" width="8" height="12" rx="1" fill="#6b4a2f"/>
+        <circle cx="28" cy="38" r="2.4" fill="#e53935"/>
+        <circle cx="46" cy="48" r="2.4" fill="#ffd56a"/>
+        <circle cx="50" cy="68" r="2.4" fill="#e53935"/>
+      </svg>
+      <svg class="xmas-pop-deco santa" viewBox="0 0 78 98" aria-hidden="true">
+        <ellipse cx="62" cy="70" rx="12" ry="14" fill="#c62828"/>
+        <circle cx="62" cy="58" r="4" fill="#ffd56a"/>
+        <path d="M24 86c0-16 8-28 16-28s16 12 16 28" fill="#c62828"/>
+        <circle cx="40" cy="42" r="14" fill="#f7d7c4"/>
+        <path d="M24 40c2-16 12-24 28-18 2 8-2 16-8 18H30z" fill="#c62828"/>
+        <circle cx="48" cy="24" r="5" fill="#fff"/>
+        <path d="M26 46c6 14 22 16 30 4 2 10-4 18-16 18s-16-8-14-22z" fill="#fff"/>
+        <circle cx="35" cy="42" r="1.6" fill="#2a1f28"/>
+        <circle cx="45" cy="42" r="1.6" fill="#2a1f28"/>
+        <rect x="30" y="58" width="20" height="8" rx="2" fill="#ffd56a"/>
+        <path d="M28 86h24v6H28z" fill="#1e1520"/>
+      </svg>
+      <p class="xmas-pop-kicker">VelvetAura Beauty</p>
+      <h3 id="xmasPopTitle">Merry Christmas treat</h3>
+      <p>Your festive welcome is ready — unlock tonight’s glow offers before they melt away.</p>
+      <div class="xmas-pop-perks">
+        <div>
+          <div>
+            <strong>20% OFF · FESTIVE20</strong>
+            <span>Save when you spend €500+ on the Christmas edit.</span>
+          </div>
+        </div>
+        <div>
+          <div>
+            <strong>Festive lucky spin</strong>
+            <span>One spin per account — vouchers &amp; free delivery prizes await.</span>
+          </div>
+        </div>
+      </div>
+      <div class="xmas-pop-actions">
+        <button class="primary-btn" type="button" id="xmasPopSpin">SPIN THE WHEEL</button>
+        <button class="primary-btn" type="button" id="xmasPopPromo" style="background:linear-gradient(135deg,#d4af37,#c62828)">CLAIM 20% OFF</button>
+        <button class="secondary-btn" type="button" id="xmasPopLater">MAYBE LATER</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -4330,6 +4520,50 @@
     }, { passive: true });
 
     // Christmas ad cover → 10s loading → enter boutique
+    // Christmas welcome popup — every visit, 10s after entering boutique
+    (function initXmasWelcomePop() {
+      const pop = document.getElementById("xmasPop");
+      if (!pop) return;
+      let welcomeTimer = null;
+      let shown = false;
+      function closeXmasPop() {
+        pop.classList.remove("open");
+        pop.setAttribute("aria-hidden", "true");
+      }
+      function openXmasPop() {
+        if (shown || pop.classList.contains("open")) return;
+        if (document.body.classList.contains("ad-locked")) return;
+        const spinOpen = document.getElementById("spinAlert");
+        if (activePanel || (spinOpen && spinOpen.classList.contains("open"))) {
+          welcomeTimer = setTimeout(openXmasPop, 2500);
+          return;
+        }
+        shown = true;
+        pop.classList.add("open");
+        pop.setAttribute("aria-hidden", "false");
+      }
+      window.scheduleXmasWelcomePop = function scheduleXmasWelcomePop() {
+        clearTimeout(welcomeTimer);
+        shown = false;
+        welcomeTimer = setTimeout(openXmasPop, 10000);
+      };
+      document.getElementById("xmasPopClose").onclick = closeXmasPop;
+      document.getElementById("xmasPopLater").onclick = closeXmasPop;
+      document.getElementById("xmasPopPromo").onclick = () => {
+        closeXmasPop();
+        applyPromo("FESTIVE20");
+      };
+      document.getElementById("xmasPopSpin").onclick = () => {
+        closeXmasPop();
+        const el = document.getElementById("luckySpin");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        toast("Try the festive lucky spin");
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && pop.classList.contains("open")) closeXmasPop();
+      });
+    })();
+
     (function initAdCover() {
       const cover = document.getElementById("adCover");
       const enterBtn = document.getElementById("adEnter");
@@ -4452,6 +4686,7 @@
           document.body.classList.remove("ad-locked");
           unlockPageScroll();
           start();
+          if (typeof scheduleXmasWelcomePop === "function") scheduleXmasWelcomePop();
           setTimeout(() => cover.classList.add("is-gone"), 560);
         }, 10000);
       };
@@ -4524,6 +4759,7 @@
           if (shopEl) shopEl.scrollIntoView({ behavior: "auto", block: "start" });
           if (bootProduct && productMap[bootProduct]) openProduct(bootProduct);
         });
+        if (typeof scheduleXmasWelcomePop === "function") scheduleXmasWelcomePop();
       }
     });
   </script>
